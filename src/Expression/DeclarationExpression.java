@@ -15,6 +15,7 @@ public class DeclarationExpression extends Expression{
 
     @Override
     public Value create() {
-        return table.addVariable(id, null);
+        table.declareVariable(id);
+        return Value.VOID;
     }
 }

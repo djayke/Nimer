@@ -16,6 +16,6 @@ public class AssignementExpression extends Expression {
 
     @Override
     public Value create() {
-        return table.addVariable(id,value);
+        return table.assignVariable(id, value);
     }
 }

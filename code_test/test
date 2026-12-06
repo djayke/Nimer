@@ -6,6 +6,7 @@ func div(a,b)
     }
     else
     {
+        var q;
         q = 0;
         while ((a-b) >= 0)
         {
@@ -26,6 +27,7 @@ div(1,2);
 #Function retdiv
 func retdiv(a,b)
 {
+    var x;
     x = true;
     if (b == 0)
     {
@@ -33,6 +35,7 @@ func retdiv(a,b)
     }
     else
     {
+        var q;
         q = 0;
         while ((a-b) >= 0)
         {

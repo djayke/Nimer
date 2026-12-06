@@ -10,6 +10,10 @@ public class Value {
         this.value = value;
     }
 
+    public Class<?> getType() {
+        return value.getClass();
+    }
+
     public Boolean asBoolean() {
         return (Boolean)value;
     }
