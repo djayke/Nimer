@@ -3,6 +3,9 @@ package Expression;
 import Antlr.TParser;
 import Expression.SymbolTable.AbstractSyntaxTree;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class FunctionCallExpression extends Expression{
     String id;
     AbstractSyntaxTree abstractSyntaxTree;
@@ -17,8 +20,16 @@ public class FunctionCallExpression extends Expression{
 
     @Override
     public Value create() {
-        if(context.arguments() == null)
-            return abstractSyntaxTree.table.getFunction(id).call(null,abstractSyntaxTree);
-        return abstractSyntaxTree.table.getFunction(id).call(context.arguments().expr(), abstractSyntaxTree);
+        List<Value> arguments = new ArrayList<>();
+
+        if (context.arguments() != null) {
+            for (var expr : context.arguments().expr()) {
+                arguments.add(abstractSyntaxTree.visit(expr));
+            }
+        }
+
+        return abstractSyntaxTree.table
+                .getFunction(id)
+                .call(arguments, abstractSyntaxTree);
     }
 }

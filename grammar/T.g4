@@ -53,13 +53,19 @@ while_stat
  : WHILE expr stat_block
  ;
 
-method
- : FUNC ID '(' arguments? ')' OBRACE block return? CBRACE
- ;
+parameters
+    : ID (',' ID)*
+    ;
 
 arguments
- : expr ( ',' expr )*
+    : expr (',' expr)*
+    ;
+
+
+method
+ : FUNC ID '(' parameters? ')' OBRACE block return? CBRACE
  ;
+
 
 log
  : LOG expr SCOL

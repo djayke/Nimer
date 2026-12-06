@@ -20,27 +20,39 @@ public class Method {
         this.return_ = ret;
     }
 
-    public Value call(List<TParser.ExprContext> ctx, AbstractSyntaxTree caller) {
-        for (int i=0;i<params.size();i++) {
-
-            // if params is numeric eval as numeric
-            if(IsDigit(ctx.get(i).getText()))
-            {
-                caller.table.addVariable(params.get(i), new Value(Double.valueOf(ctx.get(i).getText())));
-            }
-            // else it's var
-            else
-            {
-                Value var = caller.table.getVariable(ctx.get(i).getText());
-                caller.table.addVariable(params.get(i), var);
-            }
-
+    public Value call(List<Value> arguments, AbstractSyntaxTree caller) {
+        if (arguments.size() != params.size()) {
+            throw new IllegalArgumentException("Function expects " + params.size()
+                                             + " arguments but received " + arguments.size()
+            );
         }
-        if(this.return_ == null) {
-            return caller.visit(this.context);
-        }else{
-            caller.visit(this.context);
-            return caller.visit(this.return_.expr());
+
+        // Preserve current execution environment
+        TableSymbol previousScope = caller.table;
+
+        // Create a local scope linked to the previous one
+        caller.table = new TableSymbol(previousScope);
+
+        try {
+            // Bind arguments to function parameters
+            for (int i = 0; i < params.size(); i++) {
+                String param = params.get(i);
+                Value argument = arguments.get(i);
+                caller.table.declareVariable(param);
+                caller.table.assignVariable(param, argument);
+            }
+
+            // Execute function body
+            Value result = caller.visit(this.context);
+
+            // Evaluate return expression if present
+            if (this.return_ != null) {
+                result = caller.visit(this.return_.expr());
+            }
+
+            return result;
+        } finally {
+            caller.table = previousScope;
         }
     }
 }

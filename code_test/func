@@ -4,17 +4,20 @@ func carre(x)
     return x+x;
 }
 
+var e;
 e = carre(3);
 log e;
 
+var f;
 f = carre(1) + carre(1);
 log f;
 
-func cube(x,y)
+func cube(e,f)
 {
-    return x * y;
+    return e * f;
 }
 
+var g;
 g = cube(3,4);
 log g;
 
@@ -23,6 +26,7 @@ func compose()
     return carre(5);
 }
 
+var h;
 h = compose();
 log h;
 
@@ -35,6 +39,7 @@ func recursive(a)
     return a;
 }
 
+var i;
 i = recursive(3);
 log i;
 
@@ -44,17 +49,20 @@ func t(e)
 }
 
 log e;
+var j;
 j = t(2);
 log j;
 
+var y;
 y = "abc";
 log y;
 
 func u(test)
 {
-    return test;
+    return test + " add";
 }
 
+var z;
 z = u(y);
 log z;
 

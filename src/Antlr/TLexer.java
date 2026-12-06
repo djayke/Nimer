@@ -2,12 +2,9 @@
 package Antlr;
 import org.antlr.v4.runtime.Lexer;
 import org.antlr.v4.runtime.CharStream;
-import org.antlr.v4.runtime.Token;
-import org.antlr.v4.runtime.TokenStream;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
-import org.antlr.v4.runtime.misc.*;
 
 @SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue", "this-escape"})
 public class TLexer extends Lexer {
@@ -100,7 +97,7 @@ public class TLexer extends Lexer {
 	}
 
 	@Override
-	public String getGrammarFileName() { return "T.g4"; }
+	public String getGrammarFileName() { return "grammar/T.g4"; }
 
 	@Override
 	public String[] getRuleNames() { return ruleNames; }
