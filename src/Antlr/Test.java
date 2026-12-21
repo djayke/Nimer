@@ -1,6 +1,7 @@
 package Antlr;
 
-import Expression.SymbolTable.AbstractSyntaxTree;
+import AST.Expression.Expression;
+import AST.SymbolTable.AbstractSyntaxTreeOld;
 import org.antlr.v4.runtime.ANTLRFileStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
@@ -11,7 +12,8 @@ public class Test {
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         TParser parser = new TParser(tokens);
         ParseTree tree = parser.parse();
-        AbstractSyntaxTree visitor = new AbstractSyntaxTree();
-        visitor.visit(tree);
+        AbstractSyntaxTreeOld visitor = new AbstractSyntaxTreeOld();
+        Expression program = visitor.visit(tree);
+        program.evaluate();
     }
 }

@@ -1,24 +1,27 @@
-// Generated from /home/monkey/Desktop/Nimer3/T.g4 by ANTLR 4.13.1
+// Generated from /home/tychus/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
 package Antlr;
 import org.antlr.v4.runtime.Lexer;
 import org.antlr.v4.runtime.CharStream;
+import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.TokenStream;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
+import org.antlr.v4.runtime.misc.*;
 
 @SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue", "this-escape"})
 public class TLexer extends Lexer {
-	static { RuntimeMetaData.checkVersion("4.13.1", RuntimeMetaData.VERSION); }
+	static { RuntimeMetaData.checkVersion("4.13.2", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
 	protected static final PredictionContextCache _sharedContextCache =
 		new PredictionContextCache();
 	public static final int
-		T__0=1, OR=2, AND=3, EQ=4, NEQ=5, GT=6, LT=7, GTEQ=8, LTEQ=9, PLUS=10, 
-		MINUS=11, MULT=12, DIV=13, MOD=14, POW=15, NOT=16, SCOL=17, ASSIGN=18, 
-		OPAR=19, CPAR=20, OBRACE=21, CBRACE=22, TRUE=23, FALSE=24, NIL=25, IF=26, 
-		ELSE=27, WHILE=28, FOR=29, FUNC=30, RETURN=31, LOG=32, VAR=33, ID=34, 
-		INT=35, FLOAT=36, STRING=37, COMMENT=38, SPACE=39, OTHER=40;
+		T__0=1, OR=2, AND=3, EQ=4, NEQ=5, GT=6, LT=7, GTEQ=8, LTEQ=9, ADD=10, 
+		SUB=11, MUL=12, DIV=13, MOD=14, POW=15, NOT=16, SCOL=17, ASSIGN=18, OPAR=19, 
+		CPAR=20, OBRACE=21, CBRACE=22, TRUE=23, FALSE=24, NIL=25, IF=26, ELSE=27, 
+		WHILE=28, FOR=29, FUNC=30, RETURN=31, LOG=32, VAR=33, ID=34, INT=35, FLOAT=36, 
+		STRING=37, COMMENT=38, SPACE=39, OTHER=40;
 	public static String[] channelNames = {
 		"DEFAULT_TOKEN_CHANNEL", "HIDDEN"
 	};
@@ -29,11 +32,11 @@ public class TLexer extends Lexer {
 
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"T__0", "OR", "AND", "EQ", "NEQ", "GT", "LT", "GTEQ", "LTEQ", "PLUS", 
-			"MINUS", "MULT", "DIV", "MOD", "POW", "NOT", "SCOL", "ASSIGN", "OPAR", 
-			"CPAR", "OBRACE", "CBRACE", "TRUE", "FALSE", "NIL", "IF", "ELSE", "WHILE", 
-			"FOR", "FUNC", "RETURN", "LOG", "VAR", "ID", "INT", "FLOAT", "STRING", 
-			"COMMENT", "SPACE", "OTHER"
+			"T__0", "OR", "AND", "EQ", "NEQ", "GT", "LT", "GTEQ", "LTEQ", "ADD", 
+			"SUB", "MUL", "DIV", "MOD", "POW", "NOT", "SCOL", "ASSIGN", "OPAR", "CPAR", 
+			"OBRACE", "CBRACE", "TRUE", "FALSE", "NIL", "IF", "ELSE", "WHILE", "FOR", 
+			"FUNC", "RETURN", "LOG", "VAR", "ID", "INT", "FLOAT", "STRING", "COMMENT", 
+			"SPACE", "OTHER"
 		};
 	}
 	public static final String[] ruleNames = makeRuleNames();
@@ -49,11 +52,11 @@ public class TLexer extends Lexer {
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
 	private static String[] makeSymbolicNames() {
 		return new String[] {
-			null, null, "OR", "AND", "EQ", "NEQ", "GT", "LT", "GTEQ", "LTEQ", "PLUS", 
-			"MINUS", "MULT", "DIV", "MOD", "POW", "NOT", "SCOL", "ASSIGN", "OPAR", 
-			"CPAR", "OBRACE", "CBRACE", "TRUE", "FALSE", "NIL", "IF", "ELSE", "WHILE", 
-			"FOR", "FUNC", "RETURN", "LOG", "VAR", "ID", "INT", "FLOAT", "STRING", 
-			"COMMENT", "SPACE", "OTHER"
+			null, null, "OR", "AND", "EQ", "NEQ", "GT", "LT", "GTEQ", "LTEQ", "ADD", 
+			"SUB", "MUL", "DIV", "MOD", "POW", "NOT", "SCOL", "ASSIGN", "OPAR", "CPAR", 
+			"OBRACE", "CBRACE", "TRUE", "FALSE", "NIL", "IF", "ELSE", "WHILE", "FOR", 
+			"FUNC", "RETURN", "LOG", "VAR", "ID", "INT", "FLOAT", "STRING", "COMMENT", 
+			"SPACE", "OTHER"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -97,7 +100,7 @@ public class TLexer extends Lexer {
 	}
 
 	@Override
-	public String getGrammarFileName() { return "grammar/T.g4"; }
+	public String getGrammarFileName() { return "T.g4"; }
 
 	@Override
 	public String[] getRuleNames() { return ruleNames; }

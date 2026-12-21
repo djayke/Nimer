@@ -1,22 +1,22 @@
-package Expression.SymbolTable;
+package AST.SymbolTable;
 
+import AST.Expression.BlockExpression;
+import AST.Expression.Expression;
+import AST.Expression.FunctionExpression.ReturnExpression;
 import Antlr.TParser;
-import Expression.Value;
+import AST.Expression.Value;
 
-import java.util.ArrayList;
 import java.util.List;
-
-import static Util.Util.IsDigit;
 
 public class Method {
 
-    ArrayList<String> params;
-    TParser.BlockContext context;
-    TParser.ReturnContext return_;
+    List<String> params;
+    BlockExpression context;
+    ReturnExpression return_;
 
-    public Method(ArrayList<String> params, TParser.BlockContext ctx, TParser.ReturnContext ret) {
+    public Method(List<String> params, BlockExpression body, ReturnExpression ret) {
         this.params = params;
-        this.context = ctx;
+        this.context = body;
         this.return_ = ret;
     }
 
@@ -30,7 +30,7 @@ public class Method {
         // Preserve current execution environment
         TableSymbol previousScope = caller.table;
 
-        // Create a local scope linked to the previous one
+        // Local Scope linked to previous one
         caller.table = new TableSymbol(previousScope);
 
         try {
@@ -42,15 +42,17 @@ public class Method {
                 caller.table.assignVariable(param, argument);
             }
 
-            // Execute function body
-            Value result = caller.visit(this.context);
+            // Function body
+            Expression blockExpression = caller.visit(this.context);
+            blockExpression.evaluate();
 
-            // Evaluate return expression if present
-            if (this.return_ != null) {
-                result = caller.visit(this.return_.expr());
+            // Return
+            if(this.return_ != null) {
+                Expression returnCtx = caller.visit(this.return_.expr());
+                return returnCtx.evaluate();
             }
 
-            return result;
+            return Value.VOID;
         } finally {
             caller.table = previousScope;
         }

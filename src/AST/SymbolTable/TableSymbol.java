@@ -1,6 +1,6 @@
-package Expression.SymbolTable;
+package AST.SymbolTable;
 
-import Expression.Value;
+import AST.Expression.Value;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -25,7 +25,6 @@ public class TableSymbol {
 
     // Declare a variable in current scope
     public void declareVariable(String id) {
-
         if (var.containsKey(id)) {
             throw new IllegalStateException(
                     "Variable already declared: " + id
@@ -33,11 +32,11 @@ public class TableSymbol {
         }
 
         var.put(id, null);
+
     }
 
     // Search variable in current scope and parents
     public Value getVariable(String id) {
-
         if (var.containsKey(id)) {
             return var.get(id);
         }
@@ -53,21 +52,11 @@ public class TableSymbol {
 
     // Assign an existing variable
     public Value assignVariable(String id, Value value) {
-
-        if (value == null) {
-            throw new IllegalArgumentException(
-                    "Cannot assign null to variable: " + id
-            );
-        }
-
         if (var.containsKey(id)) {
-
             Value current = var.get(id);
 
             // First assignment determines the type
-            if (current != null &&
-                    !current.getType().equals(value.getType())) {
-
+            if (current != null && !current.getType().equals(value.getType())) {
                 throw new IllegalArgumentException(
                         "Type mismatch for variable: " + id
                 );

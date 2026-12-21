@@ -5,53 +5,69 @@ parse
  ;
 
 block
- : stat*
+ : statement*
  ;
 
-stat
- : assignment
- | declare
- | if_stat
- | while_stat
- | for_stat
- | method
- | log
- | atom_stat
+statement
+ : declareStatement
+ | assignmentStatement
+ | ifStatement
+ | whileStatement
+ | forStatement
+ | functionDeclaration
+ | functionCallStatement
+ | printStatement
  | OTHER {System.err.println("unknown char: " + $OTHER.text);}
  ;
 
-declare
+blockStatement
+ : OBRACE block CBRACE
+ | statement
+ ;
+
+declareStatement
  : VAR ID SCOL
  ;
 
-assignment
+assignmentStatement
  : ID ASSIGN expr SCOL
  ;
 
-if_stat
- : IF condition_block (ELSE IF condition_block)* (ELSE stat_block)?
+ifStatement
+ : IF condition_block (ELSE IF condition_block)* (ELSE blockStatement)?
  ;
 
 condition_block
- : expr stat_block
+ : expr blockStatement
  ;
 
-stat_block
- : OBRACE block CBRACE
- | stat
- ;
-
-return
+returnStatement
  : RETURN expr SCOL
  ;
 
-for_stat
- : FOR  assignment expr SCOL assignment stat_block
+forStatement
+ : FOR assignmentStatement expr SCOL assignmentStatement blockStatement
  ;
 
-while_stat
- : WHILE expr stat_block
+whileStatement
+ : WHILE expr blockStatement
  ;
+
+printStatement
+ : LOG expr SCOL
+ ;
+
+functionCallStatement
+ : functionCall SCOL
+ ;
+
+functionCall
+    : ID OPAR arguments? CPAR
+    ;
+
+functionDeclaration
+  : FUNC ID '(' parameters? ')' OBRACE block returnStatement? CBRACE
+  ;
 
 parameters
     : ID (',' ID)*
@@ -61,43 +77,47 @@ arguments
     : expr (',' expr)*
     ;
 
-
-method
- : FUNC ID '(' parameters? ')' OBRACE block return? CBRACE
- ;
-
-
-log
- : LOG expr SCOL
- ;
-
-atom_stat
- : atom SCOL
- ;
-
 expr
- : expr POW<assoc=right> expr           #powExpr
- | MINUS expr                           #unaryMinusExpr
- | NOT expr                             #notExpr
- | expr op=(MULT | DIV | MOD) expr      #multiplicationExpr
- | expr op=(PLUS | MINUS) expr          #additiveExpr
- | expr op=(LTEQ | GTEQ | LT | GT) expr #relationalExpr
- | expr op=(EQ | NEQ) expr              #equalityExpr
- | expr AND expr                        #andExpr
- | expr OR expr                         #orExpr
- | atom                                 #atomExpr
- | method                               #funcExpr
+    : logicalOrExpression
+    ;
+
+logicalOrExpression
+    : lval=logicalAndExpression (op=OR rval=logicalAndExpression)*
+    ;
+
+logicalAndExpression
+    : lval=logicalNotExpression (op=AND rval=logicalNotExpression)*
+    ;
+
+logicalNotExpression
+    : op=NOT lval=logicalNotExpression
+    | relationalExpression
+    ;
+
+relationalExpression
+ : lval=arithmeticExpression op=(LTEQ | GTEQ | LT | GT | EQ | NEQ) rval=arithmeticExpression
+ | arithmeticExpression
  ;
 
-atom
- : OPAR expr CPAR             #parExpr
- | (INT | FLOAT)              #numberAtom
- | (TRUE | FALSE)             #booleanAtom
- | ID                         #idAtom
- | ID OPAR arguments? CPAR    #funcAtom
- | STRING                     #stringAtom
- | NIL                        #nilAtom
+arithmeticExpression
+ : op=SUB lval=arithmeticExpression                                                 #numUnaryExpr
+ | <assoc=right> lval=arithmeticExpression op=POW rval=arithmeticExpression         #numPowExpr
+ | lval=arithmeticExpression op=(MUL | DIV | MOD)       rval=arithmeticExpression   #numMultiplicativeExpr
+ | lval=arithmeticExpression op=(ADD | SUB)             rval=arithmeticExpression   #numAdditiveExpr
+ | primaryExpression                                                                #abstractExpr
  ;
+
+
+primaryExpression
+ : (INT|FLOAT)      #numExpr
+ | STRING           #textExpr
+ | (TRUE|FALSE)     #booleanExpr
+ | NIL              #nilExpr
+ | functionCall     #funcIdExpr
+ | ID               #identifierExpr
+ | OPAR expr CPAR   #parExpr
+ ;
+
 
 OR : '||';
 AND : '&&';
@@ -107,9 +127,9 @@ GT : '>';
 LT : '<';
 GTEQ : '>=';
 LTEQ : '<=';
-PLUS : '+';
-MINUS : '-';
-MULT : '*';
+ADD : '+';
+SUB : '-';
+MUL : '*';
 DIV : '/';
 MOD : '%';
 POW : '^';

@@ -1,8 +1,8 @@
-package Expression;
+package AST.Expression;
 
 public class Value {
 
-    public static Value VOID = new Value(new Object());
+    public static final Value VOID = new Value(new Object());
 
     final Object value;
 
@@ -28,6 +28,14 @@ public class Value {
 
     public boolean isDouble() {
         return value instanceof Double;
+    }
+
+    public boolean isString() {
+        return value instanceof String;
+    }
+
+    public boolean isBoolean() {
+        return value instanceof Boolean;
     }
 
     @Override
@@ -60,5 +68,7 @@ public class Value {
     public String toString() {
         return String.valueOf(value);
     }
+
+
 }
 

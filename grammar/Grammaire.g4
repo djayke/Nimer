@@ -70,7 +70,7 @@ arithmeticExpression
  | lval=arithmeticExpression op=(MUL | DIV | MOD)       rval=arithmeticExpression   #numMultiplicativeExpr
  | lval=arithmeticExpression op=(ADD | SUB)             rval=arithmeticExpression   #numAdditiveExpr
  | lval=arithmeticExpression op=(LTEQ | GTEQ | LT | GT) rval=arithmeticExpression   #numRelationalExpr
- | lval=arithmeticExpression op=(EQ | NEQ)              rval=arithmeticExpression   #numRelationalExpr
+ | lval=arithmeticExpression op=(EQ | NEQ)              rval=arithmeticExpression   #numEqualityExpr
  | (INTEGER | REAL)                                                                 #numConstantExpr
  ;
 

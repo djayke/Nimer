@@ -1,4 +1,4 @@
-// Generated from /home/monkey/Desktop/Nimer3/T.g4 by ANTLR 4.13.1
+// Generated from /home/tychus/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
 package Antlr;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 
@@ -28,45 +28,55 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitBlock(TParser.BlockContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#stat}.
+	 * Enter a parse tree produced by {@link TParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void enterStat(TParser.StatContext ctx);
+	void enterStatement(TParser.StatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#stat}.
+	 * Exit a parse tree produced by {@link TParser#statement}.
 	 * @param ctx the parse tree
 	 */
-	void exitStat(TParser.StatContext ctx);
+	void exitStatement(TParser.StatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#declare}.
+	 * Enter a parse tree produced by {@link TParser#blockStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterDeclare(TParser.DeclareContext ctx);
+	void enterBlockStatement(TParser.BlockStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#declare}.
+	 * Exit a parse tree produced by {@link TParser#blockStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitDeclare(TParser.DeclareContext ctx);
+	void exitBlockStatement(TParser.BlockStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#assignment}.
+	 * Enter a parse tree produced by {@link TParser#declareStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterAssignment(TParser.AssignmentContext ctx);
+	void enterDeclareStatement(TParser.DeclareStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#assignment}.
+	 * Exit a parse tree produced by {@link TParser#declareStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitAssignment(TParser.AssignmentContext ctx);
+	void exitDeclareStatement(TParser.DeclareStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#if_stat}.
+	 * Enter a parse tree produced by {@link TParser#assignmentStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterIf_stat(TParser.If_statContext ctx);
+	void enterAssignmentStatement(TParser.AssignmentStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#if_stat}.
+	 * Exit a parse tree produced by {@link TParser#assignmentStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitIf_stat(TParser.If_statContext ctx);
+	void exitAssignmentStatement(TParser.AssignmentStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#ifStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterIfStatement(TParser.IfStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#ifStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitIfStatement(TParser.IfStatementContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#condition_block}.
 	 * @param ctx the parse tree
@@ -78,55 +88,85 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitCondition_block(TParser.Condition_blockContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#stat_block}.
+	 * Enter a parse tree produced by {@link TParser#returnStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterStat_block(TParser.Stat_blockContext ctx);
+	void enterReturnStatement(TParser.ReturnStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#stat_block}.
+	 * Exit a parse tree produced by {@link TParser#returnStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitStat_block(TParser.Stat_blockContext ctx);
+	void exitReturnStatement(TParser.ReturnStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#return}.
+	 * Enter a parse tree produced by {@link TParser#forStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterReturn(TParser.ReturnContext ctx);
+	void enterForStatement(TParser.ForStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#return}.
+	 * Exit a parse tree produced by {@link TParser#forStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitReturn(TParser.ReturnContext ctx);
+	void exitForStatement(TParser.ForStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#for_stat}.
+	 * Enter a parse tree produced by {@link TParser#whileStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterFor_stat(TParser.For_statContext ctx);
+	void enterWhileStatement(TParser.WhileStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#for_stat}.
+	 * Exit a parse tree produced by {@link TParser#whileStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitFor_stat(TParser.For_statContext ctx);
+	void exitWhileStatement(TParser.WhileStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#while_stat}.
+	 * Enter a parse tree produced by {@link TParser#printStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterWhile_stat(TParser.While_statContext ctx);
+	void enterPrintStatement(TParser.PrintStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#while_stat}.
+	 * Exit a parse tree produced by {@link TParser#printStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitWhile_stat(TParser.While_statContext ctx);
+	void exitPrintStatement(TParser.PrintStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#method}.
+	 * Enter a parse tree produced by {@link TParser#functionCallStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterMethod(TParser.MethodContext ctx);
+	void enterFunctionCallStatement(TParser.FunctionCallStatementContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#method}.
+	 * Exit a parse tree produced by {@link TParser#functionCallStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitMethod(TParser.MethodContext ctx);
+	void exitFunctionCallStatement(TParser.FunctionCallStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#functionCall}.
+	 * @param ctx the parse tree
+	 */
+	void enterFunctionCall(TParser.FunctionCallContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#functionCall}.
+	 * @param ctx the parse tree
+	 */
+	void exitFunctionCall(TParser.FunctionCallContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#functionDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterFunctionDeclaration(TParser.FunctionDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#functionDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitFunctionDeclaration(TParser.FunctionDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#parameters}.
+	 * @param ctx the parse tree
+	 */
+	void enterParameters(TParser.ParametersContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#parameters}.
+	 * @param ctx the parse tree
+	 */
+	void exitParameters(TParser.ParametersContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#arguments}.
 	 * @param ctx the parse tree
@@ -138,239 +178,197 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitArguments(TParser.ArgumentsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#log}.
+	 * Enter a parse tree produced by {@link TParser#expr}.
 	 * @param ctx the parse tree
 	 */
-	void enterLog(TParser.LogContext ctx);
+	void enterExpr(TParser.ExprContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#log}.
+	 * Exit a parse tree produced by {@link TParser#expr}.
 	 * @param ctx the parse tree
 	 */
-	void exitLog(TParser.LogContext ctx);
+	void exitExpr(TParser.ExprContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#atom_stat}.
+	 * Enter a parse tree produced by {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterAtom_stat(TParser.Atom_statContext ctx);
+	void enterLogicalOrExpression(TParser.LogicalOrExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#atom_stat}.
+	 * Exit a parse tree produced by {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitAtom_stat(TParser.Atom_statContext ctx);
+	void exitLogicalOrExpression(TParser.LogicalOrExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code notExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by {@link TParser#logicalAndExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterNotExpr(TParser.NotExprContext ctx);
+	void enterLogicalAndExpression(TParser.LogicalAndExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code notExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by {@link TParser#logicalAndExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitNotExpr(TParser.NotExprContext ctx);
+	void exitLogicalAndExpression(TParser.LogicalAndExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code funcExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by {@link TParser#logicalNotExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterFuncExpr(TParser.FuncExprContext ctx);
+	void enterLogicalNotExpression(TParser.LogicalNotExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code funcExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by {@link TParser#logicalNotExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitFuncExpr(TParser.FuncExprContext ctx);
+	void exitLogicalNotExpression(TParser.LogicalNotExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code unaryMinusExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterUnaryMinusExpr(TParser.UnaryMinusExprContext ctx);
+	void enterRelationalExpression(TParser.RelationalExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code unaryMinusExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitUnaryMinusExpr(TParser.UnaryMinusExprContext ctx);
+	void exitRelationalExpression(TParser.RelationalExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code multiplicationExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code numAdditiveExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterMultiplicationExpr(TParser.MultiplicationExprContext ctx);
+	void enterNumAdditiveExpr(TParser.NumAdditiveExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code multiplicationExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code numAdditiveExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitMultiplicationExpr(TParser.MultiplicationExprContext ctx);
+	void exitNumAdditiveExpr(TParser.NumAdditiveExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code atomExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code abstractExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterAtomExpr(TParser.AtomExprContext ctx);
+	void enterAbstractExpr(TParser.AbstractExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code atomExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code abstractExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitAtomExpr(TParser.AtomExprContext ctx);
+	void exitAbstractExpr(TParser.AbstractExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code orExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code numUnaryExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterOrExpr(TParser.OrExprContext ctx);
+	void enterNumUnaryExpr(TParser.NumUnaryExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code orExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code numUnaryExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitOrExpr(TParser.OrExprContext ctx);
+	void exitNumUnaryExpr(TParser.NumUnaryExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code additiveExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code numMultiplicativeExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterAdditiveExpr(TParser.AdditiveExprContext ctx);
+	void enterNumMultiplicativeExpr(TParser.NumMultiplicativeExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code additiveExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code numMultiplicativeExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitAdditiveExpr(TParser.AdditiveExprContext ctx);
+	void exitNumMultiplicativeExpr(TParser.NumMultiplicativeExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code powExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code numPowExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterPowExpr(TParser.PowExprContext ctx);
+	void enterNumPowExpr(TParser.NumPowExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code powExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code numPowExpr}
+	 * labeled alternative in {@link TParser#arithmeticExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitPowExpr(TParser.PowExprContext ctx);
+	void exitNumPowExpr(TParser.NumPowExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code relationalExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code numExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationalExpr(TParser.RelationalExprContext ctx);
+	void enterNumExpr(TParser.NumExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code relationalExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code numExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationalExpr(TParser.RelationalExprContext ctx);
+	void exitNumExpr(TParser.NumExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code equalityExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code textExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterEqualityExpr(TParser.EqualityExprContext ctx);
+	void enterTextExpr(TParser.TextExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code equalityExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code textExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitEqualityExpr(TParser.EqualityExprContext ctx);
+	void exitTextExpr(TParser.TextExprContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code andExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Enter a parse tree produced by the {@code booleanExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterAndExpr(TParser.AndExprContext ctx);
+	void enterBooleanExpr(TParser.BooleanExprContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code andExpr}
-	 * labeled alternative in {@link TParser#expr}.
+	 * Exit a parse tree produced by the {@code booleanExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitAndExpr(TParser.AndExprContext ctx);
+	void exitBooleanExpr(TParser.BooleanExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code nilExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterNilExpr(TParser.NilExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code nilExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitNilExpr(TParser.NilExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code funcIdExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterFuncIdExpr(TParser.FuncIdExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code funcIdExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitFuncIdExpr(TParser.FuncIdExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code identifierExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdentifierExpr(TParser.IdentifierExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code identifierExpr}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdentifierExpr(TParser.IdentifierExprContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code parExpr}
-	 * labeled alternative in {@link TParser#atom}.
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
 	void enterParExpr(TParser.ParExprContext ctx);
 	/**
 	 * Exit a parse tree produced by the {@code parExpr}
-	 * labeled alternative in {@link TParser#atom}.
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
 	void exitParExpr(TParser.ParExprContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code numberAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void enterNumberAtom(TParser.NumberAtomContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code numberAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void exitNumberAtom(TParser.NumberAtomContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code booleanAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void enterBooleanAtom(TParser.BooleanAtomContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code booleanAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void exitBooleanAtom(TParser.BooleanAtomContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code idAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void enterIdAtom(TParser.IdAtomContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code idAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void exitIdAtom(TParser.IdAtomContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code funcAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void enterFuncAtom(TParser.FuncAtomContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code funcAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void exitFuncAtom(TParser.FuncAtomContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code stringAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void enterStringAtom(TParser.StringAtomContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code stringAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void exitStringAtom(TParser.StringAtomContext ctx);
-	/**
-	 * Enter a parse tree produced by the {@code nilAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void enterNilAtom(TParser.NilAtomContext ctx);
-	/**
-	 * Exit a parse tree produced by the {@code nilAtom}
-	 * labeled alternative in {@link TParser#atom}.
-	 * @param ctx the parse tree
-	 */
-	void exitNilAtom(TParser.NilAtomContext ctx);
 }
