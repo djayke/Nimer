@@ -1,6 +1,6 @@
 package AST.Expression;
 
-import AST.Expression.TypeExpression.Type.Type;
+import AST.Expression.TypeExpression.Type.TypeExpression;
 
 public class Value {
 
@@ -16,9 +16,7 @@ public class Value {
         return (Boolean)value;
     }
 
-    public Double asDouble() {
-        return (Double)value;
-    }
+    public Double asDouble() {return (Double)value;}
 
     public String asString() {
         return String.valueOf(value);
@@ -34,14 +32,6 @@ public class Value {
 
     public boolean isBoolean() {
         return value instanceof Boolean;
-    }
-
-    public Type getType() {
-        if (value instanceof Double) return Type.NUM;
-        if (value instanceof Boolean) return Type.BOOL;
-        if (value instanceof String) return Type.TEXT;
-
-        throw new IllegalStateException("Unsupported value type");
     }
 
     @Override

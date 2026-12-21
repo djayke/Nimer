@@ -26,7 +26,7 @@ blockStatement
  ;
 
 declareStatement
- : type=(NUM|BOOL|TEXT) ID SCOL
+ : VAR ID SCOL
  ;
 
 assignmentStatement
@@ -62,8 +62,8 @@ functionCallStatement
  ;
 
 functionCall
-    : ID OPAR arguments? CPAR
-    ;
+ : ID OPAR arguments? CPAR
+ ;
 
 functionDeclaration
   : FUNC ID '(' parameters? ')' OBRACE block returnStatement? CBRACE
@@ -73,7 +73,7 @@ parameters
   : parameter (',' parameter)*;
 
 parameter
-  : type=(NUM | BOOL | TEXT) ID;
+  : ID;
 
 arguments
     : expr (',' expr)*
@@ -112,13 +112,21 @@ arithmeticExpression
  ;
 
 primaryExpression
- : (INT|FLOAT)      #numExpr
- | STRING           #textConstExpr
- | (TRUE|FALSE)     #booleanExpr
- | NIL              #nilExpr
- | functionCall     #funcIdExpr
- | ID               #identifierExpr
+ : constantExpr     #constExpr
+ | variableExpr     #refExpr
  | OPAR expr CPAR   #parExpr
+ ;
+
+ variableExpr
+ : functionCall     #functionRefExpr
+ | ID               #variableRefExpr
+ ;
+
+ constantExpr
+ : (INT|FLOAT)      #constNumExpr
+ | STRING           #constTextExpr
+ | (TRUE|FALSE)     #constBoolExpr
+ | NIL              #constNullExpr
  ;
 
 
@@ -156,9 +164,7 @@ FOR : 'for';
 FUNC : 'func';
 RETURN : 'return';
 LOG : 'log';
-NUM : 'num';
-BOOL : 'bool';
-TEXT : 'text';
+VAR : 'var';
 
 ID
  : [a-zA-Z_] [a-zA-Z_0-9]*

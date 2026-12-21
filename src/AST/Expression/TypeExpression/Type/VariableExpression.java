@@ -3,7 +3,7 @@ package AST.Expression.TypeExpression.Type;
 import AST.Expression.Expression;
 import AST.Expression.Value;
 import AST.Interface.Evaluable;
-import AST.SymbolTable.AbstractSyntaxTree;
+import AST.AbstractSyntaxTree;
 
 public class VariableExpression extends Expression implements Evaluable {
 
@@ -18,7 +18,7 @@ public class VariableExpression extends Expression implements Evaluable {
 
     @Override
     public Value evaluate() {
-        Value value = ast.table.getVariable(id).getValue();
+        Value value = ast.table.getVariable(id);
 
         if(value == null) {
             throw new RuntimeException("No such id" + id);

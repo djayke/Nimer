@@ -1,24 +1,19 @@
-package AST.SymbolTable;
+package AST;
 
 import AST.Expression.*;
-import AST.Expression.ControlFlowExpression.BlockExpression;
-import AST.Expression.ControlFlowExpression.ForExpression;
-import AST.Expression.ControlFlowExpression.IfExpression;
-import AST.Expression.ControlFlowExpression.WhileExpression;
-import AST.Expression.FunctionExpression.FunctionCallExpression;
-import AST.Expression.FunctionExpression.FunctionDeclarationExpression;
-import AST.Expression.FunctionExpression.ReturnExpression;
-import AST.Expression.MemoryAllocationExpression.AssignementExpression;
-import AST.Expression.TypeExpression.Type.ConstantExpression;
-import AST.Expression.MemoryAllocationExpression.DeclarationExpression;
-import AST.Expression.TypeExpression.Type.VariableExpression;
-import AST.Expression.SystemCallExpression.PrintExpression;
-import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
-import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
-import AST.Expression.TypeExpression.Type.ArithmeticExpression;
-import AST.Expression.TypeExpression.Type.BooleanExpression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
-import AST.Expression.TypeExpression.Type.Type;
+import AST.Expression.TypeExpression.Type.*;
+import AST.Factory.OperatorFactory;
+import AST.Statement.BranchStatement.BlockExpression;
+import AST.Statement.BranchStatement.ForExpression;
+import AST.Statement.BranchStatement.IfExpression;
+import AST.Statement.BranchStatement.WhileExpression;
+import AST.Statement.BranchStatement.FunctionStatement.FunctionCallExpression;
+import AST.Statement.BranchStatement.FunctionStatement.ReturnExpression;
+import AST.Statement.MemoryStatement.AssignementExpression;
+import AST.Statement.MemoryStatement.DeclarationExpression;
+import AST.Statement.SystemCallStatement.PrintExpression;
+import AST.Statement.StatementExpression;
+import AST.SymbolTable.TableSymbol;
 import Antlr.TBaseVisitor;
 import Antlr.TParser;
 import org.antlr.v4.runtime.misc.NotNull;
@@ -68,28 +63,29 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
     @Override
     public StatementExpression visitDeclareStatement(TParser.DeclareStatementContext ctx) {
         String identifier = ctx.ID().getText();
+        return new DeclarationExpression(identifier, this);
 
-        return switch (ctx.type.getType()) {
-            case TParser.NUM -> new DeclarationExpression(identifier, Type.NUM, this);
-            case TParser.BOOL -> new DeclarationExpression(identifier, Type.BOOL, this);
-            case TParser.TEXT -> new DeclarationExpression(identifier, Type.TEXT, this);
-            default -> throw new IllegalArgumentException("Unknown type");
-        };
+//        return switch (ctx..type.getType()) {
+//            case TParser.NUM -> new DeclarationExpression(identifier, TypeExpression.NUM, this);
+//            case TParser.BOOL -> new DeclarationExpression(identifier, TypeExpression.BOOL, this);
+//            case TParser.TEXT -> new DeclarationExpression(identifier, TypeExpression.TEXT, this);
+//            default -> throw new IllegalArgumentException("Unknown type");
+//        };
     }
 
     // if override
     @Override
     public StatementExpression visitIfStatement(TParser.IfStatementContext ctx) {
         List<Expression> conditions = new ArrayList<>();
-        List<Expression> blocks = new ArrayList<>();
+        List<StatementExpression> blocks = new ArrayList<>();
 
         for (TParser.Condition_blockContext condition : ctx.condition_block()) {
             conditions.add(visit(condition.expr()));
-            blocks.add(visit(condition.blockStatement()));
+            blocks.add(((StatementExpression)visit(condition.blockStatement())));
         }
 
-        Expression elseBlock = ctx.blockStatement() != null
-                ? visit(ctx.blockStatement())
+        StatementExpression elseBlock = ctx.blockStatement() != null
+                ? (StatementExpression) visit(ctx.blockStatement())
                 : null;
 
         return new IfExpression(conditions, blocks, elseBlock);
@@ -99,7 +95,7 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
     @Override
     public StatementExpression visitWhileStatement(TParser.WhileStatementContext ctx) {
         Expression condition = visit(ctx.expr());
-        Expression block = visit(ctx.blockStatement());
+        StatementExpression block = (StatementExpression) visit(ctx.blockStatement());
 
         return new WhileExpression(condition, block);
     }
@@ -107,10 +103,10 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
     @Override
     public StatementExpression visitForStatement(TParser.ForStatementContext ctx) {
 
-        Expression initialization = visit(ctx.assignmentStatement(0));
+        StatementExpression initialization = (StatementExpression) visit(ctx.assignmentStatement(0));
         Expression condition = visit(ctx.expr());
-        Expression increment = visit(ctx.assignmentStatement(1));
-        Expression block = visit(ctx.blockStatement());
+        StatementExpression increment = (StatementExpression) visit(ctx.assignmentStatement(1));
+        StatementExpression block = (StatementExpression) visit(ctx.blockStatement());
 
         return new ForExpression(
                 initialization,
@@ -144,7 +140,7 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
 
     @Override
     public StatementExpression visitFunctionDeclaration(TParser.FunctionDeclarationContext ctx) {
-        return new FunctionDeclarationExpression(ctx, this);
+        return new FunctionExpression(ctx, this);
     }
 
     @Override
@@ -154,9 +150,10 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
 
     @Override
     public Expression visitLogicalOrExpr(TParser.LogicalOrExprContext ctx) {
-        Expression left = visit(ctx.lval);
-        Expression right = visit(ctx.rval);
-        return new BooleanExpression(left, right, BinaryOperator.OR);
+        return new BooleanExpression(
+                visit(ctx.lval),
+                visit(ctx.rval),
+                OperatorFactory.binary(ctx.op.getType()));
     }
 
     @Override
@@ -166,9 +163,10 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
 
     @Override
     public Expression visitLogicalAndExpr(TParser.LogicalAndExprContext ctx) {
-        Expression left = visit(ctx.lval);
-        Expression right = visit(ctx.rval);
-        return new BooleanExpression(left, right, BinaryOperator.AND);
+        return new BooleanExpression(
+                visit(ctx.lval),
+                visit(ctx.rval),
+                OperatorFactory.binary(ctx.op.getType()));
     }
 
     @Override
@@ -178,8 +176,10 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
 
     @Override
     public Expression visitLogicalNotExpr(TParser.LogicalNotExprContext ctx) {
-        Expression operand = visit(ctx.lval);
-        return new BooleanExpression(operand, UnaryOperator.NOT);
+        return new BooleanExpression(
+                visit(ctx.lval),
+                OperatorFactory.unary(ctx.op.getType())
+        );
     }
 
     @Override
@@ -189,74 +189,46 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
 
     @Override
     public Expression visitRelationalExpr(TParser.RelationalExprContext ctx) {
-        Expression left = visit(ctx.lval);
-        Expression right = visit(ctx.rval);
-
-        BinaryOperator operator = switch (ctx.op.getType()){
-            case TParser.LT -> BinaryOperator.LESS_THAN;
-            case TParser.LTEQ -> BinaryOperator.LESS_THAN_OR_EQUAL;
-            case TParser.GT -> BinaryOperator.GREATER_THAN;
-            case TParser.GTEQ -> BinaryOperator.GREATER_THAN_OR_EQUAL;
-            case TParser.EQ -> BinaryOperator.EQUAL;
-            case TParser.NEQ -> BinaryOperator.NOT_EQUAL;
-            default -> throw new IllegalArgumentException("Unknow Operator");
-        };
-
-        return new BooleanExpression(left, right, operator);
+        return new BooleanExpression(
+                visit(ctx.lval),
+                visit(ctx.rval),
+                OperatorFactory.binary(ctx.op.getType())
+        );
     }
 
     @Override
     public Expression visitNumPowExpr(TParser.NumPowExprContext ctx) {
-        Expression left = visit(ctx.lval);
-        Expression right = visit(ctx.rval);
-
-        BinaryOperator operator = switch (ctx.op.getType()){
-            case TParser.POW -> BinaryOperator.POW;
-            default -> throw new IllegalArgumentException("Unknow Operator");
-        };
-
-        return new ArithmeticExpression(left, right, operator);
+        return new ArithmeticExpression(
+                visit(ctx.lval),
+                visit(ctx.rval),
+                OperatorFactory.binary(ctx.op.getType())
+        );
     }
 
     @Override
     public Expression visitNumUnaryExpr(TParser.NumUnaryExprContext ctx) {
-        Expression operand = visit(ctx.lval);
-
-        UnaryOperator operator = switch (ctx.op.getType()){
-            case TParser.SUB -> UnaryOperator.NEGATIVE;
-            default -> throw new IllegalArgumentException("Unknow Operator");
-        };
-
-        return new ArithmeticExpression(operand, operator);
+        return new ArithmeticExpression(
+                visit(ctx.lval),
+                OperatorFactory.unary(ctx.op.getType())
+        );
     }
 
     @Override
     public Expression visitNumMultiplicativeExpr(@NotNull TParser.NumMultiplicativeExprContext ctx) {
-        Expression left = visit(ctx.lval);
-        Expression right = visit(ctx.rval);
-
-        BinaryOperator operator = switch (ctx.op.getType()){
-            case TParser.MUL -> BinaryOperator.MUL;
-            case TParser.DIV -> BinaryOperator.DIV;
-            case TParser.MOD -> BinaryOperator.MOD;
-            default -> throw new IllegalArgumentException("Unknow Operator");
-        };
-
-        return new ArithmeticExpression(left, right, operator);
+        return new ArithmeticExpression(
+                visit(ctx.lval),
+                visit(ctx.rval),
+                OperatorFactory.binary(ctx.op.getType())
+        );
     }
 
     @Override
     public Expression visitNumAdditiveExpr(@NotNull TParser.NumAdditiveExprContext ctx) {
-        Expression left = visit(ctx.lval);
-        Expression right = visit(ctx.rval);
-
-        BinaryOperator operator = switch (ctx.op.getType()){
-            case TParser.ADD -> BinaryOperator.ADD;
-            case TParser.SUB -> BinaryOperator.SUB;
-            default -> throw new IllegalArgumentException("Unknow Operator");
-        };
-
-        return new ArithmeticExpression(left, right, operator);
+        return new ArithmeticExpression(
+                visit(ctx.lval),
+                visit(ctx.rval),
+                OperatorFactory.binary(ctx.op.getType())
+        );
     }
 
     @Override
@@ -264,15 +236,16 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
         return visit(ctx.primaryExpression());
     }
 
+
     @Override
-    public Expression visitNumExpr(TParser.NumExprContext ctx) {
+    public Expression visitConstNumExpr(TParser.ConstNumExprContext ctx) {
         return new ConstantExpression(
                 new Value(Double.valueOf(ctx.getText()))
         );
     }
 
     @Override
-    public Expression visitTextPrimaryExpr(TParser.TextPrimaryExprContext ctx) {
+    public Expression visitConstTextExpr(TParser.ConstTextExprContext ctx) {
         String str = ctx.STRING().getText();
 
         return new ConstantExpression(
@@ -280,37 +253,31 @@ public class AbstractSyntaxTree extends TBaseVisitor<Expression> {
         );
     }
 
-
     @Override
-    public Expression visitBooleanExpr(TParser.BooleanExprContext ctx) {
+    public Expression visitConstBoolExpr(TParser.ConstBoolExprContext ctx) {
         return new ConstantExpression(
                 new Value(Boolean.parseBoolean(ctx.getText()))
         );
     }
 
-
     @Override
-    public Expression visitNilExpr(TParser.NilExprContext ctx) {
+    public Expression visitConstNullExpr(TParser.ConstNullExprContext ctx) {
         return new ConstantExpression(new Value(null));
     }
 
-
     @Override
-    public Expression visitIdentifierExpr(TParser.IdentifierExprContext ctx) {
+    public Expression visitVariableRefExpr(TParser.VariableRefExprContext ctx) {
         return new VariableExpression(ctx.ID().getText(), this);
     }
 
-
     @Override
-    public Expression visitFuncIdExpr(TParser.FuncIdExprContext ctx) {
+    public Expression visitFunctionRefExpr(TParser.FunctionRefExprContext ctx) {
         return visit(ctx.functionCall());
     }
 
-    // expr overrides
     @Override
     public Expression visitParExpr(TParser.ParExprContext ctx) {
         return this.visit(ctx.expr());
     }
-
 
 }

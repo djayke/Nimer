@@ -1,15 +1,15 @@
-package AST.Expression.ControlFlowExpression;
+package AST.Statement.BranchStatement;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
+import AST.Statement.StatementExpression;
 import AST.Expression.Value;
 
-public class WhileExpression extends StatementExpression {
+public class WhileExpression extends ControlExpression {
 
     private final Expression condition;
-    private final Expression block;
+    private final StatementExpression block;
 
-    public WhileExpression(Expression condition, Expression block) {
+    public WhileExpression(Expression condition, StatementExpression block) {
         this.condition = condition;
         this.block = block;
     }
@@ -17,7 +17,7 @@ public class WhileExpression extends StatementExpression {
     @Override
     public Value evaluate() {
         while (evaluateExpression(condition).asBoolean()) {
-            evaluateExpression(block);
+            block.evaluate();
         }
 
         return Value.VOID;

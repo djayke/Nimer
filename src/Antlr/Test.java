@@ -1,9 +1,8 @@
 package Antlr;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Interface.Evaluable;
-import AST.SymbolTable.AbstractSyntaxTree;
+import AST.AbstractSyntaxTree;
 import org.antlr.v4.runtime.ANTLRFileStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;

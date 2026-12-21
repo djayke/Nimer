@@ -1,17 +1,16 @@
-package AST.SymbolTable;
-
-import AST.Expression.TypeExpression.Type.Type;
+package AST.SymbolTable.Definition;
+import AST.Expression.TypeExpression.Type.TypeExpression;
 import AST.Expression.Value;
 
 public class Variable {
-    private final Type type;
+    private final TypeExpression type;
     private Value value;
 
-    public Variable(Type type) {
+    public Variable(TypeExpression type) {
         this.type = type;
     }
 
-    public Type getType() {
+    public TypeExpression getType() {
         return type;
     }
 

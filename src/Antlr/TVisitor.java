@@ -1,4 +1,4 @@
-// Generated from /home/tychus/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
+// Generated from /home/jayjay14122/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
 package Antlr;
 import org.antlr.v4.runtime.tree.ParseTreeVisitor;
 
@@ -216,47 +216,19 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNumPowExpr(TParser.NumPowExprContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code numExpr}
+	 * Visit a parse tree produced by the {@code constExpr}
 	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitNumExpr(TParser.NumExprContext ctx);
+	T visitConstExpr(TParser.ConstExprContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code textPrimaryExpr}
+	 * Visit a parse tree produced by the {@code refExpr}
 	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitTextPrimaryExpr(TParser.TextPrimaryExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code booleanExpr}
-	 * labeled alternative in {@link TParser#primaryExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitBooleanExpr(TParser.BooleanExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code nilExpr}
-	 * labeled alternative in {@link TParser#primaryExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitNilExpr(TParser.NilExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code funcIdExpr}
-	 * labeled alternative in {@link TParser#primaryExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFuncIdExpr(TParser.FuncIdExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code identifierExpr}
-	 * labeled alternative in {@link TParser#primaryExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitIdentifierExpr(TParser.IdentifierExprContext ctx);
+	T visitRefExpr(TParser.RefExprContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code parExpr}
 	 * labeled alternative in {@link TParser#primaryExpression}.
@@ -265,17 +237,45 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitParExpr(TParser.ParExprContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code textAdditiveExpr}
-	 * labeled alternative in {@link TParser#textExpression}.
+	 * Visit a parse tree produced by the {@code functionRefExpr}
+	 * labeled alternative in {@link TParser#variableExpr}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitTextAdditiveExpr(TParser.TextAdditiveExprContext ctx);
+	T visitFunctionRefExpr(TParser.FunctionRefExprContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code textExpr}
-	 * labeled alternative in {@link TParser#textExpression}.
+	 * Visit a parse tree produced by the {@code variableRefExpr}
+	 * labeled alternative in {@link TParser#variableExpr}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitTextExpr(TParser.TextExprContext ctx);
+	T visitVariableRefExpr(TParser.VariableRefExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code constNumExpr}
+	 * labeled alternative in {@link TParser#constantExpr}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitConstNumExpr(TParser.ConstNumExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code constTextExpr}
+	 * labeled alternative in {@link TParser#constantExpr}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitConstTextExpr(TParser.ConstTextExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code constBoolExpr}
+	 * labeled alternative in {@link TParser#constantExpr}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitConstBoolExpr(TParser.ConstBoolExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code constNullExpr}
+	 * labeled alternative in {@link TParser#constantExpr}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitConstNullExpr(TParser.ConstNullExprContext ctx);
 }

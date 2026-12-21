@@ -12,10 +12,8 @@ public class ConstantExpression extends Expression implements Evaluable {
         this.value = value;
     }
 
-    public Value getValue() {
+    @Override
+    public Value evaluate() {
         return value;
     }
-
-    @Override
-    public Value evaluate() { return value; }
 }

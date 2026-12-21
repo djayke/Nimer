@@ -1,9 +1,9 @@
-package AST.Expression.MemoryAllocationExpression;
+package AST.Statement.MemoryStatement;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.Value;
-import AST.SymbolTable.AbstractSyntaxTree;
+import AST.Statement.StatementExpression;
+import AST.AbstractSyntaxTree;
 
 public class AssignementExpression extends StatementExpression {
     private final String id;
@@ -19,7 +19,7 @@ public class AssignementExpression extends StatementExpression {
     @Override
     public Value evaluate() {
         Value value = evaluateExpression(expression);
-        return ast.table.assignVariable(id, value).getValue();
+        return ast.table.assignVariable(id, value);
     }
 }
 

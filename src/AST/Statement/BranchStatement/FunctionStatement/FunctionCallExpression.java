@@ -1,10 +1,10 @@
-package AST.Expression.FunctionExpression;
+package AST.Statement.BranchStatement.FunctionStatement;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
+import AST.Statement.StatementExpression;
 import AST.Expression.Value;
-import AST.SymbolTable.AbstractSyntaxTree;
-import AST.SymbolTable.Method;
+import AST.AbstractSyntaxTree;
+import AST.SymbolTable.Definition.Method;
 import Antlr.TParser;
 
 import java.util.ArrayList;
@@ -30,16 +30,16 @@ public class FunctionCallExpression extends StatementExpression {
 
     @Override
     public Value evaluate() {
-        List<Value> values = new ArrayList<>();
-
-        for(Expression arg : arguments){
-            values.add(evaluateExpression(arg));
-        }
-
         Method method = ast.table.getFunction(id);
 
         if (method == null) {
             throw new RuntimeException("Function not declared: " + id);
+        }
+
+        List<Value> values = new ArrayList<>();
+
+        for(Expression arg : arguments){
+            values.add(evaluateExpression(arg));
         }
 
         return method.call(values, ast);
