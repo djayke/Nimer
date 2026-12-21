@@ -1,23 +1,23 @@
 
-func carre(x)
+func carre(num x)
 {
     return x+x;
 }
 
-var e;
+num e;
 e = carre(3);
 log e;
 
-var f;
+num f;
 f = carre(1) + carre(1);
 log f;
 
-func cube(e,f)
+func cube(num e, num f)
 {
     return e * f;
 }
 
-var g;
+num g;
 g = cube(3,4);
 log g;
 
@@ -26,11 +26,11 @@ func compose()
     return carre(5);
 }
 
-var h;
+num h;
 h = compose();
 log h;
 
-func recursive(a)
+func recursive(num a)
 {
     if(a>1)
     {
@@ -39,30 +39,30 @@ func recursive(a)
     return a;
 }
 
-var i;
+num i;
 i = recursive(3);
 log i;
 
-func t(e)
+func t(num e)
 {
     return carre(e);
 }
 
 log e;
-var j;
+num j;
 j = t(2);
 log j;
 
-var y;
+text y;
 y = "abc";
 log y;
 
-func u(test)
+func u(text test)
 {
     return test + " add";
 }
 
-var z;
+text z;
 z = u(y);
 log z;
 

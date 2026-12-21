@@ -26,7 +26,7 @@ blockStatement
  ;
 
 declareStatement
- : VAR ID SCOL
+ : type=(NUM|BOOL|TEXT) ID SCOL
  ;
 
 assignmentStatement
@@ -70,8 +70,10 @@ functionDeclaration
   ;
 
 parameters
-    : ID (',' ID)*
-    ;
+  : parameter (',' parameter)*;
+
+parameter
+  : type=(NUM | BOOL | TEXT) ID;
 
 arguments
     : expr (',' expr)*
@@ -82,21 +84,23 @@ expr
     ;
 
 logicalOrExpression
-    : lval=logicalAndExpression (op=OR rval=logicalAndExpression)*
+    : lval=logicalAndExpression op=OR rval=logicalOrExpression  #logicalOrExpr
+    | logicalAndExpression                                      #logicalOrPass
     ;
 
 logicalAndExpression
-    : lval=logicalNotExpression (op=AND rval=logicalNotExpression)*
+    : lval=logicalNotExpression op=AND rval=logicalAndExpression #logicalAndExpr
+    | logicalNotExpression                                       #logicalAndPass
     ;
 
 logicalNotExpression
-    : op=NOT lval=logicalNotExpression
-    | relationalExpression
+    : op=NOT lval=logicalNotExpression      #logicalNotExpr
+    | relationalExpression                  #logicalRelationalExpr
     ;
 
 relationalExpression
- : lval=arithmeticExpression op=(LTEQ | GTEQ | LT | GT | EQ | NEQ) rval=arithmeticExpression
- | arithmeticExpression
+ : lval=arithmeticExpression op=(LTEQ | GTEQ | LT | GT | EQ | NEQ) rval=arithmeticExpression #relationalExpr
+ | arithmeticExpression                                                                      #arithmeticExpr
  ;
 
 arithmeticExpression
@@ -107,16 +111,16 @@ arithmeticExpression
  | primaryExpression                                                                #abstractExpr
  ;
 
-
 primaryExpression
  : (INT|FLOAT)      #numExpr
- | STRING           #textExpr
+ | STRING           #textConstExpr
  | (TRUE|FALSE)     #booleanExpr
  | NIL              #nilExpr
  | functionCall     #funcIdExpr
  | ID               #identifierExpr
  | OPAR expr CPAR   #parExpr
  ;
+
 
 
 OR : '||';
@@ -152,7 +156,9 @@ FOR : 'for';
 FUNC : 'func';
 RETURN : 'return';
 LOG : 'log';
-VAR : 'var';
+NUM : 'num';
+BOOL : 'bool';
+TEXT : 'text';
 
 ID
  : [a-zA-Z_] [a-zA-Z_0-9]*

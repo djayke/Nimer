@@ -1,13 +1,15 @@
 package AST.Expression.TypeExpression.Operation;
 
 import AST.Expression.Expression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryExpression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryExpression;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
 import AST.Expression.Value;
+import AST.Interface.Evaluable;
 
-public abstract class OperationExpression extends Expression implements BinaryExpression, UnaryExpression {
+public abstract class OperationExpression extends StatementExpression implements BinaryExpression, UnaryExpression {
     protected final Expression left;
     protected final Expression right;
     protected final Expression operand;
@@ -85,14 +87,14 @@ public abstract class OperationExpression extends Expression implements BinaryEx
 
     protected Value evaluateBinary() {
         return evaluateOperation(
-                getLeft().evaluate(),
-                getRight().evaluate()
+                evaluateExpression(getLeft()),
+                evaluateExpression(getRight())
         );
     }
 
     protected Value evaluateUnary() {
         return evaluateOperation(
-                getOperand().evaluate()
+                evaluateExpression(getOperand())
         );
     }
 

@@ -1,21 +1,22 @@
 package AST.Expression.FunctionExpression;
 
 import AST.Expression.Expression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.Value;
+import AST.SymbolTable.AbstractSyntaxTree;
 import AST.SymbolTable.Method;
 import Antlr.TParser;
-import AST.SymbolTable.AbstractSyntaxTreeOld;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class FunctionCallExpression extends Expression {
+public class FunctionCallExpression extends StatementExpression {
 
     private final String id;
-    private final AbstractSyntaxTreeOld ast;
+    private final AbstractSyntaxTree ast;
     private final List<Expression> arguments = new ArrayList<>();
 
-    public FunctionCallExpression(TParser.FuncAtomContext ctx, AbstractSyntaxTreeOld abstractSyntaxTree)
+    public FunctionCallExpression(TParser.FunctionCallContext ctx, AbstractSyntaxTree abstractSyntaxTree)
     {
         this.id = ctx.ID().getText();
         this.ast = abstractSyntaxTree;
@@ -32,7 +33,7 @@ public class FunctionCallExpression extends Expression {
         List<Value> values = new ArrayList<>();
 
         for(Expression arg : arguments){
-            values.add(arg.evaluate());
+            values.add(evaluateExpression(arg));
         }
 
         Method method = ast.table.getFunction(id);

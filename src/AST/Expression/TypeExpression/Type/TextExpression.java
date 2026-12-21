@@ -2,11 +2,11 @@ package AST.Expression.TypeExpression.Type;
 
 import AST.Expression.Expression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
+import AST.Expression.TypeExpression.Operation.OperationExpression;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
-import AST.Expression.TypeExpression.TypeExpression;
 import AST.Expression.Value;
 
-public class TextExpression extends TypeExpression {
+public class TextExpression extends OperationExpression {
 
     public TextExpression(Expression left, Expression right, BinaryOperator operator) {
         super(left, right, operator);

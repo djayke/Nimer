@@ -1,8 +1,9 @@
 package AST.SymbolTable;
 
-import AST.Expression.BlockExpression;
+import AST.Expression.ControlFlowExpression.BlockExpression;
 import AST.Expression.Expression;
 import AST.Expression.FunctionExpression.ReturnExpression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
 import Antlr.TParser;
 import AST.Expression.Value;
 
@@ -10,14 +11,14 @@ import java.util.List;
 
 public class Method {
 
-    List<String> params;
-    BlockExpression context;
-    ReturnExpression return_;
+    private final List<Parameter> params;
+    private final BlockExpression blockExpression;
+    private final ReturnExpression returnCtx;
 
-    public Method(List<String> params, BlockExpression body, ReturnExpression ret) {
+    public Method(List<Parameter> params, BlockExpression body, ReturnExpression ret) {
         this.params = params;
-        this.context = body;
-        this.return_ = ret;
+        this.blockExpression = body;
+        this.returnCtx = ret;
     }
 
     public Value call(List<Value> arguments, AbstractSyntaxTree caller) {
@@ -36,19 +37,17 @@ public class Method {
         try {
             // Bind arguments to function parameters
             for (int i = 0; i < params.size(); i++) {
-                String param = params.get(i);
+                Parameter param = params.get(i);
                 Value argument = arguments.get(i);
-                caller.table.declareVariable(param);
-                caller.table.assignVariable(param, argument);
+                caller.table.declareVariable(param.getId(), param.getType());
+                caller.table.assignVariable(param.getId(), argument);
             }
 
             // Function body
-            Expression blockExpression = caller.visit(this.context);
             blockExpression.evaluate();
 
             // Return
-            if(this.return_ != null) {
-                Expression returnCtx = caller.visit(this.return_.expr());
+            if(this.returnCtx != null) {
                 return returnCtx.evaluate();
             }
 

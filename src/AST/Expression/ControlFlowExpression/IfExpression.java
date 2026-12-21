@@ -1,11 +1,12 @@
 package AST.Expression.ControlFlowExpression;
 
 import AST.Expression.Expression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.Value;
 
 import java.util.List;
 
-public class IfExpression extends Expression {
+public class IfExpression extends StatementExpression {
 
     private final List<Expression> conditions;
     private final List<Expression> blocks;
@@ -23,14 +24,14 @@ public class IfExpression extends Expression {
     @Override
     public Value evaluate() {
         for (int i = 0; i < conditions.size(); i++) {
-            if (conditions.get(i).evaluate().asBoolean()) {
-                blocks.get(i).evaluate();
+            if (evaluateExpression(conditions.get(i)).asBoolean()) {
+                evaluateExpression(blocks.get(i));
                 return Value.VOID;
             }
         }
 
         if (elseBlock != null) {
-            elseBlock.evaluate();
+            evaluateExpression(elseBlock);
         }
 
         return Value.VOID;

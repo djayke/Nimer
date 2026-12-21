@@ -2,12 +2,12 @@ package AST.Expression.TypeExpression.Type;
 
 import AST.Expression.Expression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
+import AST.Expression.TypeExpression.Operation.OperationExpression;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
-import AST.Expression.TypeExpression.TypeExpression;
 import AST.Expression.Value;
 
 
-public class ArithmeticExpression extends TypeExpression {
+public class ArithmeticExpression extends OperationExpression {
 
     public ArithmeticExpression(Expression left, Expression right, BinaryOperator operator) {
         super(left, right, operator);
@@ -31,7 +31,12 @@ public class ArithmeticExpression extends TypeExpression {
     @Override
     public Value evaluateOperation(Value left, Value right) {
         return switch (getBinaryOperator()) {
-            case ADD -> new Value(left.asDouble() + right.asDouble());
+            case ADD -> {
+                if (requireNumber(left,right))
+                    yield new Value(left.asDouble() + right.asDouble());
+                else
+                    yield new Value(left.asString() + right.asString());
+            }
             case SUB -> new Value(left.asDouble() - right.asDouble());
             case MUL -> new Value(left.asDouble() * right.asDouble());
             case DIV -> new Value(left.asDouble() / right.asDouble());
@@ -41,6 +46,10 @@ public class ArithmeticExpression extends TypeExpression {
                     "Unsupported binary operator: " + binaryOperator
             );
         };
+    }
+
+    private boolean requireNumber(Value left, Value right) {
+        return left.isDouble() && right.isDouble();
     }
 
 }

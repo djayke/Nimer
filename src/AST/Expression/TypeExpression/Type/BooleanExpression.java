@@ -2,11 +2,11 @@ package AST.Expression.TypeExpression.Type;
 
 import AST.Expression.Expression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
+import AST.Expression.TypeExpression.Operation.OperationExpression;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
-import AST.Expression.TypeExpression.TypeExpression;
 import AST.Expression.Value;
 
-public class BooleanExpression extends TypeExpression {
+public class BooleanExpression extends OperationExpression {
     public BooleanExpression(Expression left, Expression right, BinaryOperator operator) {
         super(left, right, operator);
     }
@@ -45,7 +45,7 @@ public class BooleanExpression extends TypeExpression {
 
     @Override
     protected Value evaluateBinary() {
-        Value leftValue = getLeft().evaluate();
+        Value leftValue = evaluateExpression(getLeft());
 
         if (getBinaryOperator() == BinaryOperator.AND && !leftValue.asBoolean())
             return new Value(false);
@@ -53,7 +53,7 @@ public class BooleanExpression extends TypeExpression {
         if (getBinaryOperator() == BinaryOperator.OR && leftValue.asBoolean())
             return new Value(true);
 
-        Value rightValue = getRight().evaluate();
+        Value rightValue = evaluateExpression(getRight());
 
         return evaluateOperation(
                 leftValue,

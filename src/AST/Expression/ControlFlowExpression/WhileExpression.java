@@ -1,9 +1,10 @@
 package AST.Expression.ControlFlowExpression;
 
 import AST.Expression.Expression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.Value;
 
-public class WhileExpression extends Expression {
+public class WhileExpression extends StatementExpression {
 
     private final Expression condition;
     private final Expression block;
@@ -15,8 +16,8 @@ public class WhileExpression extends Expression {
 
     @Override
     public Value evaluate() {
-        while (condition.evaluate().asBoolean()) {
-            block.evaluate();
+        while (evaluateExpression(condition).asBoolean()) {
+            evaluateExpression(block);
         }
 
         return Value.VOID;

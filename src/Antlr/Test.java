@@ -1,7 +1,9 @@
 package Antlr;
 
 import AST.Expression.Expression;
-import AST.SymbolTable.AbstractSyntaxTreeOld;
+import AST.Expression.TypeExpression.Type.StatementExpression;
+import AST.Interface.Evaluable;
+import AST.SymbolTable.AbstractSyntaxTree;
 import org.antlr.v4.runtime.ANTLRFileStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
@@ -12,8 +14,12 @@ public class Test {
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         TParser parser = new TParser(tokens);
         ParseTree tree = parser.parse();
-        AbstractSyntaxTreeOld visitor = new AbstractSyntaxTreeOld();
+        AbstractSyntaxTree visitor = new AbstractSyntaxTree();
         Expression program = visitor.visit(tree);
-        program.evaluate();
+
+        if (!(program instanceof Evaluable evaluatable)) {
+            throw new IllegalStateException("Program is not evaluatable");
+        }
+        evaluatable.evaluate();
     }
 }

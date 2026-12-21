@@ -1,9 +1,10 @@
 package AST.Expression.ControlFlowExpression;
 
 import AST.Expression.Expression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.Value;
 
-public class ForExpression extends Expression {
+public class ForExpression extends StatementExpression {
 
     private final Expression initialization;
     private final Expression condition;
@@ -25,11 +26,11 @@ public class ForExpression extends Expression {
     @Override
     public Value evaluate() {
 
-        initialization.evaluate();
+        evaluateExpression(initialization);
 
-        while (condition.evaluate().asBoolean()) {
-            block.evaluate();
-            increment.evaluate();
+        while (evaluateExpression(condition).asBoolean()) {
+            evaluateExpression(block);
+            evaluateExpression(increment);
         }
 
         return Value.VOID;

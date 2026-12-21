@@ -1,5 +1,7 @@
 package AST.Expression;
 
+import AST.Expression.TypeExpression.Type.Type;
+
 public class Value {
 
     public static final Value VOID = new Value(new Object());
@@ -8,10 +10,6 @@ public class Value {
 
     public Value(Object value) {
         this.value = value;
-    }
-
-    public Class<?> getType() {
-        return value.getClass();
     }
 
     public Boolean asBoolean() {
@@ -36,6 +34,14 @@ public class Value {
 
     public boolean isBoolean() {
         return value instanceof Boolean;
+    }
+
+    public Type getType() {
+        if (value instanceof Double) return Type.NUM;
+        if (value instanceof Boolean) return Type.BOOL;
+        if (value instanceof String) return Type.TEXT;
+
+        throw new IllegalStateException("Unsupported value type");
     }
 
     @Override

@@ -1,5 +1,6 @@
 package AST.SymbolTable;
 
+import AST.Expression.TypeExpression.Type.Type;
 import AST.Expression.Value;
 
 import java.util.HashMap;
@@ -8,7 +9,7 @@ import java.util.Map;
 public class TableSymbol {
 
 
-    private final Map<String, Value> var = new HashMap<>();
+    private final Map<String, Variable> var = new HashMap<>();
     private final Map<String, Method> func = new HashMap<>();
 
     private final TableSymbol parent;
@@ -24,19 +25,19 @@ public class TableSymbol {
     }
 
     // Declare a variable in current scope
-    public void declareVariable(String id) {
+    public void declareVariable(String id, Type type) {
         if (var.containsKey(id)) {
             throw new IllegalStateException(
                     "Variable already declared: " + id
             );
         }
 
-        var.put(id, null);
+        var.put(id, new Variable(type));
 
     }
 
     // Search variable in current scope and parents
-    public Value getVariable(String id) {
+    public Variable getVariable(String id) {
         if (var.containsKey(id)) {
             return var.get(id);
         }
@@ -51,19 +52,18 @@ public class TableSymbol {
     }
 
     // Assign an existing variable
-    public Value assignVariable(String id, Value value) {
+    public Variable assignVariable(String id, Value value) {
         if (var.containsKey(id)) {
-            Value current = var.get(id);
+            Variable current = var.get(id);
 
-            // First assignment determines the type
-            if (current != null && !current.getType().equals(value.getType())) {
+            if (current.getType() != value.getType()) {
                 throw new IllegalArgumentException(
                         "Type mismatch for variable: " + id
                 );
             }
 
-            var.put(id, value);
-            return value;
+            current.setValue(value);
+            return current;
         }
 
         if (parent != null) {

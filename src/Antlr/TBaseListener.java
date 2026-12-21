@@ -209,6 +209,18 @@ public class TBaseListener implements TListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterParameter(TParser.ParameterContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitParameter(TParser.ParameterContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterArguments(TParser.ArgumentsContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -233,49 +245,97 @@ public class TBaseListener implements TListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterLogicalOrExpression(TParser.LogicalOrExpressionContext ctx) { }
+	@Override public void enterLogicalOrExpr(TParser.LogicalOrExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitLogicalOrExpression(TParser.LogicalOrExpressionContext ctx) { }
+	@Override public void exitLogicalOrExpr(TParser.LogicalOrExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterLogicalAndExpression(TParser.LogicalAndExpressionContext ctx) { }
+	@Override public void enterLogicalOrPass(TParser.LogicalOrPassContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitLogicalAndExpression(TParser.LogicalAndExpressionContext ctx) { }
+	@Override public void exitLogicalOrPass(TParser.LogicalOrPassContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterLogicalNotExpression(TParser.LogicalNotExpressionContext ctx) { }
+	@Override public void enterLogicalAndExpr(TParser.LogicalAndExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitLogicalNotExpression(TParser.LogicalNotExpressionContext ctx) { }
+	@Override public void exitLogicalAndExpr(TParser.LogicalAndExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterRelationalExpression(TParser.RelationalExpressionContext ctx) { }
+	@Override public void enterLogicalAndPass(TParser.LogicalAndPassContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitRelationalExpression(TParser.RelationalExpressionContext ctx) { }
+	@Override public void exitLogicalAndPass(TParser.LogicalAndPassContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLogicalNotExpr(TParser.LogicalNotExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLogicalNotExpr(TParser.LogicalNotExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLogicalRelationalExpr(TParser.LogicalRelationalExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLogicalRelationalExpr(TParser.LogicalRelationalExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterRelationalExpr(TParser.RelationalExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitRelationalExpr(TParser.RelationalExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterArithmeticExpr(TParser.ArithmeticExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitArithmeticExpr(TParser.ArithmeticExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -353,13 +413,13 @@ public class TBaseListener implements TListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterTextExpr(TParser.TextExprContext ctx) { }
+	@Override public void enterTextPrimaryExpr(TParser.TextPrimaryExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitTextExpr(TParser.TextExprContext ctx) { }
+	@Override public void exitTextPrimaryExpr(TParser.TextPrimaryExprContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -420,6 +480,30 @@ public class TBaseListener implements TListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitParExpr(TParser.ParExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterTextAdditiveExpr(TParser.TextAdditiveExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitTextAdditiveExpr(TParser.TextAdditiveExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterTextExpr(TParser.TextExprContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitTextExpr(TParser.TextExprContext ctx) { }
 
 	/**
 	 * {@inheritDoc}

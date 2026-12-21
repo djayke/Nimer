@@ -107,6 +107,12 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitParameters(TParser.ParametersContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link TParser#parameter}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParameter(TParser.ParameterContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link TParser#arguments}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -119,29 +125,61 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitExpr(TParser.ExprContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#logicalOrExpression}.
+	 * Visit a parse tree produced by the {@code logicalOrExpr}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalOrExpression(TParser.LogicalOrExpressionContext ctx);
+	T visitLogicalOrExpr(TParser.LogicalOrExprContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#logicalAndExpression}.
+	 * Visit a parse tree produced by the {@code logicalOrPass}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalAndExpression(TParser.LogicalAndExpressionContext ctx);
+	T visitLogicalOrPass(TParser.LogicalOrPassContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#logicalNotExpression}.
+	 * Visit a parse tree produced by the {@code logicalAndExpr}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalNotExpression(TParser.LogicalNotExpressionContext ctx);
+	T visitLogicalAndExpr(TParser.LogicalAndExprContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#relationalExpression}.
+	 * Visit a parse tree produced by the {@code logicalAndPass}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitRelationalExpression(TParser.RelationalExpressionContext ctx);
+	T visitLogicalAndPass(TParser.LogicalAndPassContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code logicalNotExpr}
+	 * labeled alternative in {@link TParser#logicalNotExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLogicalNotExpr(TParser.LogicalNotExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code logicalRelationalExpr}
+	 * labeled alternative in {@link TParser#logicalNotExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLogicalRelationalExpr(TParser.LogicalRelationalExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code relationalExpr}
+	 * labeled alternative in {@link TParser#relationalExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRelationalExpr(TParser.RelationalExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code arithmeticExpr}
+	 * labeled alternative in {@link TParser#relationalExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitArithmeticExpr(TParser.ArithmeticExprContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code numAdditiveExpr}
 	 * labeled alternative in {@link TParser#arithmeticExpression}.
@@ -185,12 +223,12 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNumExpr(TParser.NumExprContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code textExpr}
+	 * Visit a parse tree produced by the {@code textPrimaryExpr}
 	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitTextExpr(TParser.TextExprContext ctx);
+	T visitTextPrimaryExpr(TParser.TextPrimaryExprContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code booleanExpr}
 	 * labeled alternative in {@link TParser#primaryExpression}.
@@ -226,4 +264,18 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitParExpr(TParser.ParExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code textAdditiveExpr}
+	 * labeled alternative in {@link TParser#textExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitTextAdditiveExpr(TParser.TextAdditiveExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code textExpr}
+	 * labeled alternative in {@link TParser#textExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitTextExpr(TParser.TextExprContext ctx);
 }

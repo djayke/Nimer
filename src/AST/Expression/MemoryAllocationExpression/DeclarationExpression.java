@@ -1,21 +1,24 @@
 package AST.Expression.MemoryAllocationExpression;
 
-import AST.Expression.Expression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
+import AST.Expression.TypeExpression.Type.Type;
 import AST.Expression.Value;
-import AST.SymbolTable.AbstractSyntaxTreeOld;
+import AST.SymbolTable.AbstractSyntaxTree;
 
-public class DeclarationExpression extends Expression {
+public class DeclarationExpression extends StatementExpression {
 
     private final String id;
-    private final AbstractSyntaxTreeOld ast;
+    private final Type type;
+    private final AbstractSyntaxTree ast;
 
-    public DeclarationExpression(String id, AbstractSyntaxTreeOld abstractSyntaxTree) {
+    public DeclarationExpression(String id, Type type, AbstractSyntaxTree abstractSyntaxTree) {
         this.id = id;
+        this.type = type;
         this.ast = abstractSyntaxTree;
     }
     @Override
     public Value evaluate() {
-        ast.table.declareVariable(id);
+        ast.table.declareVariable(id, type);
         return Value.VOID;
     }
 }

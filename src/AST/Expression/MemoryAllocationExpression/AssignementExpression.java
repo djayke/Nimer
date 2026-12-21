@@ -1,24 +1,25 @@
 package AST.Expression.MemoryAllocationExpression;
 
 import AST.Expression.Expression;
+import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.Value;
-import AST.SymbolTable.AbstractSyntaxTreeOld;
+import AST.SymbolTable.AbstractSyntaxTree;
 
-public class AssignementExpression extends Expression {
+public class AssignementExpression extends StatementExpression {
     private final String id;
     private final Expression expression;
-    private final AbstractSyntaxTreeOld ast;
+    private final AbstractSyntaxTree ast;
 
-    public AssignementExpression(String id,Expression expression, AbstractSyntaxTreeOld abstractSyntaxTree) {
+    public AssignementExpression(String id, Expression statementExpression, AbstractSyntaxTree abstractSyntaxTree) {
          this.id = id;
-         this.expression = expression;
+         this.expression = statementExpression;
          this.ast = abstractSyntaxTree;
     }
 
     @Override
     public Value evaluate() {
-        Value value = expression.evaluate();
-        return ast.table.assignVariable(id, value);
+        Value value = evaluateExpression(expression);
+        return ast.table.assignVariable(id, value).getValue();
     }
 }
 
