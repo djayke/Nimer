@@ -1,5 +1,6 @@
 package AST.Statement.MemoryStatement;
 
+import AST.Expression.TypeExpression.Type.Type;
 import AST.Expression.Value;
 import AST.Statement.StatementExpression;
 import AST.AbstractSyntaxTree;
@@ -7,10 +8,12 @@ import AST.AbstractSyntaxTree;
 public class DeclarationExpression extends StatementExpression {
 
     private final String id;
+    private final Type type;
     private final AbstractSyntaxTree ast;
 
     public DeclarationExpression(String id, AbstractSyntaxTree abstractSyntaxTree) {
         this.id = id;
+        this.type = type;
         this.ast = abstractSyntaxTree;
     }
     @Override
