@@ -1,4 +1,4 @@
-// Generated from /home/jayjay14122/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
+// Generated from /home/tychus/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
 package Antlr;
 import org.antlr.v4.runtime.tree.ParseTreeVisitor;
 
@@ -46,6 +46,12 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitAssignmentStatement(TParser.AssignmentStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#assignmentExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAssignmentExpression(TParser.AssignmentExpressionContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#ifStatement}.
 	 * @param ctx the parse tree

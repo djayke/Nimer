@@ -1,9 +1,6 @@
 package AST.SymbolTable;
 
-import AST.Expression.TypeExpression.Type.TypeExpression;
 import AST.Expression.Value;
-import AST.SymbolTable.Definition.Method;
-import AST.SymbolTable.Definition.Variable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -55,8 +52,8 @@ public class TableSymbol {
     // Assign an existing variable
     public Value assignVariable(String id, Value value) {
         if (var.containsKey(id)) {
-            Value current = var.get(id);
-            return current;
+            var.put(id, value);
+            return value;
         }
 
         if (parent != null) {
@@ -82,7 +79,12 @@ public class TableSymbol {
         return null;
     }
 
-    public Method addFunc(String id, Method method) {
-        return func.put(id, method);
+    public Method addFunction(Method method) {
+        return func.put(method.id, method);
+    }
+
+    public void bind(String name, Value value) {
+        this.declareVariable(name);
+        this.assignVariable(name, value);
     }
 }

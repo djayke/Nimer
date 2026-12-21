@@ -1,4 +1,4 @@
-// Generated from /home/jayjay14122/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
+// Generated from /home/tychus/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
 package Antlr;
 import org.antlr.v4.runtime.tree.ParseTreeListener;
 
@@ -67,6 +67,16 @@ public interface TListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitAssignmentStatement(TParser.AssignmentStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#assignmentExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterAssignmentExpression(TParser.AssignmentExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#assignmentExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitAssignmentExpression(TParser.AssignmentExpressionContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#ifStatement}.
 	 * @param ctx the parse tree

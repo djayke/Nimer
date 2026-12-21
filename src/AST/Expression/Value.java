@@ -1,47 +1,59 @@
 package AST.Expression;
 
-import AST.Expression.TypeExpression.Type.TypeExpression;
+public final class Value {
 
-public class Value {
+    public enum Type {
+        NUMBER, STRING, BOOLEAN, NULL, VOID
+    }
 
-    public static final Value VOID = new Value(new Object());
+    public static final Value VOID = new Value(Type.VOID, null);
+    public static final Value NULL = new Value(Type.NULL, null);
 
-    final Object value;
+    private final Type type;
+    private final Object value;
 
-    public Value(Object value) {
+    public Value(Type type, Object value) {
+        this.type = type;
         this.value = value;
     }
 
-    public Boolean asBoolean() {
-        return (Boolean)value;
+//    public static Value bool(String value) { return new Value(Type.BOOLEAN, value);}
+
+    public static Value bool(boolean value) { return new Value(Type.BOOLEAN, value);}
+
+//    public static Value number(String value) {return new Value(Type.NUMBER, value);}
+
+    public static Value number(double value) {return new Value(Type.NUMBER, value);}
+
+    public static Value string(String value) {
+        return new Value(Type.STRING, value);
     }
 
-    public Double asDouble() {return (Double)value;}
+    public Type getType() {
+        return type;
+    }
 
     public String asString() {
-        return String.valueOf(value);
+        require(Type.STRING);
+        return (String) value;
     }
 
-    public boolean isDouble() {
-        return value instanceof Double;
+    public double asNumber() {
+        require(Type.NUMBER);
+        return Double.parseDouble(value.toString());
     }
 
-    public boolean isString() {
-        return value instanceof String;
+    public boolean asBoolean() {
+        require(Type.BOOLEAN);
+        return Boolean.parseBoolean(value.toString());
     }
 
-    public boolean isBoolean() {
-        return value instanceof Boolean;
-    }
-
-    @Override
-    public int hashCode() {
-
-        if(value == null) {
-            return 0;
+    private void require(Type expected){
+        if(type != expected){
+            throw new IllegalStateException(
+                    "Expected " + expected + ". got " + type
+             );
         }
-
-        return this.value.hashCode();
     }
 
     @Override
@@ -62,7 +74,14 @@ public class Value {
 
     @Override
     public String toString() {
-        return String.valueOf(value);
+        return switch (type) {
+            case STRING -> asString();
+            case NUMBER -> String.valueOf(asNumber());
+            case BOOLEAN -> String.valueOf(asBoolean());
+            case NULL -> "null";
+            case VOID -> "void";
+        };
+
     }
 
 

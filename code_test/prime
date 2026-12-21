@@ -1,7 +1,7 @@
 func isPrime(n)
 {
-    ans = true;
-    x = 2;
+    var ans = true;
+    var x = 2;
     while(x < n)
     {
         if((n % x) == 0)
@@ -15,7 +15,8 @@ func isPrime(n)
 
 func prime(m)
 {
-    for i = 2 i < m; i = i + 1
+    var i;
+    for i = 2; i < m; i = i + 1
     {
         if(isPrime(i))
         {

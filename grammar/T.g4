@@ -27,10 +27,15 @@ blockStatement
 
 declareStatement
  : VAR ID SCOL
+ | VAR assignmentStatement
  ;
 
 assignmentStatement
- : ID ASSIGN expr SCOL
+ : assignmentExpression SCOL
+ ;
+
+assignmentExpression
+ : ID ASSIGN expr
  ;
 
 ifStatement
@@ -46,8 +51,8 @@ returnStatement
  ;
 
 forStatement
- : FOR assignmentStatement expr SCOL assignmentStatement blockStatement
- ;
+    : FOR assignmentExpression SCOL expr SCOL assignmentExpression blockStatement
+    ;
 
 whileStatement
  : WHILE expr blockStatement

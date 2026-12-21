@@ -1,10 +1,10 @@
-package AST.Expression.TypeExpression.Type;
+package AST.Expression.TypeExpression.Type.Primitif;
 
 import AST.Expression.Expression;
 import AST.Expression.Value;
-import AST.Interface.Evaluable;
+import AST.Interface.ExecutionContext;
 
-public class ConstantExpression extends Expression implements Evaluable {
+public class ConstantExpression extends Expression {
 
     private final Value value;
 
@@ -13,7 +13,7 @@ public class ConstantExpression extends Expression implements Evaluable {
     }
 
     @Override
-    public Value evaluate() {
+    public Value evaluate(ExecutionContext context) {
         return value;
     }
 }

@@ -1,14 +1,15 @@
 package AST.Expression.TypeExpression.Operation;
 
 import AST.Expression.Expression;
-import AST.Statement.StatementExpression;
+import AST.Interface.ExecutionContext;
+
 import AST.Expression.TypeExpression.Operation.Binary.BinaryExpression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryExpression;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
 import AST.Expression.Value;
 
-public abstract class OperationExpression extends StatementExpression implements BinaryExpression, UnaryExpression {
+public abstract class OperationExpression extends Expression implements BinaryExpression, UnaryExpression {
     protected final Expression left;
     protected final Expression right;
     protected final Expression operand;
@@ -75,26 +76,27 @@ public abstract class OperationExpression extends StatementExpression implements
     }
 
     @Override
-    public final Value evaluate() {
+    public final Value evaluate(ExecutionContext context) {
         if(getBinaryOperator() != null)
-            return evaluateBinary();
+            return evaluateBinary(context);
         if(getUnaryOperator() != null)
-            return evaluateUnary();
+            return evaluateUnary(context);
 
         throw new IllegalStateException("OperationExpression has no defined operation");
     }
 
-    protected Value evaluateBinary() {
+    protected Value evaluateBinary(ExecutionContext context) {
         return evaluateOperation(
-                evaluateExpression(getLeft()),
-                evaluateExpression(getRight())
+                evaluateExpression(getLeft(), context),
+                evaluateExpression(getRight(), context)
         );
     }
 
-    protected Value evaluateUnary() {
+    protected Value evaluateUnary(ExecutionContext context) {
         return evaluateOperation(
-                evaluateExpression(getOperand())
+                evaluateExpression(getOperand(), context)
         );
     }
+
 
 }

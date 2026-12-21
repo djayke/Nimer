@@ -1,9 +1,9 @@
-package AST.Expression.TypeExpression.Type;
+package AST.Expression.TypeExpression.Type.Primitif;
 
 import AST.Expression.Expression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
-import AST.Expression.TypeExpression.Operation.OperationExpression;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
+import AST.Expression.TypeExpression.Operation.OperationExpression;
 import AST.Expression.Value;
 
 
@@ -21,7 +21,7 @@ public class ArithmeticExpression extends OperationExpression {
     @Override
     public Value evaluateOperation(Value operand) {
         return switch (getUnaryOperator()) {
-            case NEGATIVE -> new Value(-operand.asDouble());
+            case NEGATIVE -> Value.number(-operand.asNumber());
             default -> throw new IllegalArgumentException(
                     "Unsupported unary operator: " + getUnaryOperator()
             );
@@ -31,25 +31,16 @@ public class ArithmeticExpression extends OperationExpression {
     @Override
     public Value evaluateOperation(Value left, Value right) {
         return switch (getBinaryOperator()) {
-            case ADD -> {
-                if (requireNumber(left,right))
-                    yield new Value(left.asDouble() + right.asDouble());
-                else
-                    yield new Value(left.asString() + right.asString());
-            }
-            case SUB -> new Value(left.asDouble() - right.asDouble());
-            case MUL -> new Value(left.asDouble() * right.asDouble());
-            case DIV -> new Value(left.asDouble() / right.asDouble());
-            case MOD -> new Value(left.asDouble() % right.asDouble());
-            case POW -> new Value(Math.pow(left.asDouble(), right.asDouble()));
+            case ADD -> Value.number(left.asNumber() + right.asNumber());
+            case SUB -> Value.number(left.asNumber() - right.asNumber());
+            case MUL -> Value.number(left.asNumber() * right.asNumber());
+            case DIV -> Value.number(left.asNumber() / right.asNumber());
+            case MOD -> Value.number(left.asNumber() % right.asNumber());
+            case POW -> Value.number(Math.pow(left.asNumber(), right.asNumber()));
             default -> throw new IllegalArgumentException(
                     "Unsupported binary operator: " + binaryOperator
             );
         };
-    }
-
-    private boolean requireNumber(Value left, Value right) {
-        return left.isDouble() && right.isDouble();
     }
 
 }
