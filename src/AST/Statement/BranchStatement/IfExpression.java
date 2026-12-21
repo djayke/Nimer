@@ -1,21 +1,21 @@
-package AST.Expression.ControlFlowExpression;
+package AST.Statement.BranchStatement;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
+import AST.Statement.StatementExpression;
 import AST.Expression.Value;
 
 import java.util.List;
 
-public class IfExpression extends StatementExpression {
+public class IfExpression extends ControlExpression {
 
     private final List<Expression> conditions;
-    private final List<Expression> blocks;
-    private final Expression elseBlock;
+    private final List<StatementExpression> blocks;
+    private final StatementExpression elseBlock;
 
     public IfExpression(
             List<Expression> conditions,
-            List<Expression> blocks,
-            Expression elseBlock) {
+            List<StatementExpression> blocks,
+            StatementExpression elseBlock) {
         this.conditions = conditions;
         this.blocks = blocks;
         this.elseBlock = elseBlock;
@@ -25,13 +25,13 @@ public class IfExpression extends StatementExpression {
     public Value evaluate() {
         for (int i = 0; i < conditions.size(); i++) {
             if (evaluateExpression(conditions.get(i)).asBoolean()) {
-                evaluateExpression(blocks.get(i));
+                blocks.get(i).evaluate();
                 return Value.VOID;
             }
         }
 
         if (elseBlock != null) {
-            evaluateExpression(elseBlock);
+            elseBlock.evaluate();
         }
 
         return Value.VOID;

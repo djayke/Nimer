@@ -1,4 +1,4 @@
-package AST.Expression.TypeExpression.Type;
+package AST.Statement;
 
 import AST.Expression.Expression;
 import AST.Expression.Value;

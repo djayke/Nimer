@@ -1,7 +1,7 @@
-package AST.Expression.FunctionExpression;
+package AST.Statement.BranchStatement.FunctionStatement;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
+import AST.Statement.StatementExpression;
 import AST.Expression.Value;
 
 public class ReturnExpression extends StatementExpression {

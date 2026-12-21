@@ -2,6 +2,8 @@ package AST.SymbolTable;
 
 import AST.Expression.TypeExpression.Type.Type;
 import AST.Expression.Value;
+import AST.SymbolTable.Definition.Method;
+import AST.SymbolTable.Definition.Variable;
 
 import java.util.HashMap;
 import java.util.Map;

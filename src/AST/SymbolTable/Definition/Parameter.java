@@ -1,4 +1,4 @@
-package AST.SymbolTable;
+package AST.SymbolTable.Definition;
 
 import AST.Expression.TypeExpression.Type.Type;
 

@@ -1,8 +1,8 @@
-package AST.Expression.SystemCallExpression;
+package AST.Statement.SystemCallStatement;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.Value;
+import AST.Statement.StatementExpression;
 
 public class PrintExpression extends StatementExpression {
 

@@ -1,11 +1,10 @@
-package AST.SymbolTable;
+package AST.SymbolTable.Definition;
 
-import AST.Expression.ControlFlowExpression.BlockExpression;
-import AST.Expression.Expression;
-import AST.Expression.FunctionExpression.ReturnExpression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
-import Antlr.TParser;
+import AST.AbstractSyntaxTree;
+import AST.Statement.BranchStatement.BlockExpression;
+import AST.Statement.BranchStatement.FunctionStatement.ReturnExpression;
 import AST.Expression.Value;
+import AST.SymbolTable.TableSymbol;
 
 import java.util.List;
 

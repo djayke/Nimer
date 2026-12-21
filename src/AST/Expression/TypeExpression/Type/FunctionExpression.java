@@ -1,18 +1,18 @@
-package AST.Expression.FunctionExpression;
+package AST.Expression.TypeExpression.Type;
 
-import AST.Expression.ControlFlowExpression.BlockExpression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
-import AST.Expression.TypeExpression.Type.Type;
+import AST.Statement.BranchStatement.FunctionStatement.ReturnExpression;
+import AST.Statement.BranchStatement.BlockExpression;
+import AST.Statement.StatementExpression;
 import AST.Expression.Value;
-import AST.SymbolTable.AbstractSyntaxTree;
-import AST.SymbolTable.Parameter;
+import AST.AbstractSyntaxTree;
+import AST.SymbolTable.Definition.Parameter;
 import Antlr.TParser;
-import AST.SymbolTable.Method;
+import AST.SymbolTable.Definition.Method;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class FunctionDeclarationExpression extends StatementExpression {
+public class FunctionExpression extends StatementExpression {
 
     private final String id;
     private final AbstractSyntaxTree ast;
@@ -20,7 +20,7 @@ public class FunctionDeclarationExpression extends StatementExpression {
     private final BlockExpression blockExpr;
     private final ReturnExpression returnExpr;
 
-    public FunctionDeclarationExpression(TParser.FunctionDeclarationContext ctx, AbstractSyntaxTree abstractSyntaxTree) {
+    public FunctionExpression(TParser.FunctionDeclarationContext ctx, AbstractSyntaxTree abstractSyntaxTree) {
         this.id = ctx.ID().getText();   // function name
         this.ast = abstractSyntaxTree;
         this.blockExpr = (BlockExpression) ast.visit(ctx.block());

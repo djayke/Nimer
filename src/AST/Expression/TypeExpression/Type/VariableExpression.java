@@ -3,7 +3,7 @@ package AST.Expression.TypeExpression.Type;
 import AST.Expression.Expression;
 import AST.Expression.Value;
 import AST.Interface.Evaluable;
-import AST.SymbolTable.AbstractSyntaxTree;
+import AST.AbstractSyntaxTree;
 
 public class VariableExpression extends Expression implements Evaluable {
 

@@ -1,13 +1,12 @@
 package AST.Expression.TypeExpression.Operation;
 
 import AST.Expression.Expression;
-import AST.Expression.TypeExpression.Type.StatementExpression;
+import AST.Statement.StatementExpression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryExpression;
 import AST.Expression.TypeExpression.Operation.Binary.BinaryOperator;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryExpression;
 import AST.Expression.TypeExpression.Operation.Unary.UnaryOperator;
 import AST.Expression.Value;
-import AST.Interface.Evaluable;
 
 public abstract class OperationExpression extends StatementExpression implements BinaryExpression, UnaryExpression {
     protected final Expression left;

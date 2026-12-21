@@ -1,9 +1,9 @@
-package AST.Expression.MemoryAllocationExpression;
+package AST.Statement.MemoryStatement;
 
-import AST.Expression.TypeExpression.Type.StatementExpression;
 import AST.Expression.TypeExpression.Type.Type;
 import AST.Expression.Value;
-import AST.SymbolTable.AbstractSyntaxTree;
+import AST.Statement.StatementExpression;
+import AST.AbstractSyntaxTree;
 
 public class DeclarationExpression extends StatementExpression {
 
