@@ -1,4 +1,4 @@
-// Generated from /home/tychus/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
+// Generated from /home/jayjay14122/IdeaProjects/Nimer/grammar/T.g4 by ANTLR 4.13.2
 package Antlr;
 import org.antlr.v4.runtime.tree.ParseTreeVisitor;
 
@@ -29,11 +29,11 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitStatement(TParser.StatementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#blockStatement}.
+	 * Visit a parse tree produced by {@link TParser#expressionStatement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBlockStatement(TParser.BlockStatementContext ctx);
+	T visitExpressionStatement(TParser.ExpressionStatementContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#declareStatement}.
 	 * @param ctx the parse tree
@@ -47,35 +47,17 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitAssignmentStatement(TParser.AssignmentStatementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#assignmentExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAssignmentExpression(TParser.AssignmentExpressionContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link TParser#ifStatement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitIfStatement(TParser.IfStatementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#condition_block}.
+	 * Visit a parse tree produced by {@link TParser#conditionBlock}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitCondition_block(TParser.Condition_blockContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link TParser#returnStatement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitReturnStatement(TParser.ReturnStatementContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link TParser#forStatement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitForStatement(TParser.ForStatementContext ctx);
+	T visitConditionBlock(TParser.ConditionBlockContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#whileStatement}.
 	 * @param ctx the parse tree
@@ -83,29 +65,29 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitWhileStatement(TParser.WhileStatementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#printStatement}.
+	 * Visit a parse tree produced by {@link TParser#forStatement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitPrintStatement(TParser.PrintStatementContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link TParser#functionCallStatement}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFunctionCallStatement(TParser.FunctionCallStatementContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link TParser#functionCall}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFunctionCall(TParser.FunctionCallContext ctx);
+	T visitForStatement(TParser.ForStatementContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#functionDeclaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitFunctionDeclaration(TParser.FunctionDeclarationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#returnStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitReturnStatement(TParser.ReturnStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#printStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrintStatement(TParser.PrintStatementContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#parameters}.
 	 * @param ctx the parse tree
@@ -131,157 +113,69 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitExpr(TParser.ExprContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code logicalOrExpr}
-	 * labeled alternative in {@link TParser#logicalOrExpression}.
+	 * Visit a parse tree produced by {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalOrExpr(TParser.LogicalOrExprContext ctx);
+	T visitLogicalOrExpression(TParser.LogicalOrExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code logicalOrPass}
-	 * labeled alternative in {@link TParser#logicalOrExpression}.
+	 * Visit a parse tree produced by {@link TParser#logicalAndExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalOrPass(TParser.LogicalOrPassContext ctx);
+	T visitLogicalAndExpression(TParser.LogicalAndExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code logicalAndExpr}
-	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * Visit a parse tree produced by {@link TParser#logicalNotExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalAndExpr(TParser.LogicalAndExprContext ctx);
+	T visitLogicalNotExpression(TParser.LogicalNotExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code logicalAndPass}
-	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * Visit a parse tree produced by {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalAndPass(TParser.LogicalAndPassContext ctx);
+	T visitRelationalExpression(TParser.RelationalExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code logicalNotExpr}
-	 * labeled alternative in {@link TParser#logicalNotExpression}.
+	 * Visit a parse tree produced by {@link TParser#additiveExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalNotExpr(TParser.LogicalNotExprContext ctx);
+	T visitAdditiveExpression(TParser.AdditiveExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code logicalRelationalExpr}
-	 * labeled alternative in {@link TParser#logicalNotExpression}.
+	 * Visit a parse tree produced by {@link TParser#multiplicativeExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalRelationalExpr(TParser.LogicalRelationalExprContext ctx);
+	T visitMultiplicativeExpression(TParser.MultiplicativeExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code relationalExpr}
-	 * labeled alternative in {@link TParser#relationalExpression}.
+	 * Visit a parse tree produced by {@link TParser#unaryExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitRelationalExpr(TParser.RelationalExprContext ctx);
+	T visitUnaryExpression(TParser.UnaryExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code arithmeticExpr}
-	 * labeled alternative in {@link TParser#relationalExpression}.
+	 * Visit a parse tree produced by {@link TParser#powerExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitArithmeticExpr(TParser.ArithmeticExprContext ctx);
+	T visitPowerExpression(TParser.PowerExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code numAdditiveExpr}
-	 * labeled alternative in {@link TParser#arithmeticExpression}.
+	 * Visit a parse tree produced by {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitNumAdditiveExpr(TParser.NumAdditiveExprContext ctx);
+	T visitPrimaryExpression(TParser.PrimaryExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code abstractExpr}
-	 * labeled alternative in {@link TParser#arithmeticExpression}.
+	 * Visit a parse tree produced by {@link TParser#functionCall}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitAbstractExpr(TParser.AbstractExprContext ctx);
+	T visitFunctionCall(TParser.FunctionCallContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code numUnaryExpr}
-	 * labeled alternative in {@link TParser#arithmeticExpression}.
+	 * Visit a parse tree produced by {@link TParser#constantExpr}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitNumUnaryExpr(TParser.NumUnaryExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code numMultiplicativeExpr}
-	 * labeled alternative in {@link TParser#arithmeticExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitNumMultiplicativeExpr(TParser.NumMultiplicativeExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code numPowExpr}
-	 * labeled alternative in {@link TParser#arithmeticExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitNumPowExpr(TParser.NumPowExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code constExpr}
-	 * labeled alternative in {@link TParser#primaryExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitConstExpr(TParser.ConstExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code refExpr}
-	 * labeled alternative in {@link TParser#primaryExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitRefExpr(TParser.RefExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code parExpr}
-	 * labeled alternative in {@link TParser#primaryExpression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitParExpr(TParser.ParExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code functionRefExpr}
-	 * labeled alternative in {@link TParser#variableExpr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFunctionRefExpr(TParser.FunctionRefExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code variableRefExpr}
-	 * labeled alternative in {@link TParser#variableExpr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitVariableRefExpr(TParser.VariableRefExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code constNumExpr}
-	 * labeled alternative in {@link TParser#constantExpr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitConstNumExpr(TParser.ConstNumExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code constTextExpr}
-	 * labeled alternative in {@link TParser#constantExpr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitConstTextExpr(TParser.ConstTextExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code constBoolExpr}
-	 * labeled alternative in {@link TParser#constantExpr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitConstBoolExpr(TParser.ConstBoolExprContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code constNullExpr}
-	 * labeled alternative in {@link TParser#constantExpr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitConstNullExpr(TParser.ConstNullExprContext ctx);
+	T visitConstantExpr(TParser.ConstantExprContext ctx);
 }

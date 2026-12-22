@@ -1,201 +1,220 @@
+
 grammar T;
 
 parse
- : block EOF
- ;
+    : statement* EOF
+    ;
 
 block
- : statement*
- ;
+    : OBRACE statement* CBRACE
+    ;
+
+// --------------------------------------------------
+// Statements
+// --------------------------------------------------
 
 statement
- : declareStatement
- | assignmentStatement
- | ifStatement
- | whileStatement
- | forStatement
- | functionDeclaration
- | functionCallStatement
- | printStatement
- | OTHER {System.err.println("unknown char: " + $OTHER.text);}
- ;
+    : declareStatement
+    | assignmentStatement
+    | ifStatement
+    | whileStatement
+    | forStatement
+    | functionDeclaration
+    | returnStatement
+    | printStatement
+    | expressionStatement
+    ;
 
-blockStatement
- : OBRACE block CBRACE
- | statement
- ;
+expressionStatement
+    : expr SCOL
+    ;
 
 declareStatement
- : VAR ID SCOL
- | VAR assignmentStatement
- ;
+    : VAR ID (ASSIGN expr)? SCOL
+    ;
 
 assignmentStatement
- : assignmentExpression SCOL
- ;
-
-assignmentExpression
- : ID ASSIGN expr
- ;
+    : ID ASSIGN expr SCOL
+    ;
 
 ifStatement
- : IF condition_block (ELSE IF condition_block)* (ELSE blockStatement)?
- ;
+    : IF conditionBlock
+      (ELSE IF conditionBlock)*
+      (ELSE block)?
+    ;
 
-condition_block
- : expr blockStatement
- ;
-
-returnStatement
- : RETURN expr SCOL
- ;
-
-forStatement
-    : FOR assignmentExpression SCOL expr SCOL assignmentExpression blockStatement
+conditionBlock
+    : expr block
     ;
 
 whileStatement
- : WHILE expr blockStatement
- ;
+    : WHILE expr block
+    ;
 
-printStatement
- : LOG expr SCOL
- ;
-
-functionCallStatement
- : functionCall SCOL
- ;
-
-functionCall
- : ID OPAR arguments? CPAR
- ;
+forStatement
+    : FOR declareStatement
+      expr SCOL //expressionStatement
+      assignmentStatement
+      block
+    ;
 
 functionDeclaration
-  : FUNC ID '(' parameters? ')' OBRACE block returnStatement? CBRACE
-  ;
+    : FUNC ID OPAR parameters? CPAR block
+    ;
+
+returnStatement
+    : RETURN expr SCOL
+    ;
+
+printStatement
+    : LOG expr SCOL
+    ;
+
+// --------------------------------------------------
+// Function arguments
+// --------------------------------------------------
 
 parameters
-  : parameter (',' parameter)*;
+    : parameter (COMMA parameter)*
+    ;
 
 parameter
-  : ID;
+    : ID
+    ;
 
 arguments
-    : expr (',' expr)*
+    : expr (COMMA expr)*
     ;
+
+// --------------------------------------------------
+// Expressions
+// --------------------------------------------------
 
 expr
     : logicalOrExpression
     ;
 
 logicalOrExpression
-    : lval=logicalAndExpression op=OR rval=logicalOrExpression  #logicalOrExpr
-    | logicalAndExpression                                      #logicalOrPass
+    : logicalAndExpression (OR logicalAndExpression)*
     ;
 
 logicalAndExpression
-    : lval=logicalNotExpression op=AND rval=logicalAndExpression #logicalAndExpr
-    | logicalNotExpression                                       #logicalAndPass
+    : logicalNotExpression (AND logicalNotExpression)*
     ;
 
 logicalNotExpression
-    : op=NOT lval=logicalNotExpression      #logicalNotExpr
-    | relationalExpression                  #logicalRelationalExpr
+    : NOT logicalNotExpression
+    | relationalExpression
     ;
 
 relationalExpression
- : lval=arithmeticExpression op=(LTEQ | GTEQ | LT | GT | EQ | NEQ) rval=arithmeticExpression #relationalExpr
- | arithmeticExpression                                                                      #arithmeticExpr
- ;
+    : additiveExpression
+      ((LTEQ | GTEQ | LT | GT | EQ | NEQ) additiveExpression)?
+    ;
 
-arithmeticExpression
- : op=SUB lval=arithmeticExpression                                                 #numUnaryExpr
- | <assoc=right> lval=arithmeticExpression op=POW rval=arithmeticExpression         #numPowExpr
- | lval=arithmeticExpression op=(MUL | DIV | MOD)       rval=arithmeticExpression   #numMultiplicativeExpr
- | lval=arithmeticExpression op=(ADD | SUB)             rval=arithmeticExpression   #numAdditiveExpr
- | primaryExpression                                                                #abstractExpr
- ;
+additiveExpression
+    : multiplicativeExpression ((ADD | SUB) multiplicativeExpression)*
+    ;
+
+multiplicativeExpression
+    : unaryExpression ((MUL | DIV | MOD) unaryExpression)*
+    ;
+
+unaryExpression
+    : SUB unaryExpression
+    | powerExpression
+    ;
+
+powerExpression
+    : primaryExpression (POW unaryExpression)?
+    ;
 
 primaryExpression
- : constantExpr     #constExpr
- | variableExpr     #refExpr
- | OPAR expr CPAR   #parExpr
- ;
+    : functionCall
+    | constantExpr
+    | ID
+    | OPAR expr CPAR
+    ;
 
- variableExpr
- : functionCall     #functionRefExpr
- | ID               #variableRefExpr
- ;
+functionCall
+    : ID OPAR arguments? CPAR
+    ;
 
- constantExpr
- : (INT|FLOAT)      #constNumExpr
- | STRING           #constTextExpr
- | (TRUE|FALSE)     #constBoolExpr
- | NIL              #constNullExpr
- ;
+constantExpr
+    : INT
+    | FLOAT
+    | STRING
+    | TRUE
+    | FALSE
+    | NIL
+    ;
 
+// --------------------------------------------------
+// Lexer
+// --------------------------------------------------
 
+OR      : '||';
+AND     : '&&';
 
-OR : '||';
-AND : '&&';
-EQ : '==';
-NEQ : '!=';
-GT : '>';
-LT : '<';
-GTEQ : '>=';
-LTEQ : '<=';
-ADD : '+';
-SUB : '-';
-MUL : '*';
-DIV : '/';
-MOD : '%';
-POW : '^';
-NOT : '!';
+EQ      : '==';
+NEQ     : '!=';
+GT      : '>';
+LT      : '<';
+GTEQ    : '>=';
+LTEQ    : '<=';
 
-SCOL : ';';
-ASSIGN : '=';
-OPAR : '(';
-CPAR : ')';
-OBRACE : '{';
-CBRACE : '}';
+ADD     : '+';
+SUB     : '-';
+MUL     : '*';
+DIV     : '/';
+MOD     : '%';
+POW     : '^';
+NOT     : '!';
 
-TRUE : 'true';
-FALSE : 'false';
-NIL : 'nil';
-IF : 'if';
-ELSE : 'else';
-WHILE : 'while';
-FOR : 'for';
-FUNC : 'func';
-RETURN : 'return';
-LOG : 'log';
-VAR : 'var';
+SCOL    : ';';
+COMMA   : ',';
+ASSIGN  : '=';
+
+OPAR    : '(';
+CPAR    : ')';
+OBRACE  : '{';
+CBRACE  : '}';
+
+TRUE    : 'true';
+FALSE   : 'false';
+NIL     : 'nil';
+
+IF      : 'if';
+ELSE    : 'else';
+WHILE   : 'while';
+FOR     : 'for';
+
+FUNC    : 'func';
+RETURN  : 'return';
+LOG     : 'log';
+VAR     : 'var';
 
 ID
- : [a-zA-Z_] [a-zA-Z_0-9]*
- ;
-
-INT
- : [0-9]+
- ;
+    : [a-zA-Z_] [a-zA-Z_0-9]*
+    ;
 
 FLOAT
- : [0-9]+ '.' [0-9]*
- | '.' [0-9]+
- ;
+    : [0-9]+ '.' [0-9]*
+    | '.' [0-9]+
+    ;
+
+INT
+    : [0-9]+
+    ;
 
 STRING
- : '"' (~["\r\n] | '""')* '"'
- ;
+    : '"' (~["\r\n] | '""')* '"'
+    ;
 
 COMMENT
- : '#' ~[\r\n]* -> skip
- ;
+    : '#' ~[\r\n]* -> skip
+    ;
 
 SPACE
- : [ \t\r\n] -> skip
- ;
-
-OTHER
- : .
- ;
+    : [ \t\r\n]+ -> skip
+    ;

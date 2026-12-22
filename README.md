@@ -6,7 +6,7 @@ Nimer is my very own toy programming language. Im working on it as of today to f
 I am refactoring the grammar for the moment
 
 ### Idea Setup
-1) Download ANTLR .jar -> https://www.antlr.org/download.html
+1) Download ANTLR .jar → https://www.antlr.org/download.html
 2) Add antlr.jar to project <b>CTRL+ALT+SHIFT+S</b>
    ![image](https://github.com/djayke/Nimer/assets/146222213/e0f96c4a-6f08-4204-a7c8-be0025ba64ea)
 3) Add <b>ANTLR4</b> plugin

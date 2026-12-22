@@ -1,14 +1,9 @@
 package AST.Expression;
 
-import AST.Interface.Evaluable;
-import AST.Interface.ExecutionContext;
+import AST.Node.SymbolTable.ExecutionContext;
+import AST.Node.Node;
+import AST.Node.SymbolTable.Value;
 
-public abstract class Expression implements Evaluable {
-
-    public Value evaluateExpression(
-            Expression expression,
-            ExecutionContext context) {
-
-        return expression.evaluate(context);
-    }
+public interface Expression extends Node {
+    Value evaluate(ExecutionContext context);
 }

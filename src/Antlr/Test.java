@@ -1,9 +1,8 @@
 package Antlr;
 
-import AST.Expression.Expression;
-import AST.Interface.Evaluable;
+import AST.Builder.ASTBuilder;
 import AST.AbstractSyntaxTree;
-import AST.Interface.ExecutionContext;
+import AST.Node.SymbolTable.ExecutionContext;
 import org.antlr.v4.runtime.ANTLRFileStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
@@ -16,14 +15,11 @@ public class Test {
 
         ParseTree tree = parser.parse();
 
-        AbstractSyntaxTree visitor = new AbstractSyntaxTree();
-        Expression program = visitor.visit(tree);
-
-        if (!(program instanceof Evaluable evaluatable)) {
-            throw new IllegalStateException("Program is not evaluatable");
-        }
+        ASTBuilder builder = new ASTBuilder();
+        AbstractSyntaxTree ast = builder.build(tree);
 
         ExecutionContext context = new ExecutionContext();
-        evaluatable.evaluate(context);
+
+        ast.getRoot().execute(context);
     }
 }

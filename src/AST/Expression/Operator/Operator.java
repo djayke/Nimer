@@ -1,0 +1,24 @@
+package AST.Expression.Operator;
+
+public enum Operator {
+    // Arithmetic
+    ADD,
+    SUB,
+    MUL,
+    DIV,
+    MOD,
+    POW,
+
+    // Relational
+    LESS_THAN,
+    GREATER_THAN,
+    LESS_THAN_OR_EQUAL,
+    GREATER_THAN_OR_EQUAL,
+    EQUAL,
+    NOT_EQUAL,
+
+    // Logical
+    AND,
+    OR,
+    NOT
+}
