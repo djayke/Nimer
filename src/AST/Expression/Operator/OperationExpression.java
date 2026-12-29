@@ -11,11 +11,7 @@ public final class OperationExpression implements Expression {
     private final Expression right;
     private final Operator operator;
 
-    public OperationExpression(
-            Expression left,
-            Expression right,
-            Operator operator
-    ) {
+    public OperationExpression(Expression left, Expression right, Operator operator) {
         this.left = left;
         this.right = right;
         this.operator = operator;

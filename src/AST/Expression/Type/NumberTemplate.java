@@ -16,6 +16,19 @@ public final class NumberTemplate implements TypeTemplate {
     }
 
     @Override
+    public Value evaluate(Operator operator, Value operand) {
+        double number = operand.asNumber();
+
+        return switch (operator) {
+            case SUB -> Value.number(-number);
+            default -> throw unsupported(operator);
+        };
+    }
+
+    // ===============================================================
+    //  Two Operand Operation
+    // ===============================================================
+    @Override
     public boolean supports(Operator operator,Value.Type left,Value.Type right) {
         if (left != Value.Type.NUMBER || right != Value.Type.NUMBER) {
             return false;
@@ -30,23 +43,11 @@ public final class NumberTemplate implements TypeTemplate {
         };
     }
 
-    // ===============================================================
-    //  Two Operand Operation
-    // ===============================================================
-    @Override
-    public Value evaluate(Operator operator, Value operand) {
-        double number = operand.getValue().asNumber();
-
-        return switch (operator) {
-            case SUB -> Value.number(-number);
-            default -> throw unsupported(operator);
-        };
-    }
 
     @Override
     public Value evaluate(Operator operator, Value left, Value right) {
-        double a = left.getValue().asNumber();
-        double b = right.getValue().asNumber();
+        double a = left.asNumber();
+        double b = right.asNumber();
 
         return switch (operator) {
             case ADD -> Value.number(a + b);

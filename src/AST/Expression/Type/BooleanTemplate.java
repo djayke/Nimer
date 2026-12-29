@@ -17,7 +17,7 @@ public final class BooleanTemplate implements TypeTemplate {
 
     @Override
     public Value evaluate(Operator operator, Value operand) {
-        boolean value = operand.getValue().asBoolean();
+        boolean value = operand.asBoolean();
 
         return switch (operator) {
             case NOT -> Value.bool(!value);
@@ -43,8 +43,8 @@ public final class BooleanTemplate implements TypeTemplate {
 
     @Override
     public Value evaluate(Operator operator, Value left, Value right) {
-        boolean a =  left.getValue().asBoolean();
-        boolean b =  right.getValue().asBoolean();
+        boolean a =  left.asBoolean();
+        boolean b =  right.asBoolean();
 
         return switch (operator) {
             case AND -> Value.bool(a && b);

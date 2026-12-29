@@ -8,6 +8,9 @@ public final class TemplateExpression {
 
     private TemplateExpression() {}
 
+    // ===============================================================
+    //  One Operand Operation
+    // ===============================================================
     public static Value evaluate(ExecutionContext context, Operator operator, Value operand) {
         TypeTemplate template = context.getTypeTemplateRegistry()
                 .resolve(operator, operand.getType());
@@ -15,6 +18,9 @@ public final class TemplateExpression {
         return template.evaluate(operator, operand);
     }
 
+    // ===============================================================
+    //  Two Operand Operation
+    // ===============================================================
     public static Value evaluate(ExecutionContext context, Operator operator, Value left, Value right) {
         TypeTemplate template = context.getTypeTemplateRegistry()
                 .resolve( operator, left.getType(), right.getType() );
