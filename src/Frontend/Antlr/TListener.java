@@ -178,25 +178,53 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitExpr(TParser.ExprContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#logicalOrExpression}.
+	 * Enter a parse tree produced by the {@code LogicalOrBase}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterLogicalOrExpression(TParser.LogicalOrExpressionContext ctx);
+	void enterLogicalOrBase(TParser.LogicalOrBaseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#logicalOrExpression}.
+	 * Exit a parse tree produced by the {@code LogicalOrBase}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitLogicalOrExpression(TParser.LogicalOrExpressionContext ctx);
+	void exitLogicalOrBase(TParser.LogicalOrBaseContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#logicalAndExpression}.
+	 * Enter a parse tree produced by the {@code LogicalOrBinary}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterLogicalAndExpression(TParser.LogicalAndExpressionContext ctx);
+	void enterLogicalOrBinary(TParser.LogicalOrBinaryContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#logicalAndExpression}.
+	 * Exit a parse tree produced by the {@code LogicalOrBinary}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitLogicalAndExpression(TParser.LogicalAndExpressionContext ctx);
+	void exitLogicalOrBinary(TParser.LogicalOrBinaryContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LogicalAndBase}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterLogicalAndBase(TParser.LogicalAndBaseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LogicalAndBase}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitLogicalAndBase(TParser.LogicalAndBaseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code LogicalAndBinary}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterLogicalAndBinary(TParser.LogicalAndBinaryContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code LogicalAndBinary}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitLogicalAndBinary(TParser.LogicalAndBinaryContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#logicalNotExpression}.
 	 * @param ctx the parse tree
@@ -208,35 +236,77 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitLogicalNotExpression(TParser.LogicalNotExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#relationalExpression}.
+	 * Enter a parse tree produced by the {@code RelationalBinary}
+	 * labeled alternative in {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterRelationalExpression(TParser.RelationalExpressionContext ctx);
+	void enterRelationalBinary(TParser.RelationalBinaryContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#relationalExpression}.
+	 * Exit a parse tree produced by the {@code RelationalBinary}
+	 * labeled alternative in {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitRelationalExpression(TParser.RelationalExpressionContext ctx);
+	void exitRelationalBinary(TParser.RelationalBinaryContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#additiveExpression}.
+	 * Enter a parse tree produced by the {@code RelationalBase}
+	 * labeled alternative in {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterAdditiveExpression(TParser.AdditiveExpressionContext ctx);
+	void enterRelationalBase(TParser.RelationalBaseContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#additiveExpression}.
+	 * Exit a parse tree produced by the {@code RelationalBase}
+	 * labeled alternative in {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitAdditiveExpression(TParser.AdditiveExpressionContext ctx);
+	void exitRelationalBase(TParser.RelationalBaseContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#multiplicativeExpression}.
+	 * Enter a parse tree produced by the {@code AdditiveBinary}
+	 * labeled alternative in {@link TParser#additiveExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterMultiplicativeExpression(TParser.MultiplicativeExpressionContext ctx);
+	void enterAdditiveBinary(TParser.AdditiveBinaryContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#multiplicativeExpression}.
+	 * Exit a parse tree produced by the {@code AdditiveBinary}
+	 * labeled alternative in {@link TParser#additiveExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitMultiplicativeExpression(TParser.MultiplicativeExpressionContext ctx);
+	void exitAdditiveBinary(TParser.AdditiveBinaryContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code AdditiveBase}
+	 * labeled alternative in {@link TParser#additiveExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterAdditiveBase(TParser.AdditiveBaseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code AdditiveBase}
+	 * labeled alternative in {@link TParser#additiveExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitAdditiveBase(TParser.AdditiveBaseContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code MultiplicativeBinary}
+	 * labeled alternative in {@link TParser#multiplicativeExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterMultiplicativeBinary(TParser.MultiplicativeBinaryContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code MultiplicativeBinary}
+	 * labeled alternative in {@link TParser#multiplicativeExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitMultiplicativeBinary(TParser.MultiplicativeBinaryContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code MultiplicativeBase}
+	 * labeled alternative in {@link TParser#multiplicativeExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterMultiplicativeBase(TParser.MultiplicativeBaseContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code MultiplicativeBase}
+	 * labeled alternative in {@link TParser#multiplicativeExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitMultiplicativeBase(TParser.MultiplicativeBaseContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#unaryExpression}.
 	 * @param ctx the parse tree

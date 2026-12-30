@@ -1,9 +1,8 @@
-package Semantic;
+package Runtime.Operator;
 
 import Runtime.Operator.Template.BooleanTemplate;
 import Runtime.Operator.Template.NumberTemplate;
 import Runtime.Operator.Template.StringTemplate;
-import Runtime.Operator.TypeTemplateRegistry;
 
 import java.util.List;
 

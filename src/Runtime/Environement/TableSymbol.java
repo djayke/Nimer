@@ -1,4 +1,4 @@
-package Semantic;
+package Runtime.Environement;
 
 import Runtime.Function.Method;
 import Runtime.Value.Value;
@@ -44,10 +44,9 @@ public class TableSymbol {
             return parent.getVariable(id);
         }
 
-        return Value.NULL;
-//        throw new IllegalStateException(
-//                "Variable not declared: " + id
-//        );
+        throw new IllegalStateException(
+                "Variable not declared: " + id
+        );
     }
 
     // Assign an existing variable

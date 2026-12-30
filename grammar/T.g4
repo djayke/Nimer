@@ -95,11 +95,13 @@ expr
     ;
 
 logicalOrExpression
-    : logicalAndExpression (OR logicalAndExpression)*
+    : logicalOrExpression op=OR logicalAndExpression # LogicalOrBinary
+    | logicalAndExpression                           # LogicalOrBase
     ;
 
 logicalAndExpression
-    : logicalNotExpression (AND logicalNotExpression)*
+    : logicalAndExpression op=AND logicalNotExpression  # LogicalAndBinary
+    | logicalNotExpression                              # LogicalAndBase
     ;
 
 logicalNotExpression
@@ -108,16 +110,18 @@ logicalNotExpression
     ;
 
 relationalExpression
-    : additiveExpression
-      ((LTEQ | GTEQ | LT | GT | EQ | NEQ) additiveExpression)?
+    : relationalExpression op=(LT| GT | LTEQ | GTEQ | EQ | NEQ) additiveExpression        # RelationalBinary
+    | additiveExpression                                                                  # RelationalBase
     ;
 
 additiveExpression
-    : multiplicativeExpression ((ADD | SUB) multiplicativeExpression)*
+    : additiveExpression op=(ADD | SUB) multiplicativeExpression    # AdditiveBinary
+    | multiplicativeExpression                                      # AdditiveBase
     ;
 
 multiplicativeExpression
-    : unaryExpression ((MUL | DIV | MOD) unaryExpression)*
+    : multiplicativeExpression op=(MUL | DIV | MOD) unaryExpression # MultiplicativeBinary
+    | unaryExpression                                               # MultiplicativeBase
     ;
 
 unaryExpression

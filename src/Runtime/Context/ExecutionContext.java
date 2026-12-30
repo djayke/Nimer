@@ -1,7 +1,7 @@
 package Runtime.Context;
 
-import Semantic.PrimitiveTypeRegistry;
-import Semantic.TableSymbol;
+import Runtime.Operator.PrimitiveTypeRegistry;
+import Runtime.Environement.TableSymbol;
 import Runtime.Operator.TypeTemplateRegistry;
 
 public final class ExecutionContext {

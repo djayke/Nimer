@@ -3,11 +3,11 @@ package Frontend.AST.Expression;
 import Runtime.Value.Value;
 import Runtime.Context.ExecutionContext;
 
-public class ConstantExpression implements Expression {
+public class LitteralExpression implements Expression {
 
     private final Value value;
 
-    public ConstantExpression(Value value) {
+    public LitteralExpression(Value value) {
         this.value = value;
     }
 

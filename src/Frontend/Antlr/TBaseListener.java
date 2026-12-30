@@ -221,25 +221,49 @@ public class TBaseListener implements TListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterLogicalOrExpression(TParser.LogicalOrExpressionContext ctx) { }
+	@Override public void enterLogicalOrBase(TParser.LogicalOrBaseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitLogicalOrExpression(TParser.LogicalOrExpressionContext ctx) { }
+	@Override public void exitLogicalOrBase(TParser.LogicalOrBaseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterLogicalAndExpression(TParser.LogicalAndExpressionContext ctx) { }
+	@Override public void enterLogicalOrBinary(TParser.LogicalOrBinaryContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitLogicalAndExpression(TParser.LogicalAndExpressionContext ctx) { }
+	@Override public void exitLogicalOrBinary(TParser.LogicalOrBinaryContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLogicalAndBase(TParser.LogicalAndBaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLogicalAndBase(TParser.LogicalAndBaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLogicalAndBinary(TParser.LogicalAndBinaryContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLogicalAndBinary(TParser.LogicalAndBinaryContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -257,37 +281,73 @@ public class TBaseListener implements TListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterRelationalExpression(TParser.RelationalExpressionContext ctx) { }
+	@Override public void enterRelationalBinary(TParser.RelationalBinaryContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitRelationalExpression(TParser.RelationalExpressionContext ctx) { }
+	@Override public void exitRelationalBinary(TParser.RelationalBinaryContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterAdditiveExpression(TParser.AdditiveExpressionContext ctx) { }
+	@Override public void enterRelationalBase(TParser.RelationalBaseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitAdditiveExpression(TParser.AdditiveExpressionContext ctx) { }
+	@Override public void exitRelationalBase(TParser.RelationalBaseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterMultiplicativeExpression(TParser.MultiplicativeExpressionContext ctx) { }
+	@Override public void enterAdditiveBinary(TParser.AdditiveBinaryContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitMultiplicativeExpression(TParser.MultiplicativeExpressionContext ctx) { }
+	@Override public void exitAdditiveBinary(TParser.AdditiveBinaryContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterAdditiveBase(TParser.AdditiveBaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitAdditiveBase(TParser.AdditiveBaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterMultiplicativeBinary(TParser.MultiplicativeBinaryContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitMultiplicativeBinary(TParser.MultiplicativeBinaryContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterMultiplicativeBase(TParser.MultiplicativeBaseContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitMultiplicativeBase(TParser.MultiplicativeBaseContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

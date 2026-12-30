@@ -113,17 +113,33 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitExpr(TParser.ExprContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#logicalOrExpression}.
+	 * Visit a parse tree produced by the {@code LogicalOrBase}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalOrExpression(TParser.LogicalOrExpressionContext ctx);
+	T visitLogicalOrBase(TParser.LogicalOrBaseContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#logicalAndExpression}.
+	 * Visit a parse tree produced by the {@code LogicalOrBinary}
+	 * labeled alternative in {@link TParser#logicalOrExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitLogicalAndExpression(TParser.LogicalAndExpressionContext ctx);
+	T visitLogicalOrBinary(TParser.LogicalOrBinaryContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code LogicalAndBase}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLogicalAndBase(TParser.LogicalAndBaseContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code LogicalAndBinary}
+	 * labeled alternative in {@link TParser#logicalAndExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLogicalAndBinary(TParser.LogicalAndBinaryContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#logicalNotExpression}.
 	 * @param ctx the parse tree
@@ -131,23 +147,47 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitLogicalNotExpression(TParser.LogicalNotExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#relationalExpression}.
+	 * Visit a parse tree produced by the {@code RelationalBinary}
+	 * labeled alternative in {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitRelationalExpression(TParser.RelationalExpressionContext ctx);
+	T visitRelationalBinary(TParser.RelationalBinaryContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#additiveExpression}.
+	 * Visit a parse tree produced by the {@code RelationalBase}
+	 * labeled alternative in {@link TParser#relationalExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitAdditiveExpression(TParser.AdditiveExpressionContext ctx);
+	T visitRelationalBase(TParser.RelationalBaseContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#multiplicativeExpression}.
+	 * Visit a parse tree produced by the {@code AdditiveBinary}
+	 * labeled alternative in {@link TParser#additiveExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitMultiplicativeExpression(TParser.MultiplicativeExpressionContext ctx);
+	T visitAdditiveBinary(TParser.AdditiveBinaryContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code AdditiveBase}
+	 * labeled alternative in {@link TParser#additiveExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAdditiveBase(TParser.AdditiveBaseContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code MultiplicativeBinary}
+	 * labeled alternative in {@link TParser#multiplicativeExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitMultiplicativeBinary(TParser.MultiplicativeBinaryContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code MultiplicativeBase}
+	 * labeled alternative in {@link TParser#multiplicativeExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitMultiplicativeBase(TParser.MultiplicativeBaseContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#unaryExpression}.
 	 * @param ctx the parse tree
