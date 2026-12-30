@@ -8,4 +8,5 @@ import Runtime.Value.Value;
 
 public interface Expression extends Node {
     Value evaluate(ExecutionContext context);
+    Value.Type getType(ExecutionContext context);
 }

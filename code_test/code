@@ -31,7 +31,7 @@ print x;
 var v = "abc";
 if(x != y && v == "abc")
 {
-    print v + v + " aaa " + b ;
+    print v + " " + v + " aaa " + b ;
 }
 
 print "Done!";

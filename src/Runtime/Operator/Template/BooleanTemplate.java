@@ -1,17 +1,19 @@
+
 package Runtime.Operator.Template;
 
+import Frontend.AST.Expression.Expression;
+import Frontend.AST.Expression.OperatorExpression.Boolean.AndExpression;
+import Frontend.AST.Expression.OperatorExpression.Boolean.NotExpression;
+import Frontend.AST.Expression.OperatorExpression.Boolean.OrExpression;
+import Frontend.AST.Expression.OperatorExpression.Relational.EqualExpression;
+import Frontend.AST.Expression.OperatorExpression.Relational.NotEqualExpression;
 import Runtime.Context.ExecutionContext;
 import Runtime.Operator.Operator;
 import Runtime.Operator.TypeTemplate;
 import Runtime.Value.Value;
 
-import java.util.List;
-
 public final class BooleanTemplate implements TypeTemplate {
 
-    // ===============================================================
-    //  One Operand Operation
-    // ===============================================================
     @Override
     public boolean supports(Operator operator, Value.Type operand) {
         return operand == Value.Type.BOOLEAN
@@ -19,21 +21,23 @@ public final class BooleanTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value operand, ExecutionContext context) {
-        boolean value = operand.asBoolean();
-
+    public Expression evaluate(
+            Operator operator,
+            Expression operand,
+            ExecutionContext context
+    ) {
         return switch (operator) {
-            case NOT -> Value.bool(!value);
+            case NOT -> new NotExpression(operand);
             default -> throw unsupported(operator);
         };
     }
 
-
-    // ===============================================================
-    //  Two Operand Operation
-    // ===============================================================
     @Override
-    public boolean supports(Operator operator, Value.Type left, Value.Type right) {
+    public boolean supports(
+            Operator operator,
+            Value.Type left,
+            Value.Type right
+    ) {
         if (left != Value.Type.BOOLEAN || right != Value.Type.BOOLEAN) {
             return false;
         }
@@ -45,16 +49,17 @@ public final class BooleanTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value left, Value right, ExecutionContext context) {
-        boolean a =  left.asBoolean();
-        boolean b =  right.asBoolean();
-
+    public Expression evaluate(
+            Operator operator,
+            Expression left,
+            Expression right,
+            ExecutionContext context
+    ) {
         return switch (operator) {
-            case AND -> Value.bool(a && b);
-            case OR -> Value.bool(a || b);
-            case EQUAL -> Value.bool(a == b);
-            case NOT_EQUAL -> Value.bool(a != b);
-
+            case AND -> new AndExpression(left, right);
+            case OR -> new OrExpression(left, right);
+            case EQUAL -> new EqualExpression(left, right);
+            case NOT_EQUAL -> new NotEqualExpression(left, right);
             default -> throw unsupported(operator);
         };
     }

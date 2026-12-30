@@ -1,5 +1,7 @@
 class Animal {
     var name = "unknow";
+    var age = 0;
+    var sound = null;
 
     Animal(name){
         this.name = name;
@@ -8,7 +10,11 @@ class Animal {
     Animal(){}
 
     func getName() {
-        return name;
+        return sound + " :" + name;
+    }
+
+    func getAge() {
+        return age;
     }
 
     func setName(n) {
@@ -17,15 +23,18 @@ class Animal {
 }
 
 class Dog extends Animal {
-    func getName(){
-        return "woof : " + name;
-    }
+    var age = 12;
+    var sound = "woof";
 }
 
 class Cat extends Animal {
-    func getName(){
-        return "miaou : " + name;
-    }
+    var age = 10;
+    var sound = "miaou";
+}
+
+class Kitten extends Cat {
+    var age = 2;
+    var sound = "purr";
 }
 
 var rex = new Dog("Rex");
@@ -33,3 +42,8 @@ print rex.getName();
 
 var mistigri = new Cat("Mistigri");
 print mistigri.getName();
+
+var Milo = new Kitten("Milo");
+print Milo.getAge();
+print Milo.getName();
+

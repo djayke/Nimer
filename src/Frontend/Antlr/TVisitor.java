@@ -35,11 +35,11 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitExpressionStatement(TParser.ExpressionStatementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#declareStatement}.
+	 * Visit a parse tree produced by {@link TParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitDeclareStatement(TParser.DeclareStatementContext ctx);
+	T visitVariableDeclaration(TParser.VariableDeclarationContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code VariableAssignment}
 	 * labeled alternative in {@link TParser#assignmentStatement}.

@@ -1,23 +1,49 @@
 package Frontend.AST.Builder;
 
+import Frontend.AST.Expression.AccessExpression.MemberExpression;
+import Frontend.AST.Expression.AssignExpression.AssignableExpression;
+import Frontend.AST.Expression.AssignExpression.AssignmentExpression;
 import Frontend.AST.Expression.Expression;
-import Frontend.AST.Expression.LitteralExpression;
-import Frontend.AST.Expression.OperationExpression;
-import Frontend.AST.Expression.VariableExpression;
+import Frontend.AST.Expression.AssignExpression.LitteralExpression;
+import Frontend.AST.Expression.AssignExpression.VariableExpression;
 import Frontend.AST.Statement.*;
+import Frontend.AST.Statement.Branchment.BreakStatement;
+import Frontend.AST.Statement.Branchment.ContinueStatement;
+import Frontend.AST.Statement.Branchment.ReturnStatement;
+import Frontend.AST.Statement.Control.ForStatement;
+import Frontend.AST.Statement.Control.IfStatement;
+import Frontend.AST.Statement.Control.WhileStatement;
+import Frontend.AST.Statement.Declaration.VariableDeclaration;
+import Frontend.AST.Statement.SystemCall.PrintStatement;
+import Frontend.AST.Statement.SystemCall.ScanStatement;
 import Frontend.Antlr.TBaseVisitor;
 import Frontend.Antlr.TParser;
-import Runtime.Function.Method;
-import Runtime.Operator.Operator;
 import Runtime.Value.Value;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 
 public class StatementBuilder extends TBaseVisitor<Statement> {
 
-    private final ExpressionBuilder expressionBuilder = new ExpressionBuilder();
+    private final ExpressionBuilder expressionBuilder;
+    private final FunctionBuilder functionBuilder;
+    private final ClassBuilder classBuilder;
+
+    public StatementBuilder() {
+        this.expressionBuilder = new ExpressionBuilder();
+        this.functionBuilder = new FunctionBuilder(this);
+        this.classBuilder = new ClassBuilder(this);
+    }
+
+    @Override
+    public Statement visitClassDeclaration(TParser.ClassDeclarationContext ctx) {
+        return classBuilder.visitClassDeclaration(ctx);
+    }
+
+    @Override
+    public Statement visitFunctionDeclaration(TParser.FunctionDeclarationContext ctx) {
+        return functionBuilder.visitFunctionDeclaration(ctx);
+    }
 
     @Override
     public Statement visitParse(TParser.ParseContext ctx) {
@@ -35,41 +61,41 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
     }
 
     @Override
-    public Statement visitDeclareStatement(TParser.DeclareStatementContext ctx) {
-        return new DeclareStatement(
+    public Statement visitVariableDeclaration(TParser.VariableDeclarationContext ctx) {
+        return new VariableDeclaration(
                 ctx.ID().getText(),
                 ctx.expr() != null ? buildExpression(ctx.expr()) : null
         );
     }
 
     @Override
-    public Statement visitVariableAssignment(
-            TParser.VariableAssignmentContext ctx) {
-
-        return new AssignementStatement(
-                ctx.ID().getText(),
-                buildExpression(ctx.expr()),
-                ctx.getStart().getLine()
+    public Statement visitVariableAssignment(TParser.VariableAssignmentContext ctx) {
+        return new ExpressionStatement(
+                new AssignmentExpression(
+                        new VariableExpression(
+                                ctx.ID().getText(),
+                                ctx.getStart().getLine()
+                        ),
+                        buildExpression(ctx.expr())
+                )
         );
     }
 
     @Override
     public Statement visitPropertyAssignment(TParser.PropertyAssignmentContext ctx) {
-        Expression target = new OperationExpression(
+        AssignableExpression target = new MemberExpression(
                 expressionBuilder.visit(ctx.primaryExpression()),
-                new LitteralExpression(Value.string(ctx.ID().getText())),
-                Operator.MEMBER_REFERENCE,
-                ctx.getStart().getLine()
+                new LitteralExpression(
+                        Value.string(ctx.ID().getText())
+                )
         );
 
-        Expression assignment = new OperationExpression(
-                target,
-                buildExpression(ctx.expr()),
-                Operator.MEMBER_ASSIGNMENT,
-                ctx.getStart().getLine()
+        return new ExpressionStatement(
+                new AssignmentExpression(
+                        target,
+                        buildExpression(ctx.expr())
+                )
         );
-
-        return new ExpressionStatement(assignment);
     }
 
     @Override
@@ -106,21 +132,13 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
     @Override
     public Statement visitForStatement(TParser.ForStatementContext ctx) {
         return new ForStatement(
-                visit(ctx.declareStatement()),
+                visit(ctx.variableDeclaration()),
                 buildExpression(ctx.expr()),
                 visit(ctx.assignmentStatement()),
                 buildBlock(ctx.block())
         );
     }
 
-    @Override
-    public Statement visitFunctionDeclaration(TParser.FunctionDeclarationContext ctx) {
-        return new FunctionDeclareSatement(
-                ctx.ID().getText(),
-                extractParameters(ctx.parameters()),
-                buildBlock(ctx.block())
-        );
-    }
 
     @Override
     public Statement visitReturnStatement(TParser.ReturnStatementContext ctx) {
@@ -154,102 +172,18 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
         return new ContinueStatement();
     }
 
-    @Override
-    public Statement visitClassDeclaration(TParser.ClassDeclarationContext ctx) {
-        List<Method> constructors = new ArrayList<>();
-        List<Statement> properties = new ArrayList<>();
-        List<Method> methods = new ArrayList<>();
-
-        for (TParser.ClassMemberContext member : ctx.classMember()) {
-
-            if (member.functionDeclaration() != null) {
-                methods.add(buildMethod(member.functionDeclaration()));
-
-            } else if (member.constructorDeclaration() != null) {
-                constructors.add(buildConstructor(member.constructorDeclaration()));
-
-            } else {
-                properties.add(visit(member));
-            }
-        }
-
-        return new ClassDeclaration(
-                ctx.ID(0).getText(),
-                ctx.ID().size() > 1 ? ctx.ID(1).getText() : null,
-                properties,
-                methods,
-                constructors
-        );
-    }
-    @Override
-    public Statement visitClassMember(TParser.ClassMemberContext ctx) {
-        return visit(ctx.getChild(0));
+    private Expression buildExpression(TParser.ExprContext context) {
+        return expressionBuilder.visit(context);
     }
 
-    /**
-     *
-     * @param contexts
-     * @return
-     */
+    public BlockStatement buildBlock(TParser.BlockContext ctx) {
+        return new BlockStatement(buildStatements(ctx.statement()));
+    }
+
     private List<Statement> buildStatements(List<TParser.StatementContext> contexts) {
         return contexts.stream()
                 .map(this::visit)
                 .toList();
     }
 
-    /**
-     *
-     * @param context
-     * @return
-     */
-    private Expression buildExpression(TParser.ExprContext context) {
-        return expressionBuilder.visit(context);
-    }
-
-    /**
-     *
-     * @param context
-     * @return
-     */
-    private BlockStatement buildBlock(TParser.BlockContext context) {
-        return new BlockStatement(buildStatements(context.statement()));
-    }
-
-    private Method buildConstructor(
-            TParser.ConstructorDeclarationContext ctx) {
-
-        return new Method(
-                ctx.ID().getText(),
-                extractParameters(ctx.parameters()),
-                buildBlock(ctx.block())
-        );
-    }
-
-    private Method buildMethod(TParser.FunctionDeclarationContext ctx) {
-        return new Method(
-                ctx.ID().getText(),
-                extractParameters(ctx.parameters()),
-                buildBlock(ctx.block())
-        );
-    }
-    /**
-     * Extract Parameter
-     * @param ctx
-     * @return
-     */
-    private List<String> extractParameters(TParser.ParametersContext ctx) {
-        if (ctx == null) {
-            return List.of();
-        }
-
-        List<String> parameters = ctx.parameter().stream()
-                .map(param -> param.ID().getText())
-                .toList();
-
-        if (parameters.size() != new HashSet<>(parameters).size()) {
-            throw new IllegalArgumentException("Duplicate parameter");
-        }
-
-        return parameters;
-    }
 }

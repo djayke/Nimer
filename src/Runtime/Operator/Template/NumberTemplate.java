@@ -1,11 +1,12 @@
 package Runtime.Operator.Template;
 
+import Frontend.AST.Expression.Expression;
+import Frontend.AST.Expression.OperatorExpression.Arithmethic.*;
+import Frontend.AST.Expression.OperatorExpression.Relational.*;
 import Runtime.Context.ExecutionContext;
 import Runtime.Operator.Operator;
 import Runtime.Operator.TypeTemplate;
 import Runtime.Value.Value;
-
-import java.util.List;
 
 public final class NumberTemplate implements TypeTemplate {
 
@@ -19,11 +20,9 @@ public final class NumberTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value operand, ExecutionContext context) {
-        double number = operand.asNumber();
-
+    public Expression evaluate(Operator operator, Expression operand, ExecutionContext context) {
         return switch (operator) {
-            case SUB -> Value.number(-number);
+            case SUB -> new MinusExpression(operand);
             default -> throw unsupported(operator);
         };
     }
@@ -48,24 +47,21 @@ public final class NumberTemplate implements TypeTemplate {
 
 
     @Override
-    public Value evaluate(Operator operator, Value left, Value right, ExecutionContext context) {
-        double a = left.asNumber();
-        double b = right.asNumber();
-
+    public Expression evaluate(Operator operator, Expression left, Expression right, ExecutionContext context) {
         return switch (operator) {
-            case ADD -> Value.number(a + b);
-            case SUB -> Value.number(a - b);
-            case MUL -> Value.number(a * b);
-            case DIV -> Value.number(a / b);
-            case MOD -> Value.number(a % b);
-            case POW -> Value.number(Math.pow(a, b));
+            case ADD -> new AddExpression(left,right);
+            case SUB -> new SubExpression(left,right);
+            case MUL -> new MulExpression(left,right);
+            case DIV -> new DivExpression(left,right);
+            case MOD -> new ModExpression(left,right);
+            case POW -> new PowExpression(left,right);
 
-            case LESS_THAN -> Value.bool(a < b);
-            case GREATER_THAN -> Value.bool(a > b);
-            case LESS_THAN_OR_EQUAL -> Value.bool(a <= b);
-            case GREATER_THAN_OR_EQUAL -> Value.bool(a >= b);
-            case EQUAL -> Value.bool(a == b);
-            case NOT_EQUAL -> Value.bool(a != b);
+            case LESS_THAN -> new LessThanExpression(left,right);
+            case GREATER_THAN -> new GreaterThanExpression(left,right);
+            case LESS_THAN_OR_EQUAL -> new LessEqualThanExpression(left,right);
+            case GREATER_THAN_OR_EQUAL -> new GreaterEqualThanExpression(left,right);
+            case EQUAL -> new EqualExpression(left, right);
+            case NOT_EQUAL -> new NotEqualExpression(left, right);
 
             default -> throw unsupported(operator);
         };

@@ -24,7 +24,7 @@ public enum Operator {
 
     // Access
     NEW,
+    ASSIGN,
     MEMBER_ACCESS,
-    MEMBER_REFERENCE,
-    MEMBER_ASSIGNMENT
+    MEMBER_REFERENCE
 }

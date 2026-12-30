@@ -1,6 +1,9 @@
 package Frontend.AST.Builder;
 
 import Frontend.AST.Expression.*;
+import Frontend.AST.Expression.AssignExpression.LitteralExpression;
+import Frontend.AST.Expression.AssignExpression.VariableExpression;
+import Frontend.AST.Expression.OperatorExpression.OperationExpression;
 import Frontend.Antlr.TBaseVisitor;
 import Frontend.Antlr.TParser;
 import Runtime.Operator.Operator;
@@ -138,9 +141,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     }
 
     @Override
-    public Expression visitPrimaryMethodCall(
-            TParser.PrimaryMethodCallContext ctx) {
-
+    public Expression visitPrimaryMethodCall(TParser.PrimaryMethodCallContext ctx) {
         Expression object = visit(ctx.primaryExpression());
         String method = ctx.ID().getText();
 
@@ -167,9 +168,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     }
 
     @Override
-    public Expression visitPrimaryProperty(
-            TParser.PrimaryPropertyContext ctx) {
-
+    public Expression visitPrimaryProperty(TParser.PrimaryPropertyContext ctx) {
         return new OperationExpression(
                 visit(ctx.primaryExpression()),
                 new LitteralExpression(Value.string(ctx.ID().getText())),
@@ -179,9 +178,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     }
 
     @Override
-    public Expression visitPrimaryVariable(
-            TParser.PrimaryVariableContext ctx) {
-
+    public Expression visitPrimaryVariable(TParser.PrimaryVariableContext ctx) {
         return new VariableExpression(
                 ctx.ID().getText(),
                 ctx.getStart().getLine()
@@ -189,8 +186,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     }
 
     @Override
-    public Expression visitPrimaryFunctionCall(
-            TParser.PrimaryFunctionCallContext ctx) {
+    public Expression visitPrimaryFunctionCall(TParser.PrimaryFunctionCallContext ctx) {
         return visit(ctx.functionCall());
     }
 
@@ -205,8 +201,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     }
 
     @Override
-    public Expression visitPrimaryParenthesized(
-            TParser.PrimaryParenthesizedContext ctx) {
+    public Expression visitPrimaryParenthesized(TParser.PrimaryParenthesizedContext ctx) {
         return visit(ctx.expr());
     }
 
@@ -251,6 +246,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
 
         return new NewExpression(ctx.ID().getText(), arguments);
     }
+
 
     /**
      *

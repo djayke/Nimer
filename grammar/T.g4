@@ -14,13 +14,13 @@ block
 // --------------------------------------------------
 
 statement
-    : declareStatement
+    : variableDeclaration
+    | functionDeclaration
+    | classDeclaration
     | assignmentStatement
     | ifStatement
     | whileStatement
     | forStatement
-    | functionDeclaration
-    | classDeclaration
     | returnStatement
     | breakStatement
     | continueStatement
@@ -33,7 +33,7 @@ expressionStatement
     : expr SCOL
     ;
 
-declareStatement
+variableDeclaration
     : VAR ID (ASSIGN expr)? SCOL
     ;
 
@@ -57,7 +57,7 @@ whileStatement
     ;
 
 forStatement
-    : FOR declareStatement
+    : FOR variableDeclaration
       expr SCOL //expressionStatement
       assignmentStatement
       block
@@ -95,7 +95,7 @@ classDeclaration
     ;
 
 classMember
-    : declareStatement
+    : variableDeclaration
     | functionDeclaration
     | constructorDeclaration
     ;

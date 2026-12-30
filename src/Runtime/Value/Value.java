@@ -1,5 +1,6 @@
 package Runtime.Value;
 
+import Runtime.Classes.Obj;
 import Runtime.Exception.InvalidValueTypeException;
 import Runtime.Function.BoundMethod;
 
@@ -9,7 +10,7 @@ import java.util.Objects;
 public final class Value {
 
     public enum Type {
-        NUMBER, STRING, BOOLEAN, NULL, VOID, OBJECT, METHOD, REFERENCE
+        NUMBER, STRING, BOOLEAN, NULL, VOID, OBJECT, METHOD, DYNAMIC
     }
 
     public static final Value VOID = new Value(Type.VOID, null);
@@ -52,12 +53,9 @@ public final class Value {
                 }
                 yield value;
             }
-            case REFERENCE -> {
-                if (!(value instanceof MemberReference)) {
-                    throw new IllegalArgumentException("Invalid REFERENCE value");
-                }
-                yield value;
-            }
+            case DYNAMIC -> throw new IllegalArgumentException(
+                    "DYNAMIC is a type descriptor, not a runtime value"
+            );
             case NULL, VOID -> {
                 if (value != null) {
                     throw new IllegalArgumentException(type + " cannot contain a value");
@@ -89,7 +87,6 @@ public final class Value {
         return new Value(Type.METHOD, value);
     }
 
-    public static Value reference(MemberReference value) {return new Value(Type.REFERENCE, value);}
 
     public String asString() {
         require(Type.STRING);
@@ -122,10 +119,6 @@ public final class Value {
         }
     }
 
-    public MemberReference asReference() {
-        require(Type.REFERENCE);
-        return (MemberReference) value;
-    }
 
     public Type getType() {
         return type;
@@ -154,7 +147,7 @@ public final class Value {
             case VOID -> "void";
             case OBJECT -> asObject().toString();
             case METHOD -> "<method>";
-            case REFERENCE -> "<reference>";
+            case DYNAMIC ->  throw new IllegalStateException("DYNAMIC cannot be represented as a runtime value");
         };
     }
 }

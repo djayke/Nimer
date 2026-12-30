@@ -1,6 +1,5 @@
 package Frontend.AST.Builder;
 
-import Frontend.AST.AbstractSyntaxTree;
 import Frontend.AST.Statement.Statement;
 import Frontend.Antlr.TBaseVisitor;
 import org.antlr.v4.runtime.tree.ParseTree;
@@ -12,7 +11,7 @@ public class ASTBuilder extends TBaseVisitor<Statement> {
 
     private final StatementBuilder statements = new StatementBuilder();
 
-    public AbstractSyntaxTree build(ParseTree tree) {
-        return new AbstractSyntaxTree(statements.visit(tree));
+    public Statement build(ParseTree tree) {
+        return statements.visit(tree);
     }
 }

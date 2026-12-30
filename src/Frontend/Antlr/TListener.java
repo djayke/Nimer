@@ -48,15 +48,15 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitExpressionStatement(TParser.ExpressionStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#declareStatement}.
+	 * Enter a parse tree produced by {@link TParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void enterDeclareStatement(TParser.DeclareStatementContext ctx);
+	void enterVariableDeclaration(TParser.VariableDeclarationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#declareStatement}.
+	 * Exit a parse tree produced by {@link TParser#variableDeclaration}.
 	 * @param ctx the parse tree
 	 */
-	void exitDeclareStatement(TParser.DeclareStatementContext ctx);
+	void exitVariableDeclaration(TParser.VariableDeclarationContext ctx);
 	/**
 	 * Enter a parse tree produced by the {@code VariableAssignment}
 	 * labeled alternative in {@link TParser#assignmentStatement}.

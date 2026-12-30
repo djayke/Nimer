@@ -25,7 +25,7 @@ public class TParser extends Parser {
 		INT=43, STRING=44, COMMENT=45, SPACE=46;
 	public static final int
 		RULE_parse = 0, RULE_block = 1, RULE_statement = 2, RULE_expressionStatement = 3, 
-		RULE_declareStatement = 4, RULE_assignmentStatement = 5, RULE_ifStatement = 6, 
+		RULE_variableDeclaration = 4, RULE_assignmentStatement = 5, RULE_ifStatement = 6, 
 		RULE_conditionBlock = 7, RULE_whileStatement = 8, RULE_forStatement = 9, 
 		RULE_functionDeclaration = 10, RULE_returnStatement = 11, RULE_printStatement = 12, 
 		RULE_scanStatement = 13, RULE_breakStatement = 14, RULE_continueStatement = 15, 
@@ -37,7 +37,7 @@ public class TParser extends Parser {
 		RULE_newExpression = 32, RULE_functionCall = 33, RULE_constantExpr = 34;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"parse", "block", "statement", "expressionStatement", "declareStatement", 
+			"parse", "block", "statement", "expressionStatement", "variableDeclaration", 
 			"assignmentStatement", "ifStatement", "conditionBlock", "whileStatement", 
 			"forStatement", "functionDeclaration", "returnStatement", "printStatement", 
 			"scanStatement", "breakStatement", "continueStatement", "classDeclaration", 
@@ -254,8 +254,14 @@ public class TParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class StatementContext extends ParserRuleContext {
-		public DeclareStatementContext declareStatement() {
-			return getRuleContext(DeclareStatementContext.class,0);
+		public VariableDeclarationContext variableDeclaration() {
+			return getRuleContext(VariableDeclarationContext.class,0);
+		}
+		public FunctionDeclarationContext functionDeclaration() {
+			return getRuleContext(FunctionDeclarationContext.class,0);
+		}
+		public ClassDeclarationContext classDeclaration() {
+			return getRuleContext(ClassDeclarationContext.class,0);
 		}
 		public AssignmentStatementContext assignmentStatement() {
 			return getRuleContext(AssignmentStatementContext.class,0);
@@ -268,12 +274,6 @@ public class TParser extends Parser {
 		}
 		public ForStatementContext forStatement() {
 			return getRuleContext(ForStatementContext.class,0);
-		}
-		public FunctionDeclarationContext functionDeclaration() {
-			return getRuleContext(FunctionDeclarationContext.class,0);
-		}
-		public ClassDeclarationContext classDeclaration() {
-			return getRuleContext(ClassDeclarationContext.class,0);
 		}
 		public ReturnStatementContext returnStatement() {
 			return getRuleContext(ReturnStatementContext.class,0);
@@ -323,49 +323,49 @@ public class TParser extends Parser {
 				enterOuterAlt(_localctx, 1);
 				{
 				setState(87);
-				declareStatement();
+				variableDeclaration();
 				}
 				break;
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
 				setState(88);
-				assignmentStatement();
+				functionDeclaration();
 				}
 				break;
 			case 3:
 				enterOuterAlt(_localctx, 3);
 				{
 				setState(89);
-				ifStatement();
+				classDeclaration();
 				}
 				break;
 			case 4:
 				enterOuterAlt(_localctx, 4);
 				{
 				setState(90);
-				whileStatement();
+				assignmentStatement();
 				}
 				break;
 			case 5:
 				enterOuterAlt(_localctx, 5);
 				{
 				setState(91);
-				forStatement();
+				ifStatement();
 				}
 				break;
 			case 6:
 				enterOuterAlt(_localctx, 6);
 				{
 				setState(92);
-				functionDeclaration();
+				whileStatement();
 				}
 				break;
 			case 7:
 				enterOuterAlt(_localctx, 7);
 				{
 				setState(93);
-				classDeclaration();
+				forStatement();
 				}
 				break;
 			case 8:
@@ -472,7 +472,7 @@ public class TParser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class DeclareStatementContext extends ParserRuleContext {
+	public static class VariableDeclarationContext extends ParserRuleContext {
 		public TerminalNode VAR() { return getToken(TParser.VAR, 0); }
 		public TerminalNode ID() { return getToken(TParser.ID, 0); }
 		public TerminalNode SCOL() { return getToken(TParser.SCOL, 0); }
@@ -480,28 +480,28 @@ public class TParser extends Parser {
 		public ExprContext expr() {
 			return getRuleContext(ExprContext.class,0);
 		}
-		public DeclareStatementContext(ParserRuleContext parent, int invokingState) {
+		public VariableDeclarationContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_declareStatement; }
+		@Override public int getRuleIndex() { return RULE_variableDeclaration; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof TListener ) ((TListener)listener).enterDeclareStatement(this);
+			if ( listener instanceof TListener ) ((TListener)listener).enterVariableDeclaration(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof TListener ) ((TListener)listener).exitDeclareStatement(this);
+			if ( listener instanceof TListener ) ((TListener)listener).exitVariableDeclaration(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof TVisitor ) return ((TVisitor<? extends T>)visitor).visitDeclareStatement(this);
+			if ( visitor instanceof TVisitor ) return ((TVisitor<? extends T>)visitor).visitVariableDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
-	public final DeclareStatementContext declareStatement() throws RecognitionException {
-		DeclareStatementContext _localctx = new DeclareStatementContext(_ctx, getState());
-		enterRule(_localctx, 8, RULE_declareStatement);
+	public final VariableDeclarationContext variableDeclaration() throws RecognitionException {
+		VariableDeclarationContext _localctx = new VariableDeclarationContext(_ctx, getState());
+		enterRule(_localctx, 8, RULE_variableDeclaration);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
@@ -853,8 +853,8 @@ public class TParser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class ForStatementContext extends ParserRuleContext {
 		public TerminalNode FOR() { return getToken(TParser.FOR, 0); }
-		public DeclareStatementContext declareStatement() {
-			return getRuleContext(DeclareStatementContext.class,0);
+		public VariableDeclarationContext variableDeclaration() {
+			return getRuleContext(VariableDeclarationContext.class,0);
 		}
 		public ExprContext expr() {
 			return getRuleContext(ExprContext.class,0);
@@ -894,7 +894,7 @@ public class TParser extends Parser {
 			setState(148);
 			match(FOR);
 			setState(149);
-			declareStatement();
+			variableDeclaration();
 			setState(150);
 			expr();
 			setState(151);
@@ -1336,8 +1336,8 @@ public class TParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class ClassMemberContext extends ParserRuleContext {
-		public DeclareStatementContext declareStatement() {
-			return getRuleContext(DeclareStatementContext.class,0);
+		public VariableDeclarationContext variableDeclaration() {
+			return getRuleContext(VariableDeclarationContext.class,0);
 		}
 		public FunctionDeclarationContext functionDeclaration() {
 			return getRuleContext(FunctionDeclarationContext.class,0);
@@ -1375,7 +1375,7 @@ public class TParser extends Parser {
 				enterOuterAlt(_localctx, 1);
 				{
 				setState(201);
-				declareStatement();
+				variableDeclaration();
 				}
 				break;
 			case FUNC:
@@ -3174,22 +3174,22 @@ public class TParser extends Parser {
 		"\u0000\u0000OQ\u0003\u0004\u0002\u0000PO\u0001\u0000\u0000\u0000QT\u0001"+
 		"\u0000\u0000\u0000RP\u0001\u0000\u0000\u0000RS\u0001\u0000\u0000\u0000"+
 		"SU\u0001\u0000\u0000\u0000TR\u0001\u0000\u0000\u0000UV\u0005\u0017\u0000"+
-		"\u0000V\u0003\u0001\u0000\u0000\u0000We\u0003\b\u0004\u0000Xe\u0003\n"+
-		"\u0005\u0000Ye\u0003\f\u0006\u0000Ze\u0003\u0010\b\u0000[e\u0003\u0012"+
-		"\t\u0000\\e\u0003\u0014\n\u0000]e\u0003 \u0010\u0000^e\u0003\u0016\u000b"+
-		"\u0000_e\u0003\u001c\u000e\u0000`e\u0003\u001e\u000f\u0000ae\u0003\u0018"+
-		"\f\u0000be\u0003\u001a\r\u0000ce\u0003\u0006\u0003\u0000dW\u0001\u0000"+
-		"\u0000\u0000dX\u0001\u0000\u0000\u0000dY\u0001\u0000\u0000\u0000dZ\u0001"+
-		"\u0000\u0000\u0000d[\u0001\u0000\u0000\u0000d\\\u0001\u0000\u0000\u0000"+
-		"d]\u0001\u0000\u0000\u0000d^\u0001\u0000\u0000\u0000d_\u0001\u0000\u0000"+
-		"\u0000d`\u0001\u0000\u0000\u0000da\u0001\u0000\u0000\u0000db\u0001\u0000"+
-		"\u0000\u0000dc\u0001\u0000\u0000\u0000e\u0005\u0001\u0000\u0000\u0000"+
-		"fg\u0003,\u0016\u0000gh\u0005\u0010\u0000\u0000h\u0007\u0001\u0000\u0000"+
-		"\u0000ij\u0005%\u0000\u0000jm\u0005)\u0000\u0000kl\u0005\u0012\u0000\u0000"+
-		"ln\u0003,\u0016\u0000mk\u0001\u0000\u0000\u0000mn\u0001\u0000\u0000\u0000"+
-		"no\u0001\u0000\u0000\u0000op\u0005\u0010\u0000\u0000p\t\u0001\u0000\u0000"+
-		"\u0000qr\u0005)\u0000\u0000rs\u0005\u0012\u0000\u0000st\u0003,\u0016\u0000"+
-		"tu\u0005\u0010\u0000\u0000u~\u0001\u0000\u0000\u0000vw\u0003>\u001f\u0000"+
+		"\u0000V\u0003\u0001\u0000\u0000\u0000We\u0003\b\u0004\u0000Xe\u0003\u0014"+
+		"\n\u0000Ye\u0003 \u0010\u0000Ze\u0003\n\u0005\u0000[e\u0003\f\u0006\u0000"+
+		"\\e\u0003\u0010\b\u0000]e\u0003\u0012\t\u0000^e\u0003\u0016\u000b\u0000"+
+		"_e\u0003\u001c\u000e\u0000`e\u0003\u001e\u000f\u0000ae\u0003\u0018\f\u0000"+
+		"be\u0003\u001a\r\u0000ce\u0003\u0006\u0003\u0000dW\u0001\u0000\u0000\u0000"+
+		"dX\u0001\u0000\u0000\u0000dY\u0001\u0000\u0000\u0000dZ\u0001\u0000\u0000"+
+		"\u0000d[\u0001\u0000\u0000\u0000d\\\u0001\u0000\u0000\u0000d]\u0001\u0000"+
+		"\u0000\u0000d^\u0001\u0000\u0000\u0000d_\u0001\u0000\u0000\u0000d`\u0001"+
+		"\u0000\u0000\u0000da\u0001\u0000\u0000\u0000db\u0001\u0000\u0000\u0000"+
+		"dc\u0001\u0000\u0000\u0000e\u0005\u0001\u0000\u0000\u0000fg\u0003,\u0016"+
+		"\u0000gh\u0005\u0010\u0000\u0000h\u0007\u0001\u0000\u0000\u0000ij\u0005"+
+		"%\u0000\u0000jm\u0005)\u0000\u0000kl\u0005\u0012\u0000\u0000ln\u0003,"+
+		"\u0016\u0000mk\u0001\u0000\u0000\u0000mn\u0001\u0000\u0000\u0000no\u0001"+
+		"\u0000\u0000\u0000op\u0005\u0010\u0000\u0000p\t\u0001\u0000\u0000\u0000"+
+		"qr\u0005)\u0000\u0000rs\u0005\u0012\u0000\u0000st\u0003,\u0016\u0000t"+
+		"u\u0005\u0010\u0000\u0000u~\u0001\u0000\u0000\u0000vw\u0003>\u001f\u0000"+
 		"wx\u0005\u0013\u0000\u0000xy\u0005)\u0000\u0000yz\u0005\u0012\u0000\u0000"+
 		"z{\u0003,\u0016\u0000{|\u0005\u0010\u0000\u0000|~\u0001\u0000\u0000\u0000"+
 		"}q\u0001\u0000\u0000\u0000}v\u0001\u0000\u0000\u0000~\u000b\u0001\u0000"+

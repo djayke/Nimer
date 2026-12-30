@@ -7,8 +7,7 @@ var e;
 e = carre(3);
 print e;
 
-var f;
-f = carre(1) + carre(1);
+var f = carre(1) + carre(1);
 print f;
 
 func cube(e, f)
@@ -16,17 +15,15 @@ func cube(e, f)
     return e * f;
 }
 
-var g;
-g = cube(3,4);
-print g;
+
+print cube(3,4);
 
 func compose()
 {
     return carre(5);
 }
 
-var h;
-h = compose();
+var h = compose();
 print h;
 
 func recursive(a)
@@ -38,8 +35,7 @@ func recursive(a)
     return a;
 }
 
-var i;
-i = recursive(3);
+var i = recursive(3);
 print i;
 
 func t(e)
@@ -47,7 +43,7 @@ func t(e)
     return carre(e);
 }
 
-print e;
+print t(e);
 var j;
 j = t(2);
 print j;
@@ -61,7 +57,6 @@ func u(test)
     return test + " add";
 }
 
-var z;
-z = u(y);
-print z;
+print u(y);
+print u("1234");
 

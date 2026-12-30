@@ -65,13 +65,13 @@ public class TBaseListener implements TListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterDeclareStatement(TParser.DeclareStatementContext ctx) { }
+	@Override public void enterVariableDeclaration(TParser.VariableDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitDeclareStatement(TParser.DeclareStatementContext ctx) { }
+	@Override public void exitVariableDeclaration(TParser.VariableDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

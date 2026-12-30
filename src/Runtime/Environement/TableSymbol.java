@@ -3,7 +3,7 @@ package Runtime.Environement;
 import Runtime.Exception.UndefinedVariableException;
 import Runtime.Function.Method;
 import Runtime.Value.Value;
-import Runtime.Value.Class;
+import Runtime.Classes.Class;
 
 import java.util.HashMap;
 import java.util.Map;

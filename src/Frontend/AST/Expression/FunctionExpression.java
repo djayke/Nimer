@@ -1,9 +1,10 @@
 package Frontend.AST.Expression;
 
 
+import Frontend.AST.Expression.AssignExpression.VariableExpression;
 import Runtime.Context.ExecutionContext;
-import Runtime.Function.Callable;
-import Runtime.Function.CallableResolver;
+import Runtime.Function.Callable.Callable;
+import Runtime.Function.Callable.CallableResolver;
 import Runtime.Value.Value;
 
 import java.util.List;
@@ -22,24 +23,24 @@ public final class FunctionExpression implements Expression {
 
     @Override
     public Value evaluate(ExecutionContext context) {
-
         List<Value> values = arguments.stream()
                 .map(argument -> argument.evaluate(context))
                 .toList();
 
-        Callable callable;
+        return resolvedCallable( context ).invoke(values, context);
+    }
 
+    @Override
+    public Value.Type getType(ExecutionContext context) {
+        return resolvedCallable( context ).getReturnType();
+    }
+
+    // return callable Object
+    private Callable resolvedCallable(ExecutionContext context){
         if (target instanceof VariableExpression variable) {
-            callable = CallableResolver.resolve(
-                    variable.getId(),
-                    context,
-                    error
-            );
+            return CallableResolver.resolve( variable.id(), context, error );
         } else {
-            Value value = target.evaluate(context);
-            callable = CallableResolver.resolve(value);
+           return CallableResolver.resolve( target.evaluate(context) );
         }
-
-        return callable.invoke(values, context);
     }
 }

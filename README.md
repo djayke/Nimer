@@ -1,6 +1,6 @@
-# Nimer
+# Interpreter
 
-Nimer is my very own toy programming language. Im working on it as of today to fix many incomplete features. The language now support if, else, while, for, function that still need work. Im also working on a C# version of the project and a complete tutorial on how I did and for people that would like to make their own programming language from scratch. Ive been looking for nice and complete tutorial a lot on the intrnet over past years and after many attempt, im finally coming to something and I want to share what I learned in the process with people.
+Interpreter is my very own toy programming language. Im working on it as of today to fix many incomplete features. The language now support if, else, while, for, function that still need work. Im also working on a C# version of the project and a complete tutorial on how I did and for people that would like to make their own programming language from scratch. Ive been looking for nice and complete tutorial a lot on the intrnet over past years and after many attempt, im finally coming to something and I want to share what I learned in the process with people.
 
 <i><b>There is many things wrong with this current version.</b></i> 
 I am refactoring the grammar for the moment
@@ -15,7 +15,7 @@ I am refactoring the grammar for the moment
 5) [OPTIONAL] To apply change made to grammar right click on gramma file and then Generate ANTLT Recognizer
 
 ### Language
-Program take file that contains Nimer Script as input.
+Program take file that contains Interpreter Script as input.
 1) <b>Variable</b>
 ```
 a = true;
