@@ -1,6 +1,7 @@
 package Frontend.AST.Statement;
 
 import Runtime.Context.ExecutionContext;
+import Runtime.Context.ExecutionResult;
 
 import java.util.List;
 
@@ -13,11 +14,17 @@ public final class BlockStatement implements Statement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
+    public ExecutionResult execute(ExecutionContext context) {
         ExecutionContext localContext = context.child();
 
         for (Statement statement : statements) {
-            statement.execute(localContext);
+            ExecutionResult result = statement.execute(localContext);
+
+            if (result != ExecutionResult.NORMAL) {
+                return result;
+            }
         }
+
+        return ExecutionResult.NORMAL;
     }
 }

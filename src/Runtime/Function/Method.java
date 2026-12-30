@@ -2,7 +2,7 @@ package Runtime.Function;
 
 import Frontend.AST.Statement.BlockStatement;
 import Runtime.Context.ExecutionContext;
-import Runtime.Exception.ReturnSignal;
+import Runtime.Context.ExecutionResult;
 import Runtime.Value.Value;
 
 import java.util.List;
@@ -36,14 +36,12 @@ import java.util.List;
             for (int i = 0; i < parameters.size(); i++)
                 localContext.symbol().bindFunctionParameterWithArgument( parameters.get(i), arguments.get(i) );
 
-            // return signal catch exception from outter method perspective
-            try {
-                body.execute(localContext);
-            } catch (ReturnSignal signal) {
-                return signal.getValue();
+            ExecutionResult result = body.execute(localContext);
+
+            if (result.getType() == ExecutionResult.Type.RETURN) {
+                return result.getValue();
             }
 
-            // This void the type of a function into a easy duct-tape way to cancel one
             return Value.VOID;
         }
 

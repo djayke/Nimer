@@ -1,20 +1,31 @@
 package Frontend.AST.Expression;
 
+import Runtime.Exception.UndefinedVariableException;
 import Runtime.Value.Value;
 import Runtime.Context.ExecutionContext;
 
 public class VariableExpression implements Expression {
 
     private final String id;
+    private final int line;
 
-    public VariableExpression(String ctx)
+    public VariableExpression(String ctx, int line)
     {
-        id = ctx;
+        this.id = ctx;
+        this.line = line;
+    }
+
+    public String getId() {
+        return id;
     }
 
     @Override
     public Value evaluate(ExecutionContext context) {
-        return context.symbol().getVariable(this.id);
+        try {
+            return context.symbol().getVariable(id);
+        } catch (UndefinedVariableException e) {
+            throw new UndefinedVariableException(id, line);
+        }
     }
 
 }

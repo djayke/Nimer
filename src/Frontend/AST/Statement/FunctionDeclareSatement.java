@@ -1,6 +1,7 @@
 package Frontend.AST.Statement;
 
 import Runtime.Context.ExecutionContext;
+import Runtime.Context.ExecutionResult;
 import Runtime.Function.Method;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public final class FunctionDeclareSatement implements Statement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
+    public ExecutionResult execute(ExecutionContext context) {
         Method method = new Method(
                 name,
                 parameters,
@@ -30,5 +31,6 @@ public final class FunctionDeclareSatement implements Statement {
         );
 
         context.symbol().addFunction(method);
+        return ExecutionResult.NORMAL;
     }
 }

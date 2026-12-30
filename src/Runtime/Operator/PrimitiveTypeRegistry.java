@@ -10,13 +10,13 @@ public final class PrimitiveTypeRegistry {
 
     private PrimitiveTypeRegistry() {}
 
+    private static final List<TypeTemplate> TEMPLATES = List.of(
+            new NumberTemplate(),
+            new StringTemplate(),
+            new BooleanTemplate()
+    );
+
     public static TypeTemplateRegistry create() {
-        return new TypeTemplateRegistry(
-                List.of(
-                        new NumberTemplate(),
-                        new StringTemplate(),
-                        new BooleanTemplate()
-                )
-        );
+        return new TypeTemplateRegistry(TEMPLATES);
     }
 }

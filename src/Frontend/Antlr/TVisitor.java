@@ -89,6 +89,24 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitPrintStatement(TParser.PrintStatementContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link TParser#scanStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitScanStatement(TParser.ScanStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#breakStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBreakStatement(TParser.BreakStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#continueStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitContinueStatement(TParser.ContinueStatementContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link TParser#parameters}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

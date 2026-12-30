@@ -1,7 +1,7 @@
 
 package Runtime.Value;
 
-import Runtime.Operator.Operator;
+import Runtime.Exception.InvalidValueTypeException;
 
 import java.util.Objects;
 
@@ -65,10 +65,6 @@ public final class Value {
         return type;
     }
 
-    public Object rawValue() {
-        return value;
-    }
-
     public String asString() {
         require(Type.STRING);
         return (String) value;
@@ -86,9 +82,7 @@ public final class Value {
 
     private void require(Type expected) {
         if (type != expected) {
-            throw new IllegalStateException(
-                    "Expected " + expected + ", got " + type
-            );
+            throw new InvalidValueTypeException(expected, type);
         }
     }
 

@@ -1,6 +1,7 @@
 package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
+import Runtime.Context.ExecutionResult;
 import Runtime.Value.Value;
 import Runtime.Context.ExecutionContext;
 
@@ -15,11 +16,12 @@ public class DeclareStatement implements Statement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
+    public ExecutionResult execute(ExecutionContext context) {
         Value value = initializer != null
                 ? initializer.evaluate(context)
                 : Value.NULL;
 
         context.symbol().declareVariable(id, value);
+        return ExecutionResult.NORMAL;
     }
 }

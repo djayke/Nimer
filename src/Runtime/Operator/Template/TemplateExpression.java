@@ -12,9 +12,9 @@ public final class TemplateExpression {
     // ===============================================================
     //  One Operand Operation
     // ===============================================================
-    public static Value evaluate(ExecutionContext context, Operator operator, Value operand) {
+    public static Value evaluate(ExecutionContext context, Operator operator, Value operand, int error) {
         TypeTemplate template = context.getTypeTemplateRegistry()
-                .resolve(operator, operand.getType());
+                .resolve(operator, operand.getType(), error);
 
         return template.evaluate(operator, operand);
     }
@@ -22,9 +22,9 @@ public final class TemplateExpression {
     // ===============================================================
     //  Two Operand Operation
     // ===============================================================
-    public static Value evaluate(ExecutionContext context, Operator operator, Value left, Value right) {
+    public static Value evaluate(ExecutionContext context, Operator operator, Value left, Value right, int error) {
         TypeTemplate template = context.getTypeTemplateRegistry()
-                .resolve( operator, left.getType(), right.getType() );
+                .resolve( operator, left.getType(), right.getType(), error );
 
         return template.evaluate(operator, left, right);
     }

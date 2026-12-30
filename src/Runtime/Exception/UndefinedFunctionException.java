@@ -1,0 +1,17 @@
+package Runtime.Exception;
+
+public final class UndefinedFunctionException extends RuntimeException {
+
+    private final int line;
+
+    public UndefinedFunctionException(String name, int line) {
+        super("Undefined function '" + name + "' at line "
+                + line);
+
+        this.line = line;
+    }
+
+    public int getLine() {
+        return line;
+    }
+}

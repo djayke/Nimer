@@ -1,7 +1,6 @@
 package Frontend.AST.Builder;
 
 import Frontend.AST.Expression.*;
-import Frontend.AST.Node;
 import Frontend.Antlr.TBaseVisitor;
 import Frontend.Antlr.TParser;
 import Runtime.Operator.Operator;
@@ -15,6 +14,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     @Override
     public Expression visitFunctionCall(TParser.FunctionCallContext ctx) {
         String name = ctx.ID().getText();
+        int error = ctx.getStart().getLine();
 
         List<Expression> arguments = new ArrayList<>();
 
@@ -24,7 +24,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
             }
         }
 
-        return new FunctionCallExpression(name, arguments);
+        return new FunctionCallExpression(name, arguments, error);
     }
 
     @Override
@@ -37,7 +37,8 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
         return new OperationExpression(
                 visit(ctx.logicalOrExpression()),
                 visit(ctx.logicalAndExpression()),
-                getOperator(ctx.op.getType())
+                getOperator(ctx.op.getType()),
+                ctx.getStart().getLine()
         );
     }
 
@@ -51,7 +52,8 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
         return new OperationExpression(
                 visit(ctx.logicalAndExpression()),
                 visit(ctx.logicalNotExpression()),
-                getOperator(ctx.op.getType())
+                getOperator(ctx.op.getType()),
+                ctx.getStart().getLine()
         );
     }
 
@@ -65,7 +67,8 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
             return new OperationExpression(
                     visit(ctx.logicalNotExpression()),
                     null,
-                    Operator.NOT
+                    Operator.NOT,
+                    ctx.getStart().getLine()
             );
         }
 
@@ -77,7 +80,8 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
         return new OperationExpression(
                 visit(ctx.relationalExpression()),
                 visit(ctx.additiveExpression()),
-                getOperator(ctx.op.getType())
+                getOperator(ctx.op.getType()),
+                ctx.getStart().getLine()
         );
     }
 
@@ -91,7 +95,8 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
         return new OperationExpression(
                 visit(ctx.additiveExpression()),
                 visit(ctx.multiplicativeExpression()),
-                getOperator(ctx.op.getType())
+                getOperator(ctx.op.getType()),
+                ctx.getStart().getLine()
         );
     }
 
@@ -106,7 +111,8 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
             return new OperationExpression(
                     visit(ctx.unaryExpression()),
                     null,
-                    Operator.SUB
+                    Operator.SUB,
+                    ctx.getStart().getLine()
             );
         }
 
@@ -124,7 +130,8 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
         return new OperationExpression(
                 left,
                 visit(ctx.unaryExpression()),
-                Operator.POW
+                Operator.POW,
+                ctx.getStart().getLine()
         );
     }
 
@@ -135,7 +142,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
         }
 
         if (ctx.ID() != null) {
-            return new VariableExpression(ctx.ID().getText());
+            return new VariableExpression(ctx.ID().getText(), ctx.getStart().getLine());
         }
 
         if (ctx.expr() != null) {

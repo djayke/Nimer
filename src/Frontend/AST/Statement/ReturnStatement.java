@@ -2,7 +2,8 @@ package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
 import Runtime.Context.ExecutionContext;
-import Runtime.Exception.ReturnSignal;
+import Runtime.Context.ExecutionResult;
+import Runtime.Value.Value;
 
 public class ReturnStatement implements Statement {
 
@@ -13,7 +14,11 @@ public class ReturnStatement implements Statement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
-        throw new ReturnSignal(expression.evaluate(context));
+    public ExecutionResult execute(ExecutionContext context) {
+        Value value = expression == null
+                ? Value.VOID
+                : expression.evaluate(context);
+
+        return ExecutionResult.returning(value);
     }
 }

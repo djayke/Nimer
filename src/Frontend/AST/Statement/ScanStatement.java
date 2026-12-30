@@ -1,0 +1,42 @@
+package Frontend.AST.Statement;
+
+import Frontend.AST.Expression.Expression;
+import Frontend.AST.Expression.VariableExpression;
+import Runtime.Context.ExecutionContext;
+import Runtime.Context.ExecutionResult;
+import Runtime.Value.Value;
+
+import java.util.Scanner;
+
+public final class ScanStatement implements Statement {
+    private final Expression expression;
+
+    public ScanStatement(Expression expression) {
+        this.expression = expression;
+    }
+
+    @Override
+    public ExecutionResult execute(ExecutionContext context) {
+        if (!(expression instanceof VariableExpression variable)) {
+            throw new IllegalArgumentException(
+                    "Scan requires a variable"
+            );
+        }
+
+        String input = new Scanner(System.in).nextLine().trim();
+        Value value = convert(input);
+        context.symbol().assignVariable(variable.getId(), value);
+        return ExecutionResult.NORMAL;
+    }
+
+    private Value convert(String input) {
+        if (input.equalsIgnoreCase("true")) return Value.bool(true);
+        if (input.equalsIgnoreCase("false")) return Value.bool(false);
+
+        try {
+            return Value.number(Double.parseDouble(input));
+        } catch (NumberFormatException ignored) {
+            return Value.string(input);
+        }
+    }
+}

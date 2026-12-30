@@ -2,7 +2,8 @@ package Frontend.AST.Statement;
 
 import Runtime.Context.ExecutionContext;
 import Frontend.AST.Node;
+import Runtime.Context.ExecutionResult;
 
 public interface Statement extends Node {
-    void execute(ExecutionContext context);
+    ExecutionResult execute(ExecutionContext context);
 }

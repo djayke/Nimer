@@ -1,0 +1,6 @@
+var age;
+
+print("Enter age:");
+scan(age);
+
+print(age + 1);

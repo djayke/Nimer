@@ -2,6 +2,7 @@ package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
 import Runtime.Context.ExecutionContext;
+import Runtime.Context.ExecutionResult;
 
 public final class ForStatement extends LoopStatement {
 
@@ -21,13 +22,36 @@ public final class ForStatement extends LoopStatement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
+    public ExecutionResult execute(ExecutionContext context) {
+
         ExecutionContext loopContext = context.child();
-        initialization.execute(loopContext);
+
+        ExecutionResult result = initialization.execute(loopContext);
+
+        if (result != ExecutionResult.NORMAL) {
+            return result;
+        }
 
         while (condition.evaluate(loopContext).asBoolean()) {
-            block.execute(loopContext);
-            increment.execute(loopContext);
+
+            result = block.execute(loopContext);
+
+            if (result.getType() == ExecutionResult.Type.BREAK) {
+                return ExecutionResult.NORMAL;
+            }
+
+            if (result.getType() == ExecutionResult.Type.RETURN) {
+                return result;
+            }
+
+            // NORMAL et CONTINUE passent tous deux par l'incrémentation.
+            result = increment.execute(loopContext);
+
+            if (result != ExecutionResult.NORMAL) {
+                return result;
+            }
         }
+
+        return ExecutionResult.NORMAL;
     }
 }

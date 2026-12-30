@@ -1,6 +1,7 @@
 package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
+import Runtime.Context.ExecutionResult;
 import Runtime.Value.Value;
 import Runtime.Context.ExecutionContext;
 
@@ -13,8 +14,9 @@ public class PrintStatement implements Statement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
+    public ExecutionResult execute(ExecutionContext context) {
         Value res = expression.evaluate(context);
         System.out.println(res);
+        return ExecutionResult.NORMAL;
     }
 }

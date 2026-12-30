@@ -1,5 +1,6 @@
 package Runtime.Operator;
 
+import Runtime.Exception.InvalidOperationException;
 import Runtime.Value.Value;
 
 import java.util.List;
@@ -15,51 +16,43 @@ public final class TypeTemplateRegistry {
     // ===============================================================
     //  One Operand Operation
     // ===============================================================
-    public TypeTemplate resolve(Operator operator, Value.Type operand) {
+    public TypeTemplate resolve(Operator operator, Value.Type operand, int error) {
         List<TypeTemplate> matches = templates.stream()
                 .filter(template -> template.supports(operator, operand))
                 .toList();
 
-        String messageIsEmpty = "Unsupported unary operation: " + operator + " for " + operand;
-        String messageIfAmbiguous = "Ambiguous unary operation: " + operator + " for " + operand;
+        if (matches.isEmpty()) {
+            throw new InvalidOperationException(operator, operand, error);
+        }
 
-        return validateMatches(matches, messageIsEmpty, messageIfAmbiguous);
+        if (matches.size() > 1) {
+            throw new IllegalStateException(
+                    "Ambiguous unary operation: " + operator + " for " + operand
+            );
+        }
+
+        return matches.get(0);
     }
 
     // ===============================================================
     //  Two Operand Operation
     // ===============================================================
-    public TypeTemplate resolve(Operator operator, Value.Type left, Value.Type right) {
+    public TypeTemplate resolve(Operator operator, Value.Type left, Value.Type right, int error) {
         List<TypeTemplate> matches = templates.stream()
                 .filter(template -> template.supports(operator, left, right))
                 .toList();
 
-        String messageIsEmpty = "Unsupported binary operation: " + operator + " for " + left + ", " + right;
-        String messageIfAmbiguous = "Ambiguous binary operation: " + operator + " for " + left + ", " + right;
-
-        return validateMatches(matches, messageIsEmpty, messageIfAmbiguous);
-    }
-
-
-    // ===============================================================
-    //  validation
-    // ===============================================================
-    /**
-     * Private function hoilding validation for resolve
-     * @param matches
-     * @param messageIfEmpty
-     * @param messageIfAmbiguous
-     * @return
-     */
-    private TypeTemplate validateMatches(List<TypeTemplate> matches, String messageIfEmpty, String messageIfAmbiguous) {
         if (matches.isEmpty()) {
-            throw new UnsupportedOperationException(messageIfEmpty);
+            throw new InvalidOperationException(operator, left, right, error);
         }
 
         if (matches.size() > 1) {
-            throw new IllegalStateException(messageIfAmbiguous);
+            throw new IllegalStateException(
+                    "Ambiguous binary operation: " + operator + " for " + left + ", " + right
+            );
         }
 
         return matches.get(0);
     }
+
 }

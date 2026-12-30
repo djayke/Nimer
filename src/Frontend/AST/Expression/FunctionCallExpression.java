@@ -2,6 +2,7 @@ package Frontend.AST.Expression;
 
 
 import Runtime.Context.ExecutionContext;
+import Runtime.Exception.UndefinedFunctionException;
 import Runtime.Function.Method;
 import Runtime.Value.Value;
 
@@ -11,10 +12,12 @@ public final class FunctionCallExpression implements Expression {
 
     private final String name;
     private final List<Expression> arguments;
+    private final int error;
 
-    public FunctionCallExpression(String name, List<Expression> arguments) {
+    public FunctionCallExpression(String name, List<Expression> arguments, int error) {
         this.name = name;
         this.arguments = List.copyOf(arguments);
+        this.error = error;
     }
 
     @Override
@@ -28,7 +31,7 @@ public final class FunctionCallExpression implements Expression {
 
         // Erreur si methode est introuvable (risque pas d'arrive)
         if (method == null)
-            throw new RuntimeException("Undefined function: " + name);
+            throw new UndefinedFunctionException(name, error);
 
         // Invoke la valeur dans un context avec "environement metadata required"
         return method.invoke(values, context);

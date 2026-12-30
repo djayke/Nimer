@@ -1,5 +1,6 @@
 package Runtime.Environement;
 
+import Runtime.Exception.UndefinedVariableException;
 import Runtime.Function.Method;
 import Runtime.Value.Value;
 
@@ -44,9 +45,7 @@ public class TableSymbol {
             return parent.getVariable(id);
         }
 
-        throw new IllegalStateException(
-                "Variable not declared: " + id
-        );
+        throw new UndefinedVariableException(id);
     }
 
     // Assign an existing variable
@@ -60,9 +59,7 @@ public class TableSymbol {
             return parent.assignVariable(id, value);
         }
 
-        throw new IllegalStateException(
-                "Variable not declared: " + id
-        );
+        throw new UndefinedVariableException(id);
     }
 
     public Method getFunction(String id) {
@@ -76,12 +73,22 @@ public class TableSymbol {
             return parent.getFunction(id);
         }
 
-        return null;
+        throw new UndefinedVariableException(id);
     }
 
     public void addFunction(Method method) {
-        func.put(method.getName(), method);
+        String name = method.getName();
+
+        if (func.containsKey(name)) {
+            throw new IllegalStateException(
+                    "Function already declared: " + name
+            );
+        }
+
+        func.put(name, method);
     }
+
+
 
     public void bindFunctionParameterWithArgument(String name, Value value) {
         declareVariable(name, value);

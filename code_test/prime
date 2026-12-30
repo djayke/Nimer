@@ -19,19 +19,19 @@ func prime(m)
     {
         if(isPrime(i))
         {
-            log i;
+            print i;
         }
     }
 }
 
-log isPrime(11); # true
-log isPrime(12); # false
-log isPrime(13); # true
-log isPrime(17); # true
-log isPrime(19); # true
-log isPrime(21); # false
-log isPrime(23); # true
-log isPrime(25); # false
-log isPrime(2);  # true
+print isPrime(11); # true
+print isPrime(12); # false
+print isPrime(13); # true
+print isPrime(17); # true
+print isPrime(19); # true
+print isPrime(21); # false
+print isPrime(23); # true
+print isPrime(25); # false
+print isPrime(2);  # true
 
 prime(10000);

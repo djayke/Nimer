@@ -5,11 +5,11 @@ func carre(x)
 
 var e;
 e = carre(3);
-log e;
+print e;
 
 var f;
 f = carre(1) + carre(1);
-log f;
+print f;
 
 func cube(e, f)
 {
@@ -18,7 +18,7 @@ func cube(e, f)
 
 var g;
 g = cube(3,4);
-log g;
+print g;
 
 func compose()
 {
@@ -27,7 +27,7 @@ func compose()
 
 var h;
 h = compose();
-log h;
+print h;
 
 func recursive(a)
 {
@@ -40,21 +40,21 @@ func recursive(a)
 
 var i;
 i = recursive(3);
-log i;
+print i;
 
 func t(e)
 {
     return carre(e);
 }
 
-log e;
+print e;
 var j;
 j = t(2);
-log j;
+print j;
 
 var y;
 y = "abc";
-log y;
+print y;
 
 func u(test)
 {
@@ -63,5 +63,5 @@ func u(test)
 
 var z;
 z = u(y);
-log z;
+print z;
 

@@ -11,11 +11,13 @@ public final class OperationExpression implements Expression {
     private final Expression left;
     private final Expression right;
     private final Operator operator;
+    private final int error;
 
-    public OperationExpression(Expression left, Expression right, Operator operator) {
+    public OperationExpression(Expression left, Expression right, Operator operator, int line) {
         this.left = left;
         this.right = right;
         this.operator = operator;
+        this.error = line;
     }
 
     @Override
@@ -26,7 +28,8 @@ public final class OperationExpression implements Expression {
             return TemplateExpression.evaluate(
                     context,
                     operator,
-                    leftValue
+                    leftValue,
+                    error
             );
         }
 
@@ -36,7 +39,8 @@ public final class OperationExpression implements Expression {
                 context,
                 operator,
                 leftValue,
-                rightValue
+                rightValue,
+                error
         );
     }
 }

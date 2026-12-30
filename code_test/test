@@ -2,7 +2,7 @@ func div(a,b)
 {
     if (b == 0)
     {
-        log "div zero";
+        print "div zero";
     }
     else
     {
@@ -14,7 +14,7 @@ func div(a,b)
             q = q + 1;
         }
 
-        log "quotient : " + q + " remainder : " + a ;
+        print "quotient : " + q + " remainder : " + a ;
     }
 }
 
@@ -43,4 +43,4 @@ func retdiv(a,b)
 
 #Comment
 
-log retdiv(13,11);
+print retdiv(13,11);

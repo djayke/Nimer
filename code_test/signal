@@ -1,0 +1,97 @@
+func breaktest(){
+    var i = 0;
+
+    while (i < 10) {
+        i = i + 1;
+
+        if (i == 5) {
+            break;
+        }
+
+        print(i);
+    }
+
+    print("Loop finished");
+}
+
+func continuetest(){
+    var i = 0;
+
+    while (i < 6) {
+        i = i + 1;
+
+        if (i == 3) {
+            continue;
+        }
+
+        print(i);
+    }
+
+    print("Loop finished");
+}
+
+
+func combinedtest(){
+    var i = 0;
+
+    while (i < 10) {
+        i = i + 1;
+
+        if (i == 3) {
+            continue;
+        }
+
+        if (i == 7) {
+            break;
+        }
+
+        print(i);
+    }
+
+    print("Loop finished");
+}
+
+
+func test() {
+    var i = 0;
+
+    while (i < 10) {
+        i = i + 1;
+
+        if (i == 4) {
+            return;
+        }
+
+        print(i);
+    }
+
+    print("Unreachable");
+}
+
+func forcontinue(){
+    for var i = 0; i < 6; i = i + 1; {
+        if (i == 2) {
+            continue;
+        }
+
+        print(i);
+    }
+}
+
+func forbreak(){
+    for var i = 0; i < 10; i = i + 1; {
+        if (i == 4) {
+            break;
+        }
+
+        print(i);
+    }
+}
+
+breaktest();
+continuetest();
+combinedtest();
+test();
+print("Finished");
+forcontinue();
+forbreak();

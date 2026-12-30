@@ -21,7 +21,10 @@ statement
     | forStatement
     | functionDeclaration
     | returnStatement
+    | breakStatement
+    | continueStatement
     | printStatement
+    | scanStatement
     | expressionStatement
     ;
 
@@ -63,11 +66,23 @@ functionDeclaration
     ;
 
 returnStatement
-    : RETURN expr SCOL
+    : RETURN expr? SCOL
     ;
 
 printStatement
-    : LOG expr SCOL
+    : PRINT expr SCOL
+    ;
+
+scanStatement
+    : SCAN OPAR ID CPAR SCOL
+    ;
+
+breakStatement
+    : BREAK SCOL
+    ;
+
+continueStatement
+    : CONTINUE SCOL
     ;
 
 // --------------------------------------------------
@@ -195,7 +210,10 @@ FOR     : 'for';
 
 FUNC    : 'func';
 RETURN  : 'return';
-LOG     : 'log';
+BREAK   : 'break';
+CONTINUE: 'continue';
+PRINT   : 'print';
+SCAN    : 'scan';
 VAR     : 'var';
 
 ID

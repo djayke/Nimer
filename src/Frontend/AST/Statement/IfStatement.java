@@ -2,6 +2,7 @@ package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
 import Runtime.Context.ExecutionContext;
+import Runtime.Context.ExecutionResult;
 import Runtime.Value.Value;
 
 import java.util.List;
@@ -29,20 +30,22 @@ public final class IfStatement implements Statement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
+    public ExecutionResult execute(ExecutionContext context) {
 
         for (int i = 0; i < conditions.size(); i++) {
 
             Value result = conditions.get(i).evaluate(context);
 
             if (result.asBoolean()) {
-                blocks.get(i).execute(context);
-                return;
+                return blocks.get(i).execute(context);
             }
         }
 
         if (elseBlock != null) {
-            elseBlock.execute(context);
+            return elseBlock.execute(context);
         }
+
+        return ExecutionResult.NORMAL;
+
     }
 }

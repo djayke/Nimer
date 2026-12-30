@@ -138,6 +138,36 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitPrintStatement(TParser.PrintStatementContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link TParser#scanStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterScanStatement(TParser.ScanStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#scanStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitScanStatement(TParser.ScanStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#breakStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterBreakStatement(TParser.BreakStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#breakStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitBreakStatement(TParser.BreakStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#continueStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterContinueStatement(TParser.ContinueStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#continueStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitContinueStatement(TParser.ContinueStatementContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link TParser#parameters}.
 	 * @param ctx the parse tree
 	 */

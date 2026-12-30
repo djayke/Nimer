@@ -1,16 +1,18 @@
 package Frontend.AST.Builder;
 
 import Frontend.AST.Expression.Expression;
+import Frontend.AST.Expression.VariableExpression;
 import Frontend.AST.Statement.*;
 import Frontend.Antlr.TBaseVisitor;
 import Frontend.Antlr.TParser;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 public class StatementBuilder extends TBaseVisitor<Statement> {
 
-    private final ExpressionBuilder expressions = new ExpressionBuilder();
+    private final ExpressionBuilder expressionBuilder = new ExpressionBuilder();
 
     @Override
     public Statement visitParse(TParser.ParseContext ctx) {
@@ -39,7 +41,8 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
     public Statement visitAssignmentStatement(TParser.AssignmentStatementContext ctx) {
         return new AssignementStatement(
                 ctx.ID().getText(),
-                buildExpression(ctx.expr())
+                buildExpression(ctx.expr()),
+                ctx.getStart().getLine()
         );
     }
 
@@ -95,13 +98,36 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
 
     @Override
     public Statement visitReturnStatement(TParser.ReturnStatementContext ctx) {
-        return new ReturnStatement(buildExpression(ctx.expr()));
+        return new ReturnStatement(
+                ctx.expr() == null
+                ? null
+                : buildExpression(ctx.expr())
+        );
     }
 
     @Override
     public Statement visitPrintStatement(TParser.PrintStatementContext ctx) {
         return new PrintStatement(buildExpression(ctx.expr()));
     }
+
+    @Override
+    public Statement visitScanStatement(TParser.ScanStatementContext ctx) {
+        return new ScanStatement(new VariableExpression(
+                ctx.ID().getText(),
+                ctx.getStart().getLine()
+        ));
+    }
+
+    @Override
+    public Statement visitBreakStatement(TParser.BreakStatementContext ctx) {
+        return new BreakStatement();
+    }
+
+    @Override
+    public Statement visitContinueStatement(TParser.ContinueStatementContext ctx) {
+        return new ContinueStatement();
+    }
+
 
     /**
      *
@@ -120,7 +146,7 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
      * @return
      */
     private Expression buildExpression(TParser.ExprContext context) {
-        return expressions.visit(context);
+        return expressionBuilder.visit(context);
     }
 
     /**
@@ -142,8 +168,16 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
             return List.of();
         }
 
-        return ctx.parameters().parameter().stream()
+        List<String> parameters = ctx.parameters().parameter().stream()
                 .map(param -> param.ID().getText())
                 .toList();
+
+        if (parameters.size() != new HashSet<>(parameters).size()) {
+            throw new IllegalArgumentException(
+                    "Duplicate function parameter"
+            );
+        }
+
+        return parameters;
     }
 }

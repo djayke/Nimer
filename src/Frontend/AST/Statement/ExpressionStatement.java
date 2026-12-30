@@ -2,6 +2,7 @@ package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
 import Runtime.Context.ExecutionContext;
+import Runtime.Context.ExecutionResult;
 
 public final class ExpressionStatement implements Statement {
 
@@ -12,8 +13,9 @@ public final class ExpressionStatement implements Statement {
     }
 
     @Override
-    public void execute(ExecutionContext context) {
+    public ExecutionResult execute(ExecutionContext context) {
         expression.evaluate(context);
+        return ExecutionResult.NORMAL;
     }
 
 }
