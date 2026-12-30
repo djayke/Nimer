@@ -22,6 +22,18 @@ public final class FunctionDeclareSatement implements Statement {
         this.body = body;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public List<String> getParameters() {
+        return parameters;
+    }
+
+    public BlockStatement getBody() {
+        return body;
+    }
+
     @Override
     public ExecutionResult execute(ExecutionContext context) {
         Method method = new Method(

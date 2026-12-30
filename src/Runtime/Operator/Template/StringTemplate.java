@@ -70,6 +70,7 @@ public final class StringTemplate implements TypeTemplate {
             case BOOLEAN -> String.valueOf(value.asBoolean());
             case NULL -> "null";
             case VOID -> "void";
+            case OBJECT ->  value.asObject().toString();
         };
     }
 

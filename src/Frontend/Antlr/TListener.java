@@ -58,15 +58,29 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitDeclareStatement(TParser.DeclareStatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#assignmentStatement}.
+	 * Enter a parse tree produced by the {@code VariableAssignment}
+	 * labeled alternative in {@link TParser#assignmentStatement}.
 	 * @param ctx the parse tree
 	 */
-	void enterAssignmentStatement(TParser.AssignmentStatementContext ctx);
+	void enterVariableAssignment(TParser.VariableAssignmentContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#assignmentStatement}.
+	 * Exit a parse tree produced by the {@code VariableAssignment}
+	 * labeled alternative in {@link TParser#assignmentStatement}.
 	 * @param ctx the parse tree
 	 */
-	void exitAssignmentStatement(TParser.AssignmentStatementContext ctx);
+	void exitVariableAssignment(TParser.VariableAssignmentContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PropertyAssignment}
+	 * labeled alternative in {@link TParser#assignmentStatement}.
+	 * @param ctx the parse tree
+	 */
+	void enterPropertyAssignment(TParser.PropertyAssignmentContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PropertyAssignment}
+	 * labeled alternative in {@link TParser#assignmentStatement}.
+	 * @param ctx the parse tree
+	 */
+	void exitPropertyAssignment(TParser.PropertyAssignmentContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#ifStatement}.
 	 * @param ctx the parse tree
@@ -167,6 +181,26 @@ public interface TListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitContinueStatement(TParser.ContinueStatementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#classDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterClassDeclaration(TParser.ClassDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#classDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitClassDeclaration(TParser.ClassDeclarationContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#classMember}.
+	 * @param ctx the parse tree
+	 */
+	void enterClassMember(TParser.ClassMemberContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#classMember}.
+	 * @param ctx the parse tree
+	 */
+	void exitClassMember(TParser.ClassMemberContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#parameters}.
 	 * @param ctx the parse tree
@@ -358,15 +392,99 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitPowerExpression(TParser.PowerExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link TParser#primaryExpression}.
+	 * Enter a parse tree produced by the {@code PrimaryMethodCall}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void enterPrimaryExpression(TParser.PrimaryExpressionContext ctx);
+	void enterPrimaryMethodCall(TParser.PrimaryMethodCallContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link TParser#primaryExpression}.
+	 * Exit a parse tree produced by the {@code PrimaryMethodCall}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 */
-	void exitPrimaryExpression(TParser.PrimaryExpressionContext ctx);
+	void exitPrimaryMethodCall(TParser.PrimaryMethodCallContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrimaryProperty}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimaryProperty(TParser.PrimaryPropertyContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrimaryProperty}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimaryProperty(TParser.PrimaryPropertyContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrimaryFunctionCall}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimaryFunctionCall(TParser.PrimaryFunctionCallContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrimaryFunctionCall}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimaryFunctionCall(TParser.PrimaryFunctionCallContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrimaryVariable}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimaryVariable(TParser.PrimaryVariableContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrimaryVariable}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimaryVariable(TParser.PrimaryVariableContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrimaryNew}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimaryNew(TParser.PrimaryNewContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrimaryNew}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimaryNew(TParser.PrimaryNewContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrimaryConstant}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimaryConstant(TParser.PrimaryConstantContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrimaryConstant}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimaryConstant(TParser.PrimaryConstantContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code PrimaryParenthesized}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimaryParenthesized(TParser.PrimaryParenthesizedContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code PrimaryParenthesized}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimaryParenthesized(TParser.PrimaryParenthesizedContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link TParser#newExpression}.
+	 * @param ctx the parse tree
+	 */
+	void enterNewExpression(TParser.NewExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#newExpression}.
+	 * @param ctx the parse tree
+	 */
+	void exitNewExpression(TParser.NewExpressionContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link TParser#functionCall}.
 	 * @param ctx the parse tree

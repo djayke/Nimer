@@ -1,0 +1,27 @@
+
+
+class Person {
+    var firstName = "Alex";
+    var fullName = firstName + " Martin";
+        var age = 25;
+
+        func getName() {
+            return fullName;
+        }
+
+        func setName(n) {
+            this.firstName = n;
+        }
+}
+
+var person = new Person();
+
+print(person);
+print(person.firstName);
+print(person.age);
+print(person.getName());
+
+person.setName("Deux");
+
+print(person.firstName);
+print(person.getName());

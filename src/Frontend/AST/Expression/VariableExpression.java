@@ -24,8 +24,19 @@ public class VariableExpression implements Expression {
         try {
             return context.symbol().getVariable(id);
         } catch (UndefinedVariableException e) {
-            throw new UndefinedVariableException(id, line);
+            try {
+                Value instance = context.symbol().getVariable("this");
+
+                if (instance.getType() == Value.Type.OBJECT) {
+                    return instance.asObject().get(id);
+                }
+
+            } catch (UndefinedVariableException ignored) {
+                // Aucun contexte d'instance.
+            }
         }
+
+        throw new UndefinedVariableException(id, line);
     }
 
 }

@@ -3,6 +3,7 @@ package Runtime.Function;
 import Frontend.AST.Statement.BlockStatement;
 import Runtime.Context.ExecutionContext;
 import Runtime.Context.ExecutionResult;
+import Runtime.Value.Obj;
 import Runtime.Value.Value;
 
 import java.util.List;
@@ -18,9 +19,21 @@ import java.util.List;
             this.parameters = List.copyOf(parameters);
             this.body = body;
         }
+        public Value invoke(List<Value> arguments, ExecutionContext context, Obj instance) {
+            ExecutionContext localContext = context.child();
+
+            localContext.symbol().declareVariable("this", Value.object(instance));
+
+            return execute(arguments, localContext);
+        }
 
         public Value invoke(List<Value> arguments, ExecutionContext context) {
-            // pre validation argument fit le nombre param
+            ExecutionContext localContext = context.child();
+
+            return execute(arguments, localContext);
+        }
+
+        private Value execute(List<Value> arguments, ExecutionContext localContext) {
             if (arguments.size() != parameters.size()) {
                 throw new IllegalArgumentException(
                         "Function '" + name + "' expects "
@@ -29,12 +42,12 @@ import java.util.List;
                 );
             }
 
-            // local scope
-            ExecutionContext localContext = context.child();
-
-            // bind arguments value on parameter declaration for the local scope
-            for (int i = 0; i < parameters.size(); i++)
-                localContext.symbol().bindFunctionParameterWithArgument( parameters.get(i), arguments.get(i) );
+            for (int i = 0; i < parameters.size(); i++) {
+                localContext.symbol().bindFunctionParameterWithArgument(
+                        parameters.get(i),
+                        arguments.get(i)
+                );
+            }
 
             ExecutionResult result = body.execute(localContext);
 

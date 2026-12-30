@@ -4,36 +4,53 @@ package Frontend.AST.Expression;
 import Runtime.Context.ExecutionContext;
 import Runtime.Exception.UndefinedFunctionException;
 import Runtime.Function.Method;
+import Runtime.Value.Obj;
 import Runtime.Value.Value;
 
 import java.util.List;
 
 public final class FunctionCallExpression implements Expression {
 
-    private final String name;
+    private final Expression target;
     private final List<Expression> arguments;
     private final int error;
 
-    public FunctionCallExpression(String name, List<Expression> arguments, int error) {
-        this.name = name;
+    public FunctionCallExpression(Expression target, List<Expression> arguments, int error) {
+        this.target = target;
         this.arguments = List.copyOf(arguments);
         this.error = error;
     }
 
     @Override
     public Value evaluate(ExecutionContext context) {
-        // Extract arguments from List of expressions
         List<Value> values = arguments.stream()
-                .map( argument -> argument.evaluate(context) ).toList();
+                .map(argument -> argument.evaluate(context))
+                .toList();
 
-        // Find method / function from context
-        Method method = context.symbol().getFunction(name);
+        // Appel d'une fonction globale
+        if (target instanceof VariableExpression variable) {
+            Method method = context.symbol().getFunction(variable.getId());
 
-        // Erreur si methode est introuvable (risque pas d'arrive)
-        if (method == null)
-            throw new UndefinedFunctionException(name, error);
+            if (method == null)
+                throw new UndefinedFunctionException(variable.getId(), error);
 
-        // Invoke la valeur dans un context avec "environement metadata required"
-        return method.invoke(values, context);
+            return method.invoke(values, context);
+        }
+
+        // Appel d'une méthode d'instance
+        if (target instanceof PropertyAccessExpression property) {
+            Value instanceValue = property.getObject().evaluate(context);
+            Obj instance = instanceValue.asObject();
+
+            Method method = instance.getType().getMethod(property.getProperty());
+
+            if (method == null) {
+                throw new UndefinedFunctionException(property.getProperty(), error);
+            }
+
+            return method.invoke(values, context, instance);
+        }
+
+        throw new IllegalStateException("Invalid function call target");
     }
 }

@@ -20,6 +20,7 @@ statement
     | whileStatement
     | forStatement
     | functionDeclaration
+    | classDeclaration
     | returnStatement
     | breakStatement
     | continueStatement
@@ -37,7 +38,8 @@ declareStatement
     ;
 
 assignmentStatement
-    : ID ASSIGN expr SCOL
+    : ID ASSIGN expr SCOL # VariableAssignment
+    | primaryExpression DOT ID ASSIGN expr SCOL # PropertyAssignment
     ;
 
 ifStatement
@@ -84,6 +86,19 @@ breakStatement
 continueStatement
     : CONTINUE SCOL
     ;
+
+// --------------------------------------------------
+// Class
+// --------------------------------------------------
+classDeclaration
+    : CLASS ID '{' classMember* '}'
+    ;
+
+classMember
+    : declareStatement
+    | functionDeclaration
+    ;
+
 
 // --------------------------------------------------
 // Function arguments
@@ -149,10 +164,17 @@ powerExpression
     ;
 
 primaryExpression
-    : functionCall
-    | constantExpr
-    | ID
-    | OPAR expr CPAR
+    : functionCall                                      # PrimaryFunctionCall
+    | newExpression                                     # PrimaryNew
+    | constantExpr                                      # PrimaryConstant
+    | primaryExpression DOT ID OPAR arguments? CPAR     # PrimaryMethodCall
+    | primaryExpression DOT ID                          # PrimaryProperty
+    | ID                                                # PrimaryVariable
+    | OPAR expr CPAR                                    # PrimaryParenthesized
+    ;
+
+newExpression
+    : NEW ID OPAR CPAR
     ;
 
 functionCall
@@ -167,6 +189,7 @@ constantExpr
     | FALSE
     | NIL
     ;
+
 
 // --------------------------------------------------
 // Lexer
@@ -193,6 +216,7 @@ NOT     : '!';
 SCOL    : ';';
 COMMA   : ',';
 ASSIGN  : '=';
+DOT     : '.';
 
 OPAR    : '(';
 CPAR    : ')';
@@ -215,6 +239,8 @@ CONTINUE: 'continue';
 PRINT   : 'print';
 SCAN    : 'scan';
 VAR     : 'var';
+CLASS   : 'class';
+NEW     : 'new';
 
 ID
     : [a-zA-Z_] [a-zA-Z_0-9]*

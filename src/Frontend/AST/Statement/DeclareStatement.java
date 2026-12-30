@@ -2,6 +2,7 @@ package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
 import Runtime.Context.ExecutionResult;
+import Runtime.Value.Obj;
 import Runtime.Value.Value;
 import Runtime.Context.ExecutionContext;
 
@@ -23,5 +24,18 @@ public class DeclareStatement implements Statement {
 
         context.symbol().declareVariable(id, value);
         return ExecutionResult.NORMAL;
+    }
+
+    /**
+     * Initialize property in class
+     * @param context
+     * @param instance
+     */
+    public void initializeProperty(ExecutionContext context, Obj instance) {
+        Value value = initializer != null
+                ? initializer.evaluate(context)
+                : Value.NULL;
+
+        instance.set(id, value);
     }
 }

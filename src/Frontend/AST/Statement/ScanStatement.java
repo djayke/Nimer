@@ -9,6 +9,7 @@ import Runtime.Value.Value;
 import java.util.Scanner;
 
 public final class ScanStatement implements Statement {
+    private final Scanner INPUT = new Scanner(System.in);
     private final Expression expression;
 
     public ScanStatement(Expression expression) {
@@ -23,7 +24,7 @@ public final class ScanStatement implements Statement {
             );
         }
 
-        String input = new Scanner(System.in).nextLine().trim();
+        String input = INPUT.nextLine().trim();
         Value value = convert(input);
         context.symbol().assignVariable(variable.getId(), value);
         return ExecutionResult.NORMAL;

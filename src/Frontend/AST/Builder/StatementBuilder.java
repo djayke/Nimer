@@ -5,6 +5,7 @@ import Frontend.AST.Expression.VariableExpression;
 import Frontend.AST.Statement.*;
 import Frontend.Antlr.TBaseVisitor;
 import Frontend.Antlr.TParser;
+import Runtime.Function.Method;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -38,11 +39,24 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
     }
 
     @Override
-    public Statement visitAssignmentStatement(TParser.AssignmentStatementContext ctx) {
+    public Statement visitVariableAssignment(
+            TParser.VariableAssignmentContext ctx) {
+
         return new AssignementStatement(
                 ctx.ID().getText(),
                 buildExpression(ctx.expr()),
                 ctx.getStart().getLine()
+        );
+    }
+
+    @Override
+    public Statement visitPropertyAssignment(
+            TParser.PropertyAssignmentContext ctx) {
+
+        return new PropertyAssignmentStatement(
+                expressionBuilder.visit(ctx.primaryExpression()),
+                ctx.ID().getText(),
+                buildExpression(ctx.expr())
         );
     }
 
@@ -128,6 +142,33 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
         return new ContinueStatement();
     }
 
+    @Override
+    public Statement visitClassDeclaration(TParser.ClassDeclarationContext ctx) {
+
+        List<Statement> properties = new ArrayList<>();
+        List<FunctionDeclareSatement> methods = new ArrayList<>();
+
+        for (TParser.ClassMemberContext member : ctx.classMember()) {
+
+            if (member.functionDeclaration() != null) {
+                methods.add(
+                        (FunctionDeclareSatement) visit(member.functionDeclaration())
+                );
+            } else {
+                properties.add(visit(member));
+            }
+        }
+
+        return new ClassDeclaration(
+                ctx.ID().getText(),
+                properties,
+                methods
+        );
+    }
+    @Override
+    public Statement visitClassMember(TParser.ClassMemberContext ctx) {
+        return visit(ctx.getChild(0));
+    }
 
     /**
      *

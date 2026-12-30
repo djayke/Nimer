@@ -24,7 +24,9 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
             }
         }
 
-        return new FunctionCallExpression(name, arguments, error);
+        Expression target = new VariableExpression(name, error);
+
+        return new FunctionCallExpression(target, arguments, error);
     }
 
     @Override
@@ -136,25 +138,69 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     }
 
     @Override
-    public Expression visitPrimaryExpression(TParser.PrimaryExpressionContext ctx) {
-        if (ctx.constantExpr() != null) {
-            return visit(ctx.constantExpr());
+    public Expression visitPrimaryMethodCall(
+            TParser.PrimaryMethodCallContext ctx) {
+
+        Expression object = visit(ctx.primaryExpression());
+        String method = ctx.ID().getText();
+
+        List<Expression> arguments = new ArrayList<>();
+
+        if (ctx.arguments() != null) {
+            for (TParser.ExprContext argument : ctx.arguments().expr()) {
+                arguments.add(visit(argument));
+            }
         }
 
-        if (ctx.ID() != null) {
-            return new VariableExpression(ctx.ID().getText(), ctx.getStart().getLine());
-        }
-
-        if (ctx.expr() != null) {
-            return visit(ctx.expr());
-        }
-
-        if (ctx.functionCall() != null) {
-            return visit(ctx.functionCall());
-        }
-
-        throw new IllegalStateException("Unknown primary expression");
+        return new FunctionCallExpression(
+                new PropertyAccessExpression(object, method),
+                arguments,
+                ctx.getStart().getLine()
+        );
     }
+
+    @Override
+    public Expression visitPrimaryProperty(
+            TParser.PrimaryPropertyContext ctx) {
+
+        return new PropertyAccessExpression(
+                visit(ctx.primaryExpression()),
+                ctx.ID().getText()
+        );
+    }
+
+    @Override
+    public Expression visitPrimaryVariable(
+            TParser.PrimaryVariableContext ctx) {
+
+        return new VariableExpression(
+                ctx.ID().getText(),
+                ctx.getStart().getLine()
+        );
+    }
+
+    @Override
+    public Expression visitPrimaryFunctionCall(
+            TParser.PrimaryFunctionCallContext ctx) {
+        return visit(ctx.functionCall());
+    }
+
+    @Override
+    public Expression visitPrimaryNew(TParser.PrimaryNewContext ctx) {
+        return visit(ctx.newExpression());
+    }
+
+    @Override
+    public Expression visitPrimaryConstant(TParser.PrimaryConstantContext ctx) {
+        return visit(ctx.constantExpr());
+    }
+
+    @Override
+    public Expression visitPrimaryParenthesized(
+            TParser.PrimaryParenthesizedContext ctx) {
+        return visit(ctx.expr());
+    }
+
 
     @Override
     public Expression visitConstantExpr(TParser.ConstantExprContext ctx) {
@@ -184,6 +230,11 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
         }
 
         return new LitteralExpression(Value.NULL);
+    }
+
+    @Override
+    public Expression visitNewExpression(TParser.NewExpressionContext ctx) {
+        return new NewExpression(ctx.ID().getText());
     }
 
 

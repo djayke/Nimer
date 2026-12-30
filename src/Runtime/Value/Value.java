@@ -1,4 +1,3 @@
-
 package Runtime.Value;
 
 import Runtime.Exception.InvalidValueTypeException;
@@ -8,14 +7,11 @@ import java.util.Objects;
 public final class Value {
 
     public enum Type {
-        NUMBER, STRING, BOOLEAN, NULL, VOID
+        NUMBER, STRING, BOOLEAN, NULL, VOID, OBJECT
     }
 
-    public static final Value VOID =
-            new Value(Type.VOID, null);
-
-    public static final Value NULL =
-            new Value(Type.NULL, null);
+    public static final Value VOID = new Value(Type.VOID, null);
+    public static final Value NULL = new Value(Type.NULL, null);
 
     private final Type type;
     private final Object value;
@@ -25,25 +21,33 @@ public final class Value {
 
         this.value = switch (type) {
             case NUMBER -> {
-                if (!(value instanceof Number n))
+                if (!(value instanceof Number n)) {
                     throw new IllegalArgumentException("Invalid NUMBER value");
+                }
                 yield n.doubleValue();
             }
             case STRING -> {
-                if (!(value instanceof String))
+                if (!(value instanceof String)) {
                     throw new IllegalArgumentException("Invalid STRING value");
+                }
                 yield value;
             }
             case BOOLEAN -> {
-                if (!(value instanceof Boolean))
+                if (!(value instanceof Boolean)) {
                     throw new IllegalArgumentException("Invalid BOOLEAN value");
+                }
+                yield value;
+            }
+            case OBJECT -> {
+                if (!(value instanceof Obj)) {
+                    throw new IllegalArgumentException("Invalid OBJECT value");
+                }
                 yield value;
             }
             case NULL, VOID -> {
-                if (value != null)
-                    throw new IllegalArgumentException(
-                            type + " cannot contain a value"
-                    );
+                if (value != null) {
+                    throw new IllegalArgumentException(type + " cannot contain a value");
+                }
                 yield null;
             }
         };
@@ -59,6 +63,10 @@ public final class Value {
 
     public static Value string(String value) {
         return new Value(Type.STRING, value);
+    }
+
+    public static Value object(Obj value) {
+        return new Value(Type.OBJECT, value);
     }
 
     public Type getType() {
@@ -80,6 +88,11 @@ public final class Value {
         return (boolean) value;
     }
 
+    public Obj asObject() {
+        require(Type.OBJECT);
+        return (Obj) value;
+    }
+
     private void require(Type expected) {
         if (type != expected) {
             throw new InvalidValueTypeException(expected, type);
@@ -89,11 +102,9 @@ public final class Value {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-
         if (!(obj instanceof Value other)) return false;
 
-        return type == other.type
-                && Objects.equals(value, other.value);
+        return type == other.type && Objects.equals(value, other.value);
     }
 
     @Override
@@ -109,6 +120,7 @@ public final class Value {
             case BOOLEAN -> String.valueOf(asBoolean());
             case NULL -> "null";
             case VOID -> "void";
+            case OBJECT -> asObject().toString();
         };
     }
 }

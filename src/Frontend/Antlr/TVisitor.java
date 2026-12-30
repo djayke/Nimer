@@ -41,11 +41,19 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitDeclareStatement(TParser.DeclareStatementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#assignmentStatement}.
+	 * Visit a parse tree produced by the {@code VariableAssignment}
+	 * labeled alternative in {@link TParser#assignmentStatement}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitAssignmentStatement(TParser.AssignmentStatementContext ctx);
+	T visitVariableAssignment(TParser.VariableAssignmentContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code PropertyAssignment}
+	 * labeled alternative in {@link TParser#assignmentStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPropertyAssignment(TParser.PropertyAssignmentContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#ifStatement}.
 	 * @param ctx the parse tree
@@ -106,6 +114,18 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitContinueStatement(TParser.ContinueStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#classDeclaration}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitClassDeclaration(TParser.ClassDeclarationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#classMember}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitClassMember(TParser.ClassMemberContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#parameters}.
 	 * @param ctx the parse tree
@@ -219,11 +239,60 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitPowerExpression(TParser.PowerExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link TParser#primaryExpression}.
+	 * Visit a parse tree produced by the {@code PrimaryMethodCall}
+	 * labeled alternative in {@link TParser#primaryExpression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitPrimaryExpression(TParser.PrimaryExpressionContext ctx);
+	T visitPrimaryMethodCall(TParser.PrimaryMethodCallContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code PrimaryProperty}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimaryProperty(TParser.PrimaryPropertyContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code PrimaryFunctionCall}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimaryFunctionCall(TParser.PrimaryFunctionCallContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code PrimaryVariable}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimaryVariable(TParser.PrimaryVariableContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code PrimaryNew}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimaryNew(TParser.PrimaryNewContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code PrimaryConstant}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimaryConstant(TParser.PrimaryConstantContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code PrimaryParenthesized}
+	 * labeled alternative in {@link TParser#primaryExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimaryParenthesized(TParser.PrimaryParenthesizedContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link TParser#newExpression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNewExpression(TParser.NewExpressionContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link TParser#functionCall}.
 	 * @param ctx the parse tree

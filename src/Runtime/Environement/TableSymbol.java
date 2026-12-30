@@ -3,6 +3,7 @@ package Runtime.Environement;
 import Runtime.Exception.UndefinedVariableException;
 import Runtime.Function.Method;
 import Runtime.Value.Value;
+import Runtime.Value.Class;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -11,6 +12,7 @@ public class TableSymbol {
 
     private final Map<String, Value> var = new HashMap<>();
     private final Map<String, Method> func = new HashMap<>();
+    private final Map<String, Class> classes = new HashMap<>();
 
     private final TableSymbol parent;
 
@@ -73,7 +75,7 @@ public class TableSymbol {
             return parent.getFunction(id);
         }
 
-        throw new UndefinedVariableException(id);
+        return null;
     }
 
     public void addFunction(Method method) {
@@ -88,7 +90,27 @@ public class TableSymbol {
         func.put(name, method);
     }
 
+    public void addClass(Class classe) {
+        if (classes.containsKey(classe.getName())) {
+            throw new IllegalStateException(
+                    "Class already declared: " + classe.getName()
+            );
+        }
 
+        classes.put(classe.getName(), classe);
+    }
+
+    public Class getClass(String name) {
+        if (classes.containsKey(name)) {
+            return classes.get(name);
+        }
+
+        if (parent != null) {
+            return parent.getClass(name);
+        }
+
+        return null;
+    }
 
     public void bindFunctionParameterWithArgument(String name, Value value) {
         declareVariable(name, value);
