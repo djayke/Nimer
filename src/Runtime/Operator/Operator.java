@@ -20,5 +20,8 @@ public enum Operator {
     // Logical
     AND,
     OR,
-    NOT
+    NOT,
+
+    // Access
+    MEMBER_ACCESS
 }

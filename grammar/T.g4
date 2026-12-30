@@ -97,8 +97,12 @@ classDeclaration
 classMember
     : declareStatement
     | functionDeclaration
+    | constructorDeclaration
     ;
 
+constructorDeclaration
+    : ID '(' parameters? ')' block
+    ;
 
 // --------------------------------------------------
 // Function arguments
@@ -174,7 +178,7 @@ primaryExpression
     ;
 
 newExpression
-    : NEW ID OPAR CPAR
+    : NEW ID OPAR arguments? CPAR
     ;
 
 functionCall

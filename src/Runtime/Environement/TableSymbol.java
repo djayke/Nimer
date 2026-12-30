@@ -50,6 +50,15 @@ public class TableSymbol {
         throw new UndefinedVariableException(id);
     }
 
+    public boolean hasVariable(String id) {
+        if (var.containsKey(id)) {
+            return true;
+        }
+
+        return parent != null && parent.hasVariable(id);
+    }
+
+
     // Assign an existing variable
     public Value assignVariable(String id, Value value) {
         if (var.containsKey(id)) {

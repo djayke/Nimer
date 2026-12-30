@@ -144,7 +144,7 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
 
     @Override
     public Statement visitClassDeclaration(TParser.ClassDeclarationContext ctx) {
-
+        List<Method> constructors = new ArrayList<>();
         List<Statement> properties = new ArrayList<>();
         List<FunctionDeclareSatement> methods = new ArrayList<>();
 
@@ -154,6 +154,10 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
                 methods.add(
                         (FunctionDeclareSatement) visit(member.functionDeclaration())
                 );
+
+            } else if (member.constructorDeclaration() != null) {
+                constructors.add(buildConstructor(member.constructorDeclaration()));
+
             } else {
                 properties.add(visit(member));
             }
@@ -162,7 +166,8 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
         return new ClassDeclaration(
                 ctx.ID().getText(),
                 properties,
-                methods
+                methods,
+                constructors
         );
     }
     @Override
@@ -199,6 +204,16 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
         return new BlockStatement(buildStatements(context.statement()));
     }
 
+    private Method buildConstructor(
+            TParser.ConstructorDeclarationContext ctx) {
+
+        return new Method(
+                ctx.ID().getText(),
+                extractParameters(ctx),
+                buildBlock(ctx.block())
+        );
+    }
+
     /**
      * Extract Parameter
      * @param ctx
@@ -216,6 +231,24 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
         if (parameters.size() != new HashSet<>(parameters).size()) {
             throw new IllegalArgumentException(
                     "Duplicate function parameter"
+            );
+        }
+
+        return parameters;
+    }
+
+    private List<String> extractParameters(TParser.ConstructorDeclarationContext ctx) {
+        if (ctx.parameters() == null) {
+            return List.of();
+        }
+
+        List<String> parameters = ctx.parameters().parameter().stream()
+                .map(param -> param.ID().getText())
+                .toList();
+
+        if (parameters.size() != new HashSet<>(parameters).size()) {
+            throw new IllegalArgumentException(
+                    "Duplicate constructor parameter"
             );
         }
 

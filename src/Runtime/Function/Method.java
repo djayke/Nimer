@@ -8,7 +8,7 @@ import Runtime.Value.Value;
 
 import java.util.List;
 
-    public final class Method  {
+    public final class Method implements Callable{
 
         private final String name;
         private final List<String> parameters;
@@ -19,17 +19,16 @@ import java.util.List;
             this.parameters = List.copyOf(parameters);
             this.body = body;
         }
+
         public Value invoke(List<Value> arguments, ExecutionContext context, Obj instance) {
             ExecutionContext localContext = context.child();
-
             localContext.symbol().declareVariable("this", Value.object(instance));
-
             return execute(arguments, localContext);
         }
 
+        @Override
         public Value invoke(List<Value> arguments, ExecutionContext context) {
             ExecutionContext localContext = context.child();
-
             return execute(arguments, localContext);
         }
 
@@ -62,4 +61,7 @@ import java.util.List;
             return name;
         }
 
-}
+        public List<String> getParameters() {
+            return parameters;
+        }
+    }

@@ -127,6 +127,12 @@ public interface TVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitClassMember(TParser.ClassMemberContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link TParser#constructorDeclaration}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitConstructorDeclaration(TParser.ConstructorDeclarationContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link TParser#parameters}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

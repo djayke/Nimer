@@ -12,15 +12,18 @@ public final class ClassDeclaration implements Statement {
     private final String name;
     private final List<Statement> properties;
     private final List<FunctionDeclareSatement> methods;
+    private final List<Method> constructor;
 
     public ClassDeclaration(
             String name,
             List<Statement> properties,
-            List<FunctionDeclareSatement> methods) {
+            List<FunctionDeclareSatement> methods,
+            List<Method> constructor) {
 
         this.name = name;
         this.properties = List.copyOf(properties);
         this.methods = List.copyOf(methods);
+        this.constructor = constructor;
     }
 
     @Override
@@ -28,7 +31,8 @@ public final class ClassDeclaration implements Statement {
         Class classValue = new Class(
                 name,
                 properties,
-                methods
+                methods,
+                constructor
         );
 
         context.symbol().addClass(classValue);

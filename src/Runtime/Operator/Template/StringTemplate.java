@@ -68,9 +68,10 @@ public final class StringTemplate implements TypeTemplate {
             case STRING -> value.asString();
             case NUMBER -> String.valueOf(value.asNumber());
             case BOOLEAN -> String.valueOf(value.asBoolean());
+            case OBJECT ->  value.asObject().toString();
+            case METHOD -> value.asMethod().toString();
             case NULL -> "null";
             case VOID -> "void";
-            case OBJECT ->  value.asObject().toString();
         };
     }
 

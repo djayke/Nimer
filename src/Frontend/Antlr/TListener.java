@@ -202,6 +202,16 @@ public interface TListener extends ParseTreeListener {
 	 */
 	void exitClassMember(TParser.ClassMemberContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link TParser#constructorDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterConstructorDeclaration(TParser.ConstructorDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link TParser#constructorDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitConstructorDeclaration(TParser.ConstructorDeclarationContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link TParser#parameters}.
 	 * @param ctx the parse tree
 	 */

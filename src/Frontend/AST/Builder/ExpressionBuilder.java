@@ -152,8 +152,15 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
             }
         }
 
+        Expression target = new OperationExpression(
+                object,
+                new LitteralExpression(Value.string(method)),
+                Operator.MEMBER_ACCESS,
+                ctx.getStart().getLine()
+        );
+
         return new FunctionCallExpression(
-                new PropertyAccessExpression(object, method),
+                target,
                 arguments,
                 ctx.getStart().getLine()
         );
@@ -163,9 +170,11 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
     public Expression visitPrimaryProperty(
             TParser.PrimaryPropertyContext ctx) {
 
-        return new PropertyAccessExpression(
+        return new OperationExpression(
                 visit(ctx.primaryExpression()),
-                ctx.ID().getText()
+                new LitteralExpression(Value.string(ctx.ID().getText())),
+                Operator.MEMBER_ACCESS,
+                ctx.getStart().getLine()
         );
     }
 
@@ -234,9 +243,14 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
 
     @Override
     public Expression visitNewExpression(TParser.NewExpressionContext ctx) {
-        return new NewExpression(ctx.ID().getText());
-    }
+        List<Expression> arguments = ctx.arguments() == null
+                ? List.of()
+                : ctx.arguments().expr().stream()
+                .map(this::visit)
+                .toList();
 
+        return new NewExpression(ctx.ID().getText(), arguments);
+    }
 
     /**
      *

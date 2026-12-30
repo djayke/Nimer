@@ -1,6 +1,7 @@
 package Frontend.AST.Statement;
 
 import Frontend.AST.Expression.Expression;
+import Frontend.AST.Expression.LitteralExpression;
 import Runtime.Context.ExecutionResult;
 import Runtime.Value.Obj;
 import Runtime.Value.Value;
@@ -32,10 +33,14 @@ public class DeclareStatement implements Statement {
      * @param instance
      */
     public void initializeProperty(ExecutionContext context, Obj instance) {
-        Value value = initializer != null
-                ? initializer.evaluate(context)
-                : Value.NULL;
+        if (initializer == null || initializer instanceof LitteralExpression) {
+            Value value = initializer != null
+                    ? initializer.evaluate(context)
+                    : Value.NULL;
 
-        instance.set(id, value);
+            instance.set(id, value);
+        } else {
+            instance.setComputed(id, initializer);
+        }
     }
 }

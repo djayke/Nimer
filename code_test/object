@@ -1,27 +1,63 @@
-
-
 class Person {
-    var firstName = "Alex";
-    var fullName = firstName + " Martin";
-        var age = 25;
+    var firstName = "unknow";
+    var fullName = firstName + " Last Name";
+    var age = -1;
 
-        func getName() {
-            return fullName;
-        }
+    Person(name, year){
+        this.firstName = name;
+        this.age = year;
+    }
 
-        func setName(n) {
-            this.firstName = n;
-        }
+    Person(){}
+
+    func getName() {
+        return firstName;
+    }
+
+    func getFullName() {
+        return getName() + " Martin";
+    }
+
+    func setName(n) {
+        this.firstName = n;
+    }
 }
 
+# test 1
 var person = new Person();
-
 print(person);
 print(person.firstName);
 print(person.age);
 print(person.getName());
-
 person.setName("Deux");
-
 print(person.firstName);
 print(person.getName());
+print "================";
+
+# test 2
+var person1 = new Person();
+var person2 = new Person();
+
+person1.setName("Alex");
+person2.setName("Marie");
+
+var f1 = person1.getFullName;
+var f2 = person2.getFullName;
+
+print(f1());
+print(f2());
+print "=================";
+
+#test 3
+person1.setName("Jerome");
+print person1.getName();
+print person1.firstName;
+var f = person1.getName;
+print f();
+print "=================";
+
+#test 4
+var alex = new Person("Alex", 25);
+var jerome = new Person();
+print alex;
+print jerome;

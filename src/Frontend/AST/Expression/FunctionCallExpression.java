@@ -3,6 +3,9 @@ package Frontend.AST.Expression;
 
 import Runtime.Context.ExecutionContext;
 import Runtime.Exception.UndefinedFunctionException;
+import Runtime.Function.BoundMethod;
+import Runtime.Function.Callable;
+import Runtime.Function.CallableResolver;
 import Runtime.Function.Method;
 import Runtime.Value.Obj;
 import Runtime.Value.Value;
@@ -23,34 +26,24 @@ public final class FunctionCallExpression implements Expression {
 
     @Override
     public Value evaluate(ExecutionContext context) {
+
         List<Value> values = arguments.stream()
                 .map(argument -> argument.evaluate(context))
                 .toList();
 
-        // Appel d'une fonction globale
+        Callable callable;
+
         if (target instanceof VariableExpression variable) {
-            Method method = context.symbol().getFunction(variable.getId());
-
-            if (method == null)
-                throw new UndefinedFunctionException(variable.getId(), error);
-
-            return method.invoke(values, context);
+            callable = CallableResolver.resolve(
+                    variable.getId(),
+                    context,
+                    error
+            );
+        } else {
+            Value value = target.evaluate(context);
+            callable = CallableResolver.resolve(value);
         }
 
-        // Appel d'une méthode d'instance
-        if (target instanceof PropertyAccessExpression property) {
-            Value instanceValue = property.getObject().evaluate(context);
-            Obj instance = instanceValue.asObject();
-
-            Method method = instance.getType().getMethod(property.getProperty());
-
-            if (method == null) {
-                throw new UndefinedFunctionException(property.getProperty(), error);
-            }
-
-            return method.invoke(values, context, instance);
-        }
-
-        throw new IllegalStateException("Invalid function call target");
+        return callable.invoke(values, context);
     }
 }

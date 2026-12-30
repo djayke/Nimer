@@ -6,12 +6,16 @@ import Runtime.Value.Class;
 import Runtime.Value.Obj;
 import Runtime.Value.Value;
 
+import java.util.List;
+
 public final class NewExpression implements Expression {
 
     private final String className;
+    private final List<Expression> arguments;
 
-    public NewExpression(String className) {
+    public NewExpression(String className, List<Expression> arguments) {
         this.className = className;
+        this.arguments = List.copyOf(arguments);;
     }
 
     @Override
@@ -24,7 +28,11 @@ public final class NewExpression implements Expression {
             );
         }
 
-        Obj instance = classe.instantiate(context);
+        List<Value> values = arguments.stream()
+                .map(argument -> argument.evaluate(context))
+                .toList();
+
+        Obj instance = classe.instantiate(context, values);
 
         return Value.object(instance);
     }

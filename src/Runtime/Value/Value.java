@@ -1,13 +1,15 @@
 package Runtime.Value;
 
 import Runtime.Exception.InvalidValueTypeException;
+import Runtime.Function.BoundMethod;
 
 import java.util.Objects;
+
 
 public final class Value {
 
     public enum Type {
-        NUMBER, STRING, BOOLEAN, NULL, VOID, OBJECT
+        NUMBER, STRING, BOOLEAN, NULL, VOID, OBJECT, METHOD
     }
 
     public static final Value VOID = new Value(Type.VOID, null);
@@ -44,14 +46,22 @@ public final class Value {
                 }
                 yield value;
             }
+            case METHOD -> {
+                if (!(value instanceof BoundMethod)) {
+                    throw new IllegalArgumentException("Invalid METHOD value");
+                }
+                yield value;
+            }
             case NULL, VOID -> {
                 if (value != null) {
                     throw new IllegalArgumentException(type + " cannot contain a value");
                 }
                 yield null;
             }
+
+            };
         };
-    }
+
 
     public static Value bool(boolean value) {
         return new Value(Type.BOOLEAN, value);
@@ -69,8 +79,8 @@ public final class Value {
         return new Value(Type.OBJECT, value);
     }
 
-    public Type getType() {
-        return type;
+    public static Value method(BoundMethod value) {
+        return new Value(Type.METHOD, value);
     }
 
     public String asString() {
@@ -93,10 +103,19 @@ public final class Value {
         return (Obj) value;
     }
 
+    public BoundMethod asMethod() {
+        require(Type.METHOD);
+        return (BoundMethod) value;
+    }
+
     private void require(Type expected) {
         if (type != expected) {
             throw new InvalidValueTypeException(expected, type);
         }
+    }
+
+    public Type getType() {
+        return type;
     }
 
     @Override
@@ -121,6 +140,7 @@ public final class Value {
             case NULL -> "null";
             case VOID -> "void";
             case OBJECT -> asObject().toString();
+            case METHOD -> "<method>";
         };
     }
 }
