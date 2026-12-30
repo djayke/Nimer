@@ -43,4 +43,8 @@ public class DeclareStatement implements Statement {
             instance.setComputed(id, initializer);
         }
     }
+
+    public String getName() {
+        return id;
+    }
 }

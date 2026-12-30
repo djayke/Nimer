@@ -174,7 +174,8 @@ public class StatementBuilder extends TBaseVisitor<Statement> {
         }
 
         return new ClassDeclaration(
-                ctx.ID().getText(),
+                ctx.ID(0).getText(),
+                ctx.ID().size() > 1 ? ctx.ID(1).getText() : null,
                 properties,
                 methods,
                 constructors

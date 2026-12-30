@@ -91,7 +91,7 @@ continueStatement
 // Class
 // --------------------------------------------------
 classDeclaration
-    : CLASS ID '{' classMember* '}'
+    : CLASS ID (EXTENDS ID)? '{' classMember* '}'
     ;
 
 classMember
@@ -245,6 +245,8 @@ SCAN    : 'scan';
 VAR     : 'var';
 CLASS   : 'class';
 NEW     : 'new';
+EXTENDS : 'extends';
+
 
 ID
     : [a-zA-Z_] [a-zA-Z_0-9]*

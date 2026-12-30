@@ -1,0 +1,35 @@
+class Animal {
+    var name = "unknow";
+
+    Animal(name){
+        this.name = name;
+    }
+
+    Animal(){}
+
+    func getName() {
+        return name;
+    }
+
+    func setName(n) {
+        this.name = n;
+    }
+}
+
+class Dog extends Animal {
+    func getName(){
+        return "woof : " + name;
+    }
+}
+
+class Cat extends Animal {
+    func getName(){
+        return "miaou : " + name;
+    }
+}
+
+var rex = new Dog("Rex");
+print rex.getName();
+
+var mistigri = new Cat("Mistigri");
+print mistigri.getName();
