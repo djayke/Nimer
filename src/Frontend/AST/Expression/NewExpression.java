@@ -1,6 +1,5 @@
 package Frontend.AST.Expression;
 
-import Frontend.AST.Expression.Expression;
 import Runtime.Context.ExecutionContext;
 import Runtime.Value.Class;
 import Runtime.Value.Obj;

@@ -12,11 +12,8 @@ public final class FunctionDeclareSatement implements Statement {
     private final List<String> parameters;
     private final BlockStatement body;
 
-    public FunctionDeclareSatement(
-            String name,
-            List<String> parameters,
-            BlockStatement body
-    ) {
+    public FunctionDeclareSatement(String name, List<String> parameters, BlockStatement body)
+    {
         this.name = name;
         this.parameters = List.copyOf(parameters);
         this.body = body;

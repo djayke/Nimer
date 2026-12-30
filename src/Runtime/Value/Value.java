@@ -9,7 +9,7 @@ import java.util.Objects;
 public final class Value {
 
     public enum Type {
-        NUMBER, STRING, BOOLEAN, NULL, VOID, OBJECT, METHOD
+        NUMBER, STRING, BOOLEAN, NULL, VOID, OBJECT, METHOD, REFERENCE
     }
 
     public static final Value VOID = new Value(Type.VOID, null);
@@ -52,6 +52,12 @@ public final class Value {
                 }
                 yield value;
             }
+            case REFERENCE -> {
+                if (!(value instanceof MemberReference)) {
+                    throw new IllegalArgumentException("Invalid REFERENCE value");
+                }
+                yield value;
+            }
             case NULL, VOID -> {
                 if (value != null) {
                     throw new IllegalArgumentException(type + " cannot contain a value");
@@ -82,6 +88,8 @@ public final class Value {
     public static Value method(BoundMethod value) {
         return new Value(Type.METHOD, value);
     }
+
+    public static Value reference(MemberReference value) {return new Value(Type.REFERENCE, value);}
 
     public String asString() {
         require(Type.STRING);
@@ -114,6 +122,11 @@ public final class Value {
         }
     }
 
+    public MemberReference asReference() {
+        require(Type.REFERENCE);
+        return (MemberReference) value;
+    }
+
     public Type getType() {
         return type;
     }
@@ -141,6 +154,7 @@ public final class Value {
             case VOID -> "void";
             case OBJECT -> asObject().toString();
             case METHOD -> "<method>";
+            case REFERENCE -> "<reference>";
         };
     }
 }

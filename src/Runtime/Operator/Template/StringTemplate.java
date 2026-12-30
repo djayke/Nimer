@@ -1,8 +1,11 @@
 package Runtime.Operator.Template;
 
+import Runtime.Context.ExecutionContext;
 import Runtime.Operator.Operator;
 import Runtime.Operator.TypeTemplate;
 import Runtime.Value.Value;
+
+import java.util.List;
 
 
 public final class StringTemplate implements TypeTemplate {
@@ -16,7 +19,7 @@ public final class StringTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value operand) {
+    public Value evaluate(Operator operator, Value operand, ExecutionContext context) {
         throw unsupported(operator);
     }
 
@@ -40,7 +43,7 @@ public final class StringTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value left, Value right) {
+    public Value evaluate(Operator operator, Value left, Value right, ExecutionContext context) {
         return switch (operator) {
             case ADD -> Value.string(
                     format(left) + format(right)
@@ -70,6 +73,7 @@ public final class StringTemplate implements TypeTemplate {
             case BOOLEAN -> String.valueOf(value.asBoolean());
             case OBJECT ->  value.asObject().toString();
             case METHOD -> value.asMethod().toString();
+            case REFERENCE -> value.asReference().toString();
             case NULL -> "null";
             case VOID -> "void";
         };

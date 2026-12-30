@@ -20,6 +20,18 @@ public final class OperationExpression implements Expression {
         this.error = line;
     }
 
+    public Expression getLeft() {
+        return left;
+    }
+
+    public Expression getRight() {
+        return right;
+    }
+
+    public Operator getOperator() {
+        return operator;
+    }
+
     @Override
     public Value evaluate(ExecutionContext context) {
         Value leftValue = left.evaluate(context);

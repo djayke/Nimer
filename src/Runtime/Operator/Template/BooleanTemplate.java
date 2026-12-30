@@ -1,8 +1,11 @@
 package Runtime.Operator.Template;
 
+import Runtime.Context.ExecutionContext;
 import Runtime.Operator.Operator;
 import Runtime.Operator.TypeTemplate;
 import Runtime.Value.Value;
+
+import java.util.List;
 
 public final class BooleanTemplate implements TypeTemplate {
 
@@ -16,7 +19,7 @@ public final class BooleanTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value operand) {
+    public Value evaluate(Operator operator, Value operand, ExecutionContext context) {
         boolean value = operand.asBoolean();
 
         return switch (operator) {
@@ -42,7 +45,7 @@ public final class BooleanTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value left, Value right) {
+    public Value evaluate(Operator operator, Value left, Value right, ExecutionContext context) {
         boolean a =  left.asBoolean();
         boolean b =  right.asBoolean();
 

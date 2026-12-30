@@ -26,7 +26,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
 
         Expression target = new VariableExpression(name, error);
 
-        return new FunctionCallExpression(target, arguments, error);
+        return new FunctionExpression(target, arguments, error);
     }
 
     @Override
@@ -159,7 +159,7 @@ public class ExpressionBuilder extends TBaseVisitor<Expression> {
                 ctx.getStart().getLine()
         );
 
-        return new FunctionCallExpression(
+        return new FunctionExpression(
                 target,
                 arguments,
                 ctx.getStart().getLine()

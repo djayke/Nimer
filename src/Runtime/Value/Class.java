@@ -18,18 +18,12 @@ public final class Class {
     public Class(
             String name,
             List<Statement> properties,
-            List<FunctionDeclareSatement> declarations,
+            List<Method> declarations,
             List<Method> constructor) {
 
         this.name = name;
         this.properties = List.copyOf(properties);
-        this.methods = declarations.stream()
-                .map(declaration -> new Method(
-                        declaration.getName(),
-                        declaration.getParameters(),
-                        declaration.getBody()
-                ))
-                .toList();
+        this.methods = List.copyOf(declarations);
         this.constructors = List.copyOf(constructor);
 
     }

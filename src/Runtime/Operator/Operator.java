@@ -23,5 +23,8 @@ public enum Operator {
     NOT,
 
     // Access
-    MEMBER_ACCESS
+    NEW,
+    MEMBER_ACCESS,
+    MEMBER_REFERENCE,
+    MEMBER_ASSIGNMENT
 }

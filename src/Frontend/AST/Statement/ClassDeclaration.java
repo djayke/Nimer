@@ -11,13 +11,13 @@ public final class ClassDeclaration implements Statement {
 
     private final String name;
     private final List<Statement> properties;
-    private final List<FunctionDeclareSatement> methods;
+    private final List<Method> methods;
     private final List<Method> constructor;
 
     public ClassDeclaration(
             String name,
             List<Statement> properties,
-            List<FunctionDeclareSatement> methods,
+            List<Method> methods,
             List<Method> constructor) {
 
         this.name = name;

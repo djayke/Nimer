@@ -40,10 +40,11 @@ public final class Obj {
     }
 
     public void set(String name, Value value) {
-        properties.put(
-                Objects.requireNonNull(name),
-                Objects.requireNonNull(value)
-        );
+        Objects.requireNonNull(name);
+        Objects.requireNonNull(value);
+
+        computedProperties.remove(name);
+        properties.put(name, value);
     }
 
     public void setComputed(String name, Expression expression) {

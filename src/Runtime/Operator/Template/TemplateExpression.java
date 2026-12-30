@@ -5,6 +5,8 @@ import Runtime.Operator.TypeTemplate;
 import Runtime.Context.ExecutionContext;
 import Runtime.Value.Value;
 
+import java.util.List;
+
 public final class TemplateExpression {
 
     private TemplateExpression() {}
@@ -16,7 +18,7 @@ public final class TemplateExpression {
         TypeTemplate template = context.getTypeTemplateRegistry()
                 .resolve(operator, operand.getType(), error);
 
-        return template.evaluate(operator, operand);
+        return template.evaluate(operator, operand, context);
     }
 
     // ===============================================================
@@ -26,6 +28,6 @@ public final class TemplateExpression {
         TypeTemplate template = context.getTypeTemplateRegistry()
                 .resolve( operator, left.getType(), right.getType(), error );
 
-        return template.evaluate(operator, left, right);
+        return template.evaluate(operator, left, right, context);
     }
 }

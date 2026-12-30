@@ -1,8 +1,11 @@
 package Runtime.Operator.Template;
 
+import Runtime.Context.ExecutionContext;
 import Runtime.Operator.Operator;
 import Runtime.Operator.TypeTemplate;
 import Runtime.Value.Value;
+
+import java.util.List;
 
 public final class NumberTemplate implements TypeTemplate {
 
@@ -16,7 +19,7 @@ public final class NumberTemplate implements TypeTemplate {
     }
 
     @Override
-    public Value evaluate(Operator operator, Value operand) {
+    public Value evaluate(Operator operator, Value operand, ExecutionContext context) {
         double number = operand.asNumber();
 
         return switch (operator) {
@@ -45,7 +48,7 @@ public final class NumberTemplate implements TypeTemplate {
 
 
     @Override
-    public Value evaluate(Operator operator, Value left, Value right) {
+    public Value evaluate(Operator operator, Value left, Value right, ExecutionContext context) {
         double a = left.asNumber();
         double b = right.asNumber();
 

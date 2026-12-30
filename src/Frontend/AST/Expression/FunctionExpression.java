@@ -2,23 +2,19 @@ package Frontend.AST.Expression;
 
 
 import Runtime.Context.ExecutionContext;
-import Runtime.Exception.UndefinedFunctionException;
-import Runtime.Function.BoundMethod;
 import Runtime.Function.Callable;
 import Runtime.Function.CallableResolver;
-import Runtime.Function.Method;
-import Runtime.Value.Obj;
 import Runtime.Value.Value;
 
 import java.util.List;
 
-public final class FunctionCallExpression implements Expression {
+public final class FunctionExpression implements Expression {
 
     private final Expression target;
     private final List<Expression> arguments;
     private final int error;
 
-    public FunctionCallExpression(Expression target, List<Expression> arguments, int error) {
+    public FunctionExpression(Expression target, List<Expression> arguments, int error) {
         this.target = target;
         this.arguments = List.copyOf(arguments);
         this.error = error;
